@@ -9,6 +9,7 @@ import math
 import os
 from pathlib import Path
 import platform
+import shlex
 import statistics
 import subprocess
 import sys
@@ -123,6 +124,16 @@ def load_dataset():
     }
 
 
+def select_locked_queries(dataset, path):
+    lock = json.loads(path.read_bytes())
+    ids = lock["candidate_ids"]
+    if (len(ids) != 100 or len(set(ids)) != 100
+            or sha(canonical(ids)) != lock["candidate_ids_sha256"]):
+        raise ValueError("Invalid ordered 100-query lock")
+    index = {row[0]: row for row in dataset}
+    return [index[key] for key in ids]
+
+
 def load_engine():
     source = pinned(ENGINE, ENGINE_SHA)
     namespace = {"__name__": "baseline_nb23_v4"}
@@ -233,7 +244,7 @@ def summarize(rows, dataset_count, status, failure, startup):
         "latency": latency, "quality": metrics, "answer_quality": None, "slowest": slowest,
         "gate": {"rule": "Recall_new >= Recall_baseline for each configured cut and ranking",
                  "cuts": CUTS, "quality_paths": list(metrics),
-                 "baseline_available": status == "COMPLETE",
+                 "baseline_available": status in {"COMPLETE", "LOCKED_GATE_100"},
                  "reject_partial_or_different_split": True},
     }
 
@@ -263,7 +274,10 @@ def main():
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument("--query-ids-file", type=Path)
     args = parser.parse_args()
+    if args.limit is not None and args.query_ids_file is not None:
+        parser.error("--limit cannot be combined with --query-ids-file")
     if args.warmup < 0 or args.repeats < 1 or (args.limit is not None and args.limit < 1):
         parser.error("warmup must be nonnegative and repeats and limit must be positive")
     if args.mode == "full":
@@ -280,7 +294,8 @@ def main():
     contract_path = OUT / f"C011.population_boundary.{C011_SHA}.json"
     contract = json.loads(pinned(contract_path, C011_SHA))["execution_contract"]
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    candidates = dataset[:args.limit]
+    candidates = (select_locked_queries(dataset, args.query_ids_file)
+                  if args.query_ids_file else dataset[:args.limit])
     # A separate warmup uses the first selected query. It is still ranked afresh in steady state.
     schedule = [("warmup", i + 1, candidates[0]) for i in range(args.warmup)]
     schedule.extend(("steady", repeat, query) for repeat in range(1, args.repeats + 1)
@@ -307,7 +322,10 @@ def main():
                      "cache": {"response": False, "query_embedding": False,
                                "ranked_results": False, "document_trigrams": True},
                      "mode": args.mode, "warmup": args.warmup, "repeats": args.repeats,
-                     "limit": args.limit},
+                     "limit": args.limit,
+                     "query_ids_file": str(args.query_ids_file) if args.query_ids_file else None,
+                     "query_ids_file_sha256": sha(args.query_ids_file.read_bytes())
+                     if args.query_ids_file else None},
         "notes": ["Dense includes Qdrant snapshot copy and logical digest verification.",
                   "Preprocess covers the Persian sparse analyzer; char query normalization is in char.",
                   "Retrieval is a subtotal. Unaccounted excludes non-overlapping measured stages only.",
@@ -316,6 +334,8 @@ def main():
         "reproduction": ("python3 -B benchmarks/baseline_v1/run_baseline.py --mode retrieval-only "
                          f"--warmup {args.warmup} --repeats {args.repeats}"
                          + (f" --limit {args.limit}" if args.limit is not None else "")
+                         + (f" --query-ids-file {shlex.quote(str(args.query_ids_file))}"
+                            if args.query_ids_file else "")
                          + " --out-dir /tmp/rag-baseline"),
     }
 
@@ -359,7 +379,13 @@ def main():
     persisted = list(jsonl(results_path.read_bytes()))
     if persisted != rows:
         raise RuntimeError("Per-query reload differs")
-    status = "BLOCKED" if failure else "SMOKE_ONLY" if len(candidates) < len(dataset) else "COMPLETE"
+    status = "COMPLETE"
+    if failure:
+        status = "BLOCKED"
+    elif args.query_ids_file:
+        status = "LOCKED_GATE_100"
+    elif len(candidates) < len(dataset):
+        status = "SMOKE_ONLY"
     dump(output / "baseline_summary.json", summarize(persisted, len(dataset), status, failure, startup))
     if failure:
         print(failure, file=sys.stderr)

@@ -3,7 +3,7 @@
   "base_git_sha": "1e43edcab922f143e2314f171f641f6235330e6a",
   "working_branch": "bench/baseline-latency-recall",
   "run_git_sha": "1e43edcab922f143e2314f171f641f6235330e6a",
-  "timestamp_utc": "2026-11-27T17:08:42.476070+00:00",
+  "timestamp_utc": "2026-11-27T17:13:10.145883+00:00",
   "engine": {
     "path": "_RAG_finance_NB23_speed_quality_outputs/NB23_PERF_CACHE01_TRIGRAM_PRIVATE_V4/private_char_cache_engine.py",
     "sha256": "91a1a34628f221f7f8bc892a0fb6a917328817dae1328856d84aad7f880f406e",
@@ -108,7 +108,7 @@
     "mode": "retrieval-only",
     "warmup": 1,
     "repeats": 1,
-    "limit": 2
+    "limit": null
   },
   "notes": [
     "Dense includes Qdrant snapshot copy and logical digest verification.",
@@ -117,5 +117,22 @@
     "Local line tracing is scoped to the frozen retrieval function.",
     "Local timing excludes gateway rewrite, generation, network and queueing."
   ],
-  "reproduction": "python3 -B benchmarks/baseline_v1/run_baseline.py --mode retrieval-only --warmup 1 --repeats 1 --limit 2 --out-dir /tmp/rag-baseline"
+  "reproduction": "python3 -B benchmarks/baseline_v1/run_baseline.py --mode retrieval-only --warmup 1 --repeats 1 --query-ids-file benchmarks/baseline_v1/locked_gate_100_ids.json --out-dir /tmp/rag-baseline-gate-repro",
+  "status": "LOCKED_GATE_100_AND_COMPLETED_SNAPSHOT",
+  "n_completed": 399,
+  "n_gate": 100,
+  "frozen_sha256": {
+    "locked_gate_100_ids.json": "7da40406fc08d94b1a20b6e446340ab5dc4f585effb34cabe1dfa82a34550503",
+    "results_per_query.jsonl": "d5ad0b49ae47d36b8bccf29c68bfd34130b2ae90a14d1a4fa1326764af453ae6",
+    "results_per_query_completed.jsonl": "a0793db34ed1bdcd51e1fbbc8a6f57190dcd1c3f62148d4eddc437bac268a3fc",
+    "baseline_summary.json": "5d67ccff11527f70a0f063093e36e213db6b7f4aee00a1580d8d2089030faf04",
+    "baseline_summary_completed.json": "c832adb5cec69f2174ca209f70f6b35d500976364278a652d723f80ac4c03484"
+  },
+  "capture": {
+    "pid": 88729,
+    "termination": "SIGTERM",
+    "incomplete_final_line_discarded": false,
+    "source_jsonl_sha256": "71b1d78a80e9bc04d5da51dbfa727ae1d29e715cd6626a9be9af7672bb121262",
+    "warmup_ms": 26458.074182999553
+  }
 }
