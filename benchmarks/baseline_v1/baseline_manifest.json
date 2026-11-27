@@ -1,0 +1,121 @@
+{
+  "base_branch": "rag-phase2",
+  "base_git_sha": "1e43edcab922f143e2314f171f641f6235330e6a",
+  "working_branch": "bench/baseline-latency-recall",
+  "run_git_sha": "1e43edcab922f143e2314f171f641f6235330e6a",
+  "timestamp_utc": "2026-11-27T17:08:42.476070+00:00",
+  "engine": {
+    "path": "_RAG_finance_NB23_speed_quality_outputs/NB23_PERF_CACHE01_TRIGRAM_PRIVATE_V4/private_char_cache_engine.py",
+    "sha256": "91a1a34628f221f7f8bc892a0fb6a917328817dae1328856d84aad7f880f406e",
+    "entry_point": "retrieve_context",
+    "c011": {
+      "filename": "C011.population_boundary.a3ffce372eab24e210bedae9b2b6087dc2493e45805c4c27836d223a6578fe80.json",
+      "sha256": "a3ffce372eab24e210bedae9b2b6087dc2493e45805c4c27836d223a6578fe80"
+    }
+  },
+  "dataset": {
+    "golden": {
+      "bytes": 10049406,
+      "file_bytes_sha256": "b9ca18e710686ddca48a25c637840b716adb306717cafd8ec7c96ce9e182e6f2",
+      "matches_prior_binding": true,
+      "path": "artifacts/phase2/golden_dataset_v2/golden_dataset_v2.jsonl",
+      "records": 3813
+    },
+    "split_receipt": {
+      "path": "reports/phase2/release/NB22.C056.retrieval_verification/C056.independent_retrieval_metric_verification.ff6d6e136043929e0156e43f6ea75e65bd64f40ab7bcdafef90a4ba40901de22.json",
+      "sha256": "ff6d6e136043929e0156e43f6ea75e65bd64f40ab7bcdafef90a4ba40901de22"
+    },
+    "split_counts": {
+      "development": 2664,
+      "test": 1149
+    },
+    "split": "development",
+    "development_ids_sha256": "589f440d93f1cfd7ca75b552642bc496a1fbb5e428524697bb86c85ad9a9822d",
+    "gold_mapping_sha256": "42216f67665cfc50697789dffe4eb550839ee22bcbfc0489accc407519dad4d1",
+    "question_field": "evaluation_content.question",
+    "source_has_split_field": false
+  },
+  "environment": {
+    "os": "macOS-12.7.6-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "cpu_count": 8,
+    "ram_bytes": null,
+    "cpu_model": null,
+    "python": "3.11.3 (v3.11.3:f3909b8bc8, Apr  4 2023, 20:12:10) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "venv": "/Library/Frameworks/Python.framework/Versions/3.11",
+    "packages": {
+      "onnxruntime": "1.16.3",
+      "qdrant-client": "1.18.0",
+      "numpy": "1.24.3",
+      "transformers": "4.53.2",
+      "tokenizers": "0.21.2",
+      "sentence-transformers": "5.0.0"
+    }
+  },
+  "settings": {
+    "embedding": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "onnx": {
+      "model_alias_relative_inside_snapshot": "onnx/model_quint8_avx2.onnx",
+      "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "model_sha256": "6c2513767fb63d008a4377bef7a7a3555433d9436342bb53e35a3a72ffc52d4b",
+      "model_size_bytes": 118620016,
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+      "tokenizer": {
+        "files": {
+          "config.json": {
+            "sha256": "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77",
+            "size_bytes": 891
+          },
+          "special_tokens_map.json": {
+            "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+            "size_bytes": 239
+          },
+          "tokenizer.json": {
+            "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+            "size_bytes": 17082660
+          },
+          "tokenizer_config.json": {
+            "sha256": "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e",
+            "size_bytes": 435
+          }
+        },
+        "is_fast": true,
+        "local_files_only": true,
+        "model_snapshot_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "tokenizer_class": "XLMRobertaTokenizerFast",
+        "trust_remote_code": false
+      },
+      "tokenizer_identity_sha256": "34ab0082bf9db105fafe2b0e581339e820c2a3748d4d826a2f8de6b17def9325"
+    },
+    "backend": "Qdrant local snapshot clone",
+    "depths": {
+      "hybrid": 100,
+      "onnx_pairs": 100,
+      "context": 10
+    },
+    "batch_size": 4,
+    "max_length": 512,
+    "onnx_threads": [
+      4,
+      1
+    ],
+    "cache": {
+      "response": false,
+      "query_embedding": false,
+      "ranked_results": false,
+      "document_trigrams": true
+    },
+    "mode": "retrieval-only",
+    "warmup": 1,
+    "repeats": 1,
+    "limit": 2
+  },
+  "notes": [
+    "Dense includes Qdrant snapshot copy and logical digest verification.",
+    "Preprocess covers the Persian sparse analyzer; char query normalization is in char.",
+    "Retrieval is a subtotal. Unaccounted excludes non-overlapping measured stages only.",
+    "Local line tracing is scoped to the frozen retrieval function.",
+    "Local timing excludes gateway rewrite, generation, network and queueing."
+  ],
+  "reproduction": "python3 -B benchmarks/baseline_v1/run_baseline.py --mode retrieval-only --warmup 1 --repeats 1 --limit 2 --out-dir /tmp/rag-baseline"
+}
