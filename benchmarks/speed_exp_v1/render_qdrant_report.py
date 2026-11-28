@@ -113,10 +113,19 @@ def main():
         raise SystemExit("N=100 did not bind this N=5 receipt")
     result, digest = checked_summary(args.results_dir)
     report = render(n5, result, digest)
+    from run_interleaved_ab import HEADING, OUTPUT, report as check_interleaved
+
+    heading = ""
+    if REPORT.exists():
+        _, heading, appendix = REPORT.read_text(encoding="utf-8").partition(HEADING)
+        if heading:
+            report += "\n" + heading + appendix
     if not args.check:
         REPORT.write_text(report, encoding="utf-8")
     if REPORT.read_text(encoding="utf-8") != report:
         raise SystemExit("Report differs from reloaded experiment summary")
+    if heading or (OUTPUT / "interleaved_summary.json").exists():
+        check_interleaved(OUTPUT, check=True)
     print("Reloaded results, verified summary and matched report")
 
 

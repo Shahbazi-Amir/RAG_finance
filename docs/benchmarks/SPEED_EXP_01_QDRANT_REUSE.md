@@ -64,3 +64,37 @@ Recall non-regression passed = True. Exact Top-10 and Context match counts were 
 python3 -B benchmarks/speed_exp_v1/run_qdrant_reuse_exp.py --n 5 --out-dir /tmp/spec02b_repro_n5
 python3 -B benchmarks/speed_exp_v1/run_qdrant_reuse_exp.py --n 100 --n5-summary /tmp/spec02b_repro_n5/exp_summary.json --out-dir /tmp/spec02b_repro_n100
 ```
+
+## Interleaved AB/BA Verification (N=15)
+
+**ADOPT_FOR_PRODUCTION_TRACK**
+
+Summary SHA-256 is `de122ba4da9ad5b82f3c6af6b68957c72b6a17ce4a4c33853aee42bd60f535d7`.
+
+Each arm ran in its own persistent process with four ONNX threads. Only one arm scored at a time. One warmup per arm was excluded. The A worker retained frozen V4 per-query snapshot verification. The B worker verified its private snapshot at startup.
+
+Cells report mean / p50 / p95. Latencies are in ms. Speedup is calculated per pair as (A−B)/A, then aggregated.
+
+| Stage | A | B | Paired B − A | Paired speedup % |
+|---|---:|---:|---:|---:|
+| `t_total_ms` | 35752.989 / 32323.987 / 50780.904 | 27091.608 / 27944.314 / 38127.292 | -8661.381 / -9569.059 / -311.324 | 24.395 / 26.962 / 39.983 |
+| `t_dense_ms` | 9518.568 / 8413.667 / 17848.135 | 0.965 / 0.911 / 1.293 | -9517.603 / -8412.686 / -5520.944 | 99.989 / 99.990 / 99.993 |
+| `t_rerank_ms` | 22438.922 / 20769.835 / 29862.973 | 23055.852 / 22795.729 / 33307.670 | 616.930 / -784.286 / 6787.670 | -2.179 / 3.998 / 27.102 |
+
+B won 15/15 pairs.
+Ordered Top-10 exact matches for pre-rerank, post-rerank, and final were 15/15/15 of 15 each. Context matched in 15/15 pairs.
+
+| Ranking | Recall@10 A | Recall@10 B | B − A |
+|---|---:|---:|---:|
+| pre_rerank | 0.700000 | 0.700000 | +0.000000 |
+| post_rerank | 0.811111 | 0.811111 | +0.000000 |
+| final | 0.800000 | 0.800000 | +0.000000 |
+
+| Arm | Startup ms | Excluded warmup ms | Max sampled RSS MB | OS peak RSS MB |
+|---|---:|---:|---:|---:|
+| A | 20394.186 | 30407.513 | 1397.498 | 1454.739 |
+| B | 25846.945 | 22146.287 | 1469.235 | 1539.043 |
+
+The OS peak includes startup and transient work. Sampled RSS is measured immediately after each query. The independent workers share the same host throughout the test.
+
+Reproduce with `python3 -B benchmarks/speed_exp_v1/run_interleaved_ab.py --out-dir /tmp/spec02c-reproduction`.
