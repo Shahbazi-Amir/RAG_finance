@@ -1,0 +1,281 @@
+{
+  "files": [
+    {
+      "path": "notebooks/phase2/24_golden_reference_and_retrieval_metrics_audit.ipynb",
+      "exists": true,
+      "bytes": 912501
+    },
+    {
+      "path": "artifacts/phase2/golden_dataset_v2/golden_dataset_v2.jsonl",
+      "exists": true,
+      "bytes": 10049406
+    },
+    {
+      "path": "data/phase2/retrieval/reranker_v1/reranked_candidates_v1.jsonl",
+      "exists": true,
+      "bytes": 56417647
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/NB24_C011_review_handoff/NB24_C017_DEV_ALL_BLIND_ONE_FILE.zip",
+      "exists": false,
+      "bytes": null
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/NB24_C017_DEV_ALL_BLIND_ONE_FILE(1).zip",
+      "exists": false,
+      "bytes": null
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/NB24_C011_review_handoff/NB24_C016_FULL_RAW_QUEUE/NB24_C016_MANIFEST.json",
+      "exists": false,
+      "bytes": null
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/NB24_C011_review_handoff/NB24_C015_FULL_GOLDEN_COVERAGE/NB24_C015_MANIFEST.json",
+      "exists": false,
+      "bytes": null
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/NB24_Golden_A_500_QUEUE_SEMANTIC_CHECKPOINT.zip",
+      "exists": true,
+      "bytes": 304275
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/NB24_C017_DEV_00354_FIRST500_Blind_B_SEMANTIC.zip",
+      "exists": true,
+      "bytes": 276758
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/queue_ids.csv",
+      "exists": true,
+      "bytes": 34540
+    },
+    {
+      "path": "/Users/macbookpro/Downloads/votes.csv",
+      "exists": false,
+      "bytes": null
+    }
+  ],
+  "checkpoint_members": {
+    "A": {
+      "votes.csv": 1398977,
+      "receipt.json": 4868,
+      "queue_ids.csv": 34540
+    },
+    "B": {
+      "votes.csv": 1212012,
+      "receipt.json": 3828
+    }
+  },
+  "notebook_c017_saved_output": {
+    "questions": 2652,
+    "pairs": 263475,
+    "zip_bytes": 20982100,
+    "raw_zip_sha256": "dc4144177d26794605ea40cbd3aee4215cc61acb7b7ae1fc16109799c1e2e7b3"
+  },
+  "joined_queue_rows": 500,
+  "joined_queue_queries": 5,
+  "joined_exact_text_rows": 500,
+  "queue_labels": {
+    "A": {
+      "CONTEXT_ONLY": 99,
+      "SUFFICIENT": 67,
+      "PARTIAL": 54,
+      "NONE": 179,
+      "UNRESOLVED": 101
+    },
+    "B": {
+      "NONE": 178,
+      "CONTEXT_ONLY": 108,
+      "SUFFICIENT": 67,
+      "PARTIAL": 46,
+      "UNRESOLVED": 101
+    },
+    "agreements": 382,
+    "conflicts": 17,
+    "unresolved": 101,
+    "cross_tab": {
+      "CONTEXT_ONLY → NONE": 1,
+      "CONTEXT_ONLY → CONTEXT_ONLY": 96,
+      "SUFFICIENT → SUFFICIENT": 66,
+      "PARTIAL → CONTEXT_ONLY": 10,
+      "NONE → CONTEXT_ONLY": 2,
+      "NONE → NONE": 177,
+      "PARTIAL → PARTIAL": 43,
+      "SUFFICIENT → PARTIAL": 1,
+      "PARTIAL → SUFFICIENT": 1,
+      "UNRESOLVED → UNRESOLVED": 101,
+      "CONTEXT_ONLY → PARTIAL": 2
+    }
+  },
+  "cohorts": {
+    "100": {
+      "queries": 100,
+      "golden_queries": 100,
+      "reranker_queries": 100,
+      "checkpoint_queries": [],
+      "checkpoint_pairs": 0,
+      "frozen_gold_pairs": 181,
+      "frozen_gold_pairs_in_reranker": 135,
+      "checkpoint_gold_pairs": 0,
+      "checkpoint_top10_pairs": {
+        "pre_rerank": 0,
+        "post_rerank": 0,
+        "final": 0
+      },
+      "labels": {
+        "A": {},
+        "B": {},
+        "agreements": 0,
+        "conflicts": 0,
+        "unresolved": 0,
+        "cross_tab": {}
+      },
+      "gold_pair_labels": {
+        "A": {},
+        "B": {},
+        "agreements": 0,
+        "conflicts": 0,
+        "unresolved": 0,
+        "cross_tab": {}
+      },
+      "final_top10_labels": {
+        "A": {},
+        "B": {},
+        "agreements": 0,
+        "conflicts": 0,
+        "unresolved": 0,
+        "cross_tab": {}
+      }
+    },
+    "399": {
+      "queries": 399,
+      "golden_queries": 399,
+      "reranker_queries": 399,
+      "checkpoint_queries": [
+        "golden_v2_candidate_1e7d6bb02898221374cbdbec"
+      ],
+      "checkpoint_pairs": 100,
+      "frozen_gold_pairs": 762,
+      "frozen_gold_pairs_in_reranker": 571,
+      "checkpoint_gold_pairs": 1,
+      "checkpoint_top10_pairs": {
+        "pre_rerank": 10,
+        "post_rerank": 10,
+        "final": 10
+      },
+      "labels": {
+        "A": {
+          "PARTIAL": 46,
+          "SUFFICIENT": 45,
+          "NONE": 4,
+          "CONTEXT_ONLY": 5
+        },
+        "B": {
+          "PARTIAL": 42,
+          "SUFFICIENT": 45,
+          "NONE": 4,
+          "CONTEXT_ONLY": 9
+        },
+        "agreements": 94,
+        "conflicts": 6,
+        "unresolved": 0,
+        "cross_tab": {
+          "PARTIAL → PARTIAL": 41,
+          "SUFFICIENT → SUFFICIENT": 44,
+          "NONE → NONE": 4,
+          "PARTIAL → SUFFICIENT": 1,
+          "CONTEXT_ONLY → CONTEXT_ONLY": 5,
+          "PARTIAL → CONTEXT_ONLY": 4,
+          "SUFFICIENT → PARTIAL": 1
+        }
+      },
+      "gold_pair_labels": {
+        "A": {
+          "SUFFICIENT": 1
+        },
+        "B": {
+          "SUFFICIENT": 1
+        },
+        "agreements": 1,
+        "conflicts": 0,
+        "unresolved": 0,
+        "cross_tab": {
+          "SUFFICIENT → SUFFICIENT": 1
+        }
+      },
+      "final_top10_labels": {
+        "A": {
+          "SUFFICIENT": 10
+        },
+        "B": {
+          "SUFFICIENT": 10
+        },
+        "agreements": 10,
+        "conflicts": 0,
+        "unresolved": 0,
+        "cross_tab": {
+          "SUFFICIENT → SUFFICIENT": 10
+        }
+      }
+    },
+    "spec03d": {
+      "queries": 21,
+      "pairs": 30,
+      "golden_queries": 21,
+      "golden_locator_pairs": 30,
+      "reranker_queries": 21,
+      "reranker_pairs": 0,
+      "checkpoint_queries": [],
+      "checkpoint_pairs": 0,
+      "labels": {
+        "A": {},
+        "B": {},
+        "agreements": 0,
+        "conflicts": 0,
+        "unresolved": 0,
+        "cross_tab": {}
+      }
+    }
+  },
+  "forms": {
+    "EVIDENCE": {
+      "file": {
+        "path": "/Users/macbookpro/Downloads/NB24_C009_EVIDENCE_FORM_CSV.csv",
+        "exists": true,
+        "bytes": 205307
+      },
+      "rows": 94,
+      "filled": 0,
+      "uniquely_bound_questions": 6,
+      "ambiguous_rows": 0,
+      "cohort_matches": {
+        "100": 0,
+        "399": 0
+      },
+      "spec03d_queries": 0,
+      "uniquely_bound_pairs": 92,
+      "spec03d_pairs": 0
+    },
+    "SCOPE": {
+      "file": {
+        "path": "/Users/macbookpro/Downloads/NB24_C009_SCOPE_FORM_CSV.csv",
+        "exists": true,
+        "bytes": 1062
+      },
+      "rows": 6,
+      "filled": 0,
+      "uniquely_bound_questions": 6,
+      "ambiguous_rows": 0,
+      "cohort_matches": {
+        "100": 0,
+        "399": 2
+      },
+      "spec03d_queries": 0,
+      "uniquely_bound_pairs": 0,
+      "spec03d_pairs": 0
+    }
+  },
+  "final_adjudication_observed": false,
+  "spec03e_verdict": "ADOPT_FOR_CANDIDATE_TRACK"
+}
