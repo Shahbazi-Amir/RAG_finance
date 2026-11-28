@@ -1,0 +1,4212 @@
+{
+  "rows": [
+    {
+      "candidate_id": "golden_v2_candidate_001b76f6baf33cd0899e5a26",
+      "question": "دانشگاه‌ها مهارت‌های لازم برای کارشناسی را در دانشجویان ایجاد می‌کنند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:8d949a95dc2c176ce8a33259",
+          "text_sha256": "bcf6610ef5588ed383d9f14ada30b6999cbd36de3bf17c18b2a8255f10b9a105",
+          "char_count": 1200,
+          "dense_rank_at_150": 11,
+          "sparse_positive_rank": 6,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_001c270319a5eb8ada793abe",
+      "question": "تفاوت بین سواد چیستی و سواد چگونگی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a503c4b994f99bed2892f82f",
+          "text_sha256": "b418f3ba2849255d817bb186b9e9b4442f2c0b0a569f35a196a1d1d54afc41f2",
+          "char_count": 809,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_002c53884b14189cc56fd371",
+      "question": "قیمت طلا شامل چه مواردی است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:920348031e88a1a20be83991"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:20c775ab2c7e88ac8136a928",
+          "text_sha256": "e2670be5c00e0db8795d91157b483501f39b20b26b615780bf820cd89c6e7514",
+          "char_count": 1200,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 4,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:920348031e88a1a20be83991",
+          "text_sha256": "4e4a810ffa293e1b25d2997bfec550553bf6f714fe7d8d54d50973924042e309",
+          "char_count": 1200,
+          "dense_rank_at_150": 21,
+          "sparse_positive_rank": 9,
+          "hybrid_rank_at_100": 8,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_005d9dadfce4b780f29b37cf",
+      "question": "نقش زنان در حوزه‌های مختلف جامعه نسبت به نگرش آن‌ها به وضعیت مالی خود چگونه بوده است؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:3206b318b34c5bee18048325"
+        ],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:3206b318b34c5bee18048325",
+          "text_sha256": "b9a46813469aa6a64e2924c5d98170b8a4eae3dc2cf5ae4d612fbb0908bb8af9",
+          "char_count": 1200,
+          "dense_rank_at_150": 58,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 11,
+          "exact_shared_terms": 10,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:843ce8e06a26f9f449368e1e",
+          "text_sha256": "47e733143a14755048296bacf421a5327e894a5132220cf541fedb4781de5ef6",
+          "char_count": 1108,
+          "dense_rank_at_150": 19,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0062eaec0ff770e1005ee1a3",
+      "question": "چه عواملی باعث معناداری شغل می‌شوند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0b61220e844dc3979d099aed",
+          "chunk:baseline_phase1_char_safe:retrieval:beb14b83ee540d831246a3cd",
+          "chunk:baseline_phase1_char_safe:retrieval:d7c38fea2b523e1b07d45ce6"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0b61220e844dc3979d099aed",
+          "chunk:baseline_phase1_char_safe:retrieval:d7c38fea2b523e1b07d45ce6"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:0b61220e844dc3979d099aed",
+          "chunk:baseline_phase1_char_safe:retrieval:beb14b83ee540d831246a3cd",
+          "chunk:baseline_phase1_char_safe:retrieval:d7c38fea2b523e1b07d45ce6"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0b61220e844dc3979d099aed",
+          "text_sha256": "f7025ab7c7c3cc3ab1d2be7c611e4d000bd43599bab46e6171029d57bd140575",
+          "char_count": 1200,
+          "dense_rank_at_150": 91,
+          "sparse_positive_rank": 156,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:beb14b83ee540d831246a3cd",
+          "text_sha256": "db1acd7314d861dacd6fc541c9a4dbc90ecc4e4b638e205d61545d1d3153e3a5",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 19,
+          "hybrid_rank_at_100": 37,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d7c38fea2b523e1b07d45ce6",
+          "text_sha256": "1e02f591695b27a59eb585bff809249f612885f960e94bbdd775bd38ce45b5be",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 21,
+          "hybrid_rank_at_100": 39,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_009369db3209b63972ebe27b",
+      "question": "پیشنهاد سواد مالی برای دسته‌بندی هزینه‌های ماهانه چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:10a5bdef38622d7c7a3f370b",
+          "chunk:baseline_phase1_char_safe:retrieval:d955f69edda58d31a09a1db2"
+        ],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:10a5bdef38622d7c7a3f370b",
+          "text_sha256": "58f9fb898c5a75dc0a28ce8c573aeaee5785110a79196988ddc4b23784bab484",
+          "char_count": 1200,
+          "dense_rank_at_150": 40,
+          "sparse_positive_rank": 114,
+          "hybrid_rank_at_100": 69,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d955f69edda58d31a09a1db2",
+          "text_sha256": "d485bc935dd85426e7f40bae3a1510daa03d41a75eb5f75693d94b3042c421cd",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 10,
+          "hybrid_rank_at_100": 29,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_009aec9325f58167c92144b5",
+      "question": "اگر مالک ملک را طی مدت اجاره بفروشد، چه اتفاقی خواهد افتاد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:5f39d8e2d8f982ca90936982",
+          "text_sha256": "0badd60ad545119deff8dce9c0feb94ef30ae13767847e168b85d7587caf244d",
+          "char_count": 766,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_00bb65abf424b81d2d6f83cd",
+      "question": "چه کاری باید قبل از رفتن به فروشگاه انجام داد تا از الگوهای خرید کودکانه جلوگیری شود؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:7637cff7f68d22c5fd8c6034"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7637cff7f68d22c5fd8c6034",
+          "text_sha256": "2d79ab6db648b90737bdbbaf70006890711e96f0468cef9c1a5de9c559c3313a",
+          "char_count": 1200,
+          "dense_rank_at_150": 12,
+          "sparse_positive_rank": 22,
+          "hybrid_rank_at_100": 10,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:bcaff349b6f76c01a1de4a26",
+          "text_sha256": "4c59bcd7cf370603fe6ffc8f277453864ce06e479317c3e56b221998d7626ace",
+          "char_count": 1200,
+          "dense_rank_at_150": 29,
+          "sparse_positive_rank": 4,
+          "hybrid_rank_at_100": 5,
+          "exact_shared_terms": 10,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_00be7727b295239519c2bac9",
+      "question": "معنای اول به خودت بپرداز چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:96b67efa54e747ea5fd8717a",
+          "text_sha256": "1cd2dfb0cbab23e3cab5860bee854946487f4f8317e52fd35a1b71d1ee9c8fde",
+          "char_count": 1200,
+          "dense_rank_at_150": 14,
+          "sparse_positive_rank": 8,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:df522de54acc7296aa8a041d",
+          "text_sha256": "6806a3698055e5c023c6cf4987cae769ab449a7217591475df77561678432ada",
+          "char_count": 1200,
+          "dense_rank_at_150": 42,
+          "sparse_positive_rank": 10,
+          "hybrid_rank_at_100": 9,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_00bf0d3b2f76466bd6a5fcb7",
+      "question": "تغییرات قیمت سهام و دارایی‌های دیگر به چه صورت ارزیابی می‌شوند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0d52348c8cef30b38b39429b",
+          "text_sha256": "09ffdef5a721e9cf1df5a2e2507ef9aacba02ab280e70c30c128f0be68dba9cb",
+          "char_count": 335,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_00cf62f4ca95325a40855da5",
+      "question": "چند درصد از زنان احساس می‌کنند توانایی لازم برای مدیریت سرمایه‌شان را دارند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:b18054d2ca6f258e1f292aa4"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:b18054d2ca6f258e1f292aa4"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:b18054d2ca6f258e1f292aa4"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:3b0a41b78cd040c330671bb6",
+          "text_sha256": "f9a230e66b90da1e0b6713039000b726613caa87fe942d2cac43709260a70fe2",
+          "char_count": 1200,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 12,
+          "hybrid_rank_at_100": 3,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a31368bb4e14cda0122a42b8",
+          "text_sha256": "351dbc0dcd02c7ce6905dcfcdb742a5ec5033f9dfafb4c92104a10a9fdae3e82",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 12,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b18054d2ca6f258e1f292aa4",
+          "text_sha256": "7473d2b09e0b7d79718a7d2588b97b62d94286f010e744ee2845b626465e798b",
+          "char_count": 363,
+          "dense_rank_at_150": 40,
+          "sparse_positive_rank": 154,
+          "hybrid_rank_at_100": 53,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_00d4442732313fe19e85517a",
+      "question": "چه عاملی باعث ایجاد حس مقاومت مردم نسبت به پرداخت مالیات شده است؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:28e4e6136912b9b182a87cbe",
+          "chunk:baseline_phase1_char_safe:retrieval:eab02a8c509776ef341d50b0"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:eab02a8c509776ef341d50b0"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:28e4e6136912b9b182a87cbe",
+          "chunk:baseline_phase1_char_safe:retrieval:eab02a8c509776ef341d50b0"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:28e4e6136912b9b182a87cbe",
+          "text_sha256": "4e44f570671be3c3d847d20c3fe5ed7a0873aa0ef9518ddf3c2ccf725607abb2",
+          "char_count": 1200,
+          "dense_rank_at_150": 20,
+          "sparse_positive_rank": 66,
+          "hybrid_rank_at_100": 37,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a7a19a00775eae7691b080a8",
+          "text_sha256": "85d3381734444dd4a202755f5a2b93660b67503f431f3b8414610a40c72b5bb7",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:eab02a8c509776ef341d50b0",
+          "text_sha256": "932cb41b6c22e145362b84e8d4b0be8cdeaf093a33a2e919d8aff28181f275b6",
+          "char_count": 1200,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 53,
+          "hybrid_rank_at_100": 15,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01124b7a6c22870d0915d645",
+      "question": "پذیرش و رفتار درست در قبال امکانات داده‌شده به افراد چه کلیدی است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f0308e9b124d272723389d2d",
+          "text_sha256": "707abca22043548cf35fee9d69f153fab557f3e350cd10c5d60775e7ec884645",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 4,
+          "hybrid_rank_at_100": 8,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_011665634c931bc8eed1661b",
+      "question": "کارت اعتباری در نظام بانکداری بدون ربا چند مرحله دارد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:6cc6d40d8e1395a4414b96d8"
+        ],
+        "post_rerank": [],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:6cc6d40d8e1395a4414b96d8"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:3b3cff8bd701f739dcd598d1",
+          "text_sha256": "6eb5fad01d49d254f3ac88aba1724db456cd9f6db807410aea27d20d8ca24046",
+          "char_count": 1200,
+          "dense_rank_at_150": 13,
+          "sparse_positive_rank": 5,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:6cc6d40d8e1395a4414b96d8",
+          "text_sha256": "483a85bf4f9b17b4201654337c0fdb5f0fe84462cb41dc65deca718be9e4103e",
+          "char_count": 1200,
+          "dense_rank_at_150": 39,
+          "sparse_positive_rank": 20,
+          "hybrid_rank_at_100": 21,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_012abb2f0843bb7939485135",
+      "question": "دلالی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:f81cad25b067bff1b60791c7"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:f81cad25b067bff1b60791c7"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:f81cad25b067bff1b60791c7"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d14dbec96df30915e6a6ab82",
+          "text_sha256": "248cfd94ab82365c17650330ef6346c4ebdd538cbf48efe16d4e4dc3ad612181",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f81cad25b067bff1b60791c7",
+          "text_sha256": "f8959695a68e9bc6616500e8af1daf9b66a914f2e2b527b5670143db01ba9091",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_013c0cd2d8bb10c0b403b8e7",
+      "question": "جیم‌پاستارت چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:dc8bd18acfdd3b63e19ef327"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:dc8bd18acfdd3b63e19ef327"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:dc8bd18acfdd3b63e19ef327"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:dc8bd18acfdd3b63e19ef327",
+          "text_sha256": "04bf7b1b6a750e0308edd64ee224e1ee36d32f4003c1d7cf9151c6d5c0fa824e",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_015e8895f98657e2f86d7153",
+      "question": "چه چیزی باید حساب‌های مالی به طور روشن مشخص کنند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:148b619834a2665ff59c7185"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:148b619834a2665ff59c7185",
+          "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:148b619834a2665ff59c7185"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:148b619834a2665ff59c7185",
+          "text_sha256": "46ce4099d6f1204e631c33efdaf5f8439db22bb53381ab31ee5e3b96007904e8",
+          "char_count": 1200,
+          "dense_rank_at_150": 62,
+          "sparse_positive_rank": 514,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf",
+          "text_sha256": "bc949a6121d9543a5a7fc9cc06e047dff9edf9f41263e2aac6526021c874e304",
+          "char_count": 1200,
+          "dense_rank_at_150": 29,
+          "sparse_positive_rank": 20,
+          "hybrid_rank_at_100": 7,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0167b5cc7912457c638531bf",
+      "question": "چند درصد از ۱۰ درصد باقی‌مانده پس از شکست اول دوباره شکست می‌خورند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f679b0719869a9d2b028b484",
+          "text_sha256": "c68555ff246792caeaa24a27734e519bd3fc835238d183502dfb0b844c4cfa40",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0168524c1db2d3aa10620317",
+      "question": "دوره بازنشستگی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:167b5a16149e4fb8139a3b91",
+          "chunk:baseline_phase1_char_safe:retrieval:32e965421719a60f537939b9",
+          "chunk:baseline_phase1_char_safe:retrieval:85b091953b88f97b0d10231a"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:167b5a16149e4fb8139a3b91",
+          "chunk:baseline_phase1_char_safe:retrieval:32e965421719a60f537939b9"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:167b5a16149e4fb8139a3b91",
+          "chunk:baseline_phase1_char_safe:retrieval:32e965421719a60f537939b9",
+          "chunk:baseline_phase1_char_safe:retrieval:85b091953b88f97b0d10231a"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:167b5a16149e4fb8139a3b91",
+          "text_sha256": "21b2fbeb266f11968b3e9d8f1796cfa737a1e07742e18999ffae5b9f675c183b",
+          "char_count": 1200,
+          "dense_rank_at_150": 142,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:32e965421719a60f537939b9",
+          "text_sha256": "b94ea6238ce787e0eef8ad7c892f27e82928b59334e26e4ca1dfe70cdbc16696",
+          "char_count": 1200,
+          "dense_rank_at_150": 26,
+          "sparse_positive_rank": 12,
+          "hybrid_rank_at_100": 15,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:85b091953b88f97b0d10231a",
+          "text_sha256": "c626e8b844539a8668acc7d450ba1abd671ed22b5c7f90fb6fe6b59d2d0607d1",
+          "char_count": 1200,
+          "dense_rank_at_150": 20,
+          "sparse_positive_rank": 25,
+          "hybrid_rank_at_100": 24,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_019ff81d98e242e4c5a4120c",
+      "question": "کشورها برای چه امری نیاز به تدوین استراتژی‌های ملی دارند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:525a16d5f0433b10a2d11e35"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:525a16d5f0433b10a2d11e35"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:525a16d5f0433b10a2d11e35",
+          "text_sha256": "803364c7dc45a9a82db56a801567d6ea3a107c4776817301e4042fc487bb47bd",
+          "char_count": 747,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 12,
+          "hybrid_rank_at_100": 10,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:6943e1ca88275a87cd34fbee",
+          "text_sha256": "c2447f83a2bb30dd8edc8c1aa59cb62ed5433eb9a57c41a44a311ac4bac88713",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01a072e265ca02beb6895186",
+      "question": "قرض گرفتن در چه شرایطی ناپسند است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:da566284230c6917ba6e24ba",
+          "text_sha256": "10526da7fb782c521263484baa708831657f460f5324b488ba85d8a599c5b527",
+          "char_count": 1200,
+          "dense_rank_at_150": 5,
+          "sparse_positive_rank": 7,
+          "hybrid_rank_at_100": 5,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01a356b03416b94e5f375b90",
+      "question": "هر بازار مالی شامل چه چیزهایی است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2e633771083238684a4f0ecf",
+          "text_sha256": "1ee0311aafcbfd243c094fb26c11a193e1e8a9cc0ce52ce0c2fb84d3154acd95",
+          "char_count": 671,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 60,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01a767445da0a5860422cdd9",
+      "question": "بودجه‌بندی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:bff5d18bc2e5ee3b7c6f3ca1"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:bff5d18bc2e5ee3b7c6f3ca1"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:bff5d18bc2e5ee3b7c6f3ca1"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:bff5d18bc2e5ee3b7c6f3ca1",
+          "text_sha256": "eaf8be0519c5876750b0f77ff21066610503e961a25c0cbdf918b4e29c64c18e",
+          "char_count": 1200,
+          "dense_rank_at_150": 60,
+          "sparse_positive_rank": 317,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d6ca5ffeb65c01057fde4c0d",
+          "text_sha256": "0a2afbcccc8aa3ae4786f6c7100a0b3ea55063a4c734c4b033a1122b139cc9f4",
+          "char_count": 1200,
+          "dense_rank_at_150": 5,
+          "sparse_positive_rank": 14,
+          "hybrid_rank_at_100": 9,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01c3d17a45334dd00fd53b8d",
+      "question": "پدربزرگ پُل چه مقدار پولی را پرداخت کرده است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:dc9cae4aa9e853be632a8b1d"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7b1ae2cbd265c3ec621e9371",
+          "text_sha256": "7a2a36d8a8d5443ce96e45d2a4aa25f8f9f628973dc5d647a90ef03893ae20e0",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 9,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:dc9cae4aa9e853be632a8b1d",
+          "text_sha256": "f82f26f122c37202b09d4abdd13f375fb96c2cd12f9aa3c34d9d2199e0075ebc",
+          "char_count": 256,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 77,
+          "hybrid_rank_at_100": 7,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01e0807ac226060bb6396220",
+      "question": "قرض چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60",
+          "chunk:baseline_phase1_char_safe:retrieval:d3836e0129db06e5abefc1e2"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60",
+          "chunk:baseline_phase1_char_safe:retrieval:d3836e0129db06e5abefc1e2"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60",
+          "chunk:baseline_phase1_char_safe:retrieval:d3836e0129db06e5abefc1e2"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60",
+          "text_sha256": "3e610c5f697f2d572d60db190b18495462473049e5c7345a070d63c72d166699",
+          "char_count": 1200,
+          "dense_rank_at_150": 57,
+          "sparse_positive_rank": 144,
+          "hybrid_rank_at_100": 97,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d3836e0129db06e5abefc1e2",
+          "text_sha256": "64aacaf6f6ea74335212836424bc31473d735ea481f75c5fcc0cd69275a0f2e1",
+          "char_count": 1200,
+          "dense_rank_at_150": 12,
+          "sparse_positive_rank": 81,
+          "hybrid_rank_at_100": 32,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01ed228dfb52daf9f954f4bb",
+      "question": "چه احساسی از درون افراد موفق دارند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c019cef8d764b268a067d979",
+          "text_sha256": "fecb5993d71cb9b6d6586a767713a7e1b00224b551a90b80224c0e68e45e4ae4",
+          "char_count": 920,
+          "dense_rank_at_150": 90,
+          "sparse_positive_rank": 4,
+          "hybrid_rank_at_100": 4,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_01f52f3b01344f6c5ff3a0bd",
+      "question": "مهارت‌های مهم زندگی کدامند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:c6ed80fdc852073be070eb3b"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:c6ed80fdc852073be070eb3b"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:c6ed80fdc852073be070eb3b"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7a21f9eb727d34373b39b4cc",
+          "text_sha256": "6f6627a61575fe86a3d3ccd3144fd517e0224ba46cfd9669c97783a48815b8df",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 6,
+          "hybrid_rank_at_100": 9,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c6ed80fdc852073be070eb3b",
+          "text_sha256": "8c939209525ce6a6e425c1d951b8c7a0e6639e9ba2876076bec9bd4e5004d4a7",
+          "char_count": 745,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0229cbd9b9e3f4eb6a1e75e9",
+      "question": "علاقه، استعداد و نیاز جامعه فقط در چه جایی به هم می‌رسن؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:de4944894b5c7d351f03425e",
+          "text_sha256": "27b539186dfab8a44eb170ade77922bc4f080c1bc41b90337b3f9d16a4c402f3",
+          "char_count": 1200,
+          "dense_rank_at_150": 4,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_022b1ee40f448d3600c7062e",
+      "question": "چه بخشی از این نگرش به فرهنگ امروز منتقل شده است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:803eb67e8ee2d3af07f4af34",
+          "text_sha256": "886e7d77b4e06c7abc1637a14a13bed26e3abe48546444b17d06dc1d3862760a",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 10,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_02334153666620b131226985",
+      "question": "چه عواملی باعث تبدیل دوره بازنشستگی به بحران می‌شود؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2e6fe24852ef104ac96dfe50",
+          "text_sha256": "f0308fbd1098f1aa1730666604d14c3dffc75921c356379a378ed85f7d90e9f6",
+          "char_count": 1200,
+          "dense_rank_at_150": 14,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_023556c0b00f45b83373bdb8",
+      "question": "دکتر مارک هاینس دنیل چه دفتری در سنگاپور دارد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:417568edef1622fdd72f7193",
+          "text_sha256": "658a16e35051c086c9a3faa3e2cdf3559ed90bb91c670708b3e856a78713ecc5",
+          "char_count": 1121,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a9f7a03b1925f6ef8d223d9f",
+          "text_sha256": "02654592ea0c4e381d9e55f2142d0850b5aaa0b2d8ed97a374703bdf6f822d4c",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:debea7150f96e90f044c89df",
+          "text_sha256": "b0988884459882413dd84deb679f9f47a951c51f0821c553a6a59e257a8a1f41",
+          "char_count": 1200,
+          "dense_rank_at_150": 4,
+          "sparse_positive_rank": 7,
+          "hybrid_rank_at_100": 3,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_024493d0595fcf753a07e555",
+      "question": "در رویکردهای دوم و سوم، چه عاملی به عنوان عامل اصلی مطرح می‌شود؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:5248d29213ff2c0aee624590"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:5248d29213ff2c0aee624590",
+          "text_sha256": "a1250b1ac01f9cc7dd6df9d75edcf23b1fd5387ecce9f9dd93b1050dec78c3db",
+          "char_count": 1200,
+          "dense_rank_at_150": 23,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:5a1bdf7c4d33721a7ef6b55f",
+          "text_sha256": "0be10e92d4e95e0d5211687128a65ede33ce8e2be052d816e988880751165953",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_025cc3e7600b225ca544b7a6",
+      "question": "کار کردن در دوران کودکی چه چیزی را به کودک یاد می‌دهد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:a7c85ddb323ae23eb837f734",
+          "chunk:baseline_phase1_char_safe:retrieval:e9eb25f1747a4bc7541ec0b1"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:a7c85ddb323ae23eb837f734"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:a7c85ddb323ae23eb837f734"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a7c85ddb323ae23eb837f734",
+          "text_sha256": "77b8bdd1de58b8b89f0e0ea688541bb8f48ce0244c4fbdd5a8fa7eadefde0e75",
+          "char_count": 1023,
+          "dense_rank_at_150": 24,
+          "sparse_positive_rank": 124,
+          "hybrid_rank_at_100": 69,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e9eb25f1747a4bc7541ec0b1",
+          "text_sha256": "ebb85d0f694ad0355cdffeab930f4f6ed94c52d9cefbbd2a5d9f4097b51c5097",
+          "char_count": 1200,
+          "dense_rank_at_150": 147,
+          "sparse_positive_rank": 44,
+          "hybrid_rank_at_100": 57,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_026a73abd26794ee69301ee5",
+      "question": "کسب‌وکارهای آینده‌نگر سوال می‌پرسند که مردم چه مدتی بعد به چه چیزی نیاز دارند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:d7ec370eb2eb07cdb7a71f51"
+        ],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c0e1b9fbad8056a2ee49ec4e",
+          "text_sha256": "60cd0e609cef969c16143d8b20ae70636d782180e073ac9c2f40e8fcf1411f90",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 10,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d7ec370eb2eb07cdb7a71f51",
+          "text_sha256": "4b42843e7aae59b616fd936bd2ad70c45130e826fc8edb8911c5d82b9af321d3",
+          "char_count": 1200,
+          "dense_rank_at_150": 17,
+          "sparse_positive_rank": 417,
+          "hybrid_rank_at_100": 50,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_02892c7b81cec0ed44891574",
+      "question": "فلسفۀ داشتن و فلسفۀ بودن بر چه اصولی تأکید دارند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0b5d702511d3dc30ad26ed9d",
+          "chunk:baseline_phase1_char_safe:retrieval:b7e026cb8ac4f56852194820"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0b5d702511d3dc30ad26ed9d",
+          "chunk:baseline_phase1_char_safe:retrieval:b7e026cb8ac4f56852194820"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:0b5d702511d3dc30ad26ed9d",
+          "chunk:baseline_phase1_char_safe:retrieval:b7e026cb8ac4f56852194820"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0b5d702511d3dc30ad26ed9d",
+          "text_sha256": "78296d45b526863002cc1f894d1233d8e1d44009ed88416cb4a0240fb8c6b563",
+          "char_count": 570,
+          "dense_rank_at_150": 29,
+          "sparse_positive_rank": 288,
+          "hybrid_rank_at_100": 45,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:8fe172edfc9d0e58bc2367fa",
+          "text_sha256": "8b9c4eb64c4675be17910f4404ce2afc466e140c1f5c98d40859f7bc09634941",
+          "char_count": 1200,
+          "dense_rank_at_150": 4,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b7e026cb8ac4f56852194820",
+          "text_sha256": "bc62dd89e64c719825794285670262bc03212f4ed5c930ac5588aefc6cf08b4e",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 382,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_02ec361121d6016565eb8022",
+      "question": "اپلیکیشن توسعه‌یافته توسط تینک‌فوروارد چه کاری انجام می‌دهد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:c50288e49258f93ccd210a02"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:c50288e49258f93ccd210a02"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:c50288e49258f93ccd210a02"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:947be1f66ce8868eb1280b31",
+          "text_sha256": "9ee6af1eaf9add54139d3508446f58b4f608e7fbbbf577acf61e300e73233dc4",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c50288e49258f93ccd210a02",
+          "text_sha256": "5bca1affa90428baae87d4a1372a843277967d5e22885df2ede02c92ea6b7f20",
+          "char_count": 290,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1143,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0303f903c0eefc7d86c0d640",
+      "question": "نرخ بهره واقعی با چه چیزی مقایسه می‌شود؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e50b3eddce078e29e005575b",
+          "text_sha256": "4bbc416098d5d9d924034b110ee30599f8f7fc78d572ca4fed6288a449e5c611",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_030a07b7b88708bf441c744d",
+      "question": "محاسبه گر نرخ تورم بانک مرکزی برای چه منظوری استفاده می شود؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:3d59c82b9ebc1b873eb2dca0",
+          "text_sha256": "6c65a285c991abc2ddc90136de049e285f88fbac1deaa43412d7cbb99af0d39e",
+          "char_count": 172,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": false,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_032b555aa0bcdaf9fa8e554e",
+      "question": "اگر پرداخت قسط امکان پذیر نباشد، چه اتفاقی می‌افتد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:080d5a8af203205dc4bbaa60",
+          "text_sha256": "3e610c5f697f2d572d60db190b18495462473049e5c7345a070d63c72d166699",
+          "char_count": 1200,
+          "dense_rank_at_150": 5,
+          "sparse_positive_rank": 87,
+          "hybrid_rank_at_100": 18,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:48104fbda86321411a5f3411",
+          "text_sha256": "547d10e4e6a50a7c0d92bd4749fab7283780cf71540dabc9ae9ce397fbf60f52",
+          "char_count": 1200,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 25,
+          "hybrid_rank_at_100": 5,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0342e241d0deb980876b66ec",
+      "question": "چه چیزی می‌تواند اتفاق بیفتد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0189058e439087656caa220a"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0189058e439087656caa220a"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:0189058e439087656caa220a"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0189058e439087656caa220a",
+          "text_sha256": "6c00eb29b6c2122da0bc8777d82e3ab4385339aec10cc8707d33a1aaae259e2b",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 135,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_034c705ecf821cfe51f91443",
+      "question": "چه عواملی می‌توانند زندگی انسان‌ها را دچار تلاطم کنند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:bbec12bb7ae056023cce0113"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0b1188d3b55fe1e0cf5cc858",
+          "text_sha256": "b400b21bb56ec853ec38f739c7e2f6cdb63bb5159e48b52f7dacabcb4bc57c15",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 6,
+          "hybrid_rank_at_100": 7,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:bbec12bb7ae056023cce0113",
+          "text_sha256": "e0c37ce1ad6486fb7335667948c80f285983a7c5842d0a7e7e3dd694e67b7b0a",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 7,
+          "hybrid_rank_at_100": 9,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_034cc28c274bfcead2dd1f14",
+      "question": "سطح استرس مالی سیاه‌پوستان آمریکایی نسبت به سفیدپوستان آمریکایی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:8a9a6981fd1f182d9a6daf39"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:8a9a6981fd1f182d9a6daf39"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:8a9a6981fd1f182d9a6daf39"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:548ea0955bcc4b07de8a6f21",
+          "text_sha256": "be9d73fedfdc3091911ce1e2fe920503eac0a639cfd9695c386ff0cfdc08b686",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:8a9a6981fd1f182d9a6daf39",
+          "text_sha256": "30a3291e2b2a7064b97d6d858b88c2c9861bcb908dd1d88636941f059ec94ab5",
+          "char_count": 344,
+          "dense_rank_at_150": 141,
+          "sparse_positive_rank": 782,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_036969d00f29d5693cfeb73d",
+      "question": "افرادی که با کاهش قدرت کار و کسب درآمد خود مواجه شدند، با تمرکز بر تقویت روابط اجتماعی و ذهنیت خود چه چیزی داشتند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:138ea45969fc3d3c339e220c",
+          "text_sha256": "71f57b5c715956519cb11097141ab6fe0eff76f0724472c6de88ea102d072f03",
+          "char_count": 1200,
+          "dense_rank_at_150": 14,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:1c65528e46db2baeba579fa8",
+          "text_sha256": "f94f5836b5b637c05d2286f774bc1d10fa1183c412214a57da7bfabc0c94b607",
+          "char_count": 291,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 15,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": false,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_036f2522280f83d233f4635a",
+      "question": "روش رایج انسان‌ها چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949",
+          "text_sha256": "4d923f803bf092ae5c032befaf4f4af861872bc912ca5821dc4fe8a22ca3c06a",
+          "char_count": 1200,
+          "dense_rank_at_150": 37,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": 82,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0376addd6ecd42e595b86e34",
+      "question": "الگوی کودکانه خرید شامل چه چیزهایی می‌باشد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e04ddf83810b2c79c93f75bc",
+          "text_sha256": "46d289c7862dc1d6d786b004ec96a1772f614d4d1086c58a3d39359ab6d0b037",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 5,
+          "hybrid_rank_at_100": 4,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0378c3aa827a744aa4d963f4",
+      "question": "چه چیزی از مهم‌ترین آموزه‌های سواد مالی است؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:177bbe9d278900d8f748e53f",
+          "chunk:baseline_phase1_char_safe:retrieval:458cd4a26091aebef314ebe4"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:177bbe9d278900d8f748e53f"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:177bbe9d278900d8f748e53f"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:177bbe9d278900d8f748e53f",
+          "text_sha256": "f638b7f77d02ba6d0d67eef2ad4614873c6c5e8ab0f205da71a333049721986e",
+          "char_count": 496,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1880,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:458cd4a26091aebef314ebe4",
+          "text_sha256": "8d0c29695a8b8abf84d1d51513ec9299c471375704698107bb32041d883af279",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 5,
+          "hybrid_rank_at_100": 11,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_03794490cc58e5993e969021",
+      "question": "قسمت چندم برنامه چهلستون با موضوع «سواد مالی زنان خودسرپرست» پخش شد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:74c92e8dce8b53a63c1b3641",
+          "text_sha256": "72237535a237c443e31b98e53b54147f0e2ce7b7da2eda865c55358fc171047e",
+          "char_count": 611,
+          "dense_rank_at_150": 4,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_03c0ad744587e1a1a4895b43",
+      "question": "شاغلان پاره‌وقت چه گروه‌هایی درآمد خود را به طور چشمگیری بیش از حد پیش‌بینی می‌کنند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e42b593b4b83f5f19333df41",
+          "text_sha256": "484fd62243450485ab0f8455888e4095a081b000361f56d9ec1693220c0e822b",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 13,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f9aaee92117ed7fe611a86b7",
+          "text_sha256": "962f25a8f33591b938a8a3ee913b2e8d7b93f778f5f45cdd527257f49536b703",
+          "char_count": 578,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_03dfcc4837c7990e730ca129",
+      "question": "کلاهبرداران چه اقدامی را انجام می‌دهند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:392dea799858a34bd8f07a3b",
+          "chunk:baseline_phase1_char_safe:retrieval:b5f5c809531576345bb1a050",
+          "chunk:baseline_phase1_char_safe:retrieval:e0ed4915eaa95ea77f456baf",
+          "chunk:baseline_phase1_char_safe:retrieval:f407c72a40d257f59f1c4991"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:392dea799858a34bd8f07a3b",
+          "chunk:baseline_phase1_char_safe:retrieval:b5f5c809531576345bb1a050",
+          "chunk:baseline_phase1_char_safe:retrieval:f407c72a40d257f59f1c4991"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:392dea799858a34bd8f07a3b",
+          "chunk:baseline_phase1_char_safe:retrieval:b5f5c809531576345bb1a050",
+          "chunk:baseline_phase1_char_safe:retrieval:f407c72a40d257f59f1c4991"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:392dea799858a34bd8f07a3b",
+          "text_sha256": "d7ad1aaeaa7da2ac928318b1ae1b25579fc6ec1bf1bc055a53ae3bb77c849173",
+          "char_count": 1039,
+          "dense_rank_at_150": 49,
+          "sparse_positive_rank": 167,
+          "hybrid_rank_at_100": 64,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:9bfa9065ec9e6ec9c060ff66",
+          "text_sha256": "8622595b5c1d8220faec42c235b5826fd3416486383a62237974eba9c214d31e",
+          "char_count": 1200,
+          "dense_rank_at_150": 14,
+          "sparse_positive_rank": 9,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 1,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b5f5c809531576345bb1a050",
+          "text_sha256": "255198584a45178073d8958dc87057866630870f761cbc5a5612a6fd17cc83d3",
+          "char_count": 1200,
+          "dense_rank_at_150": 8,
+          "sparse_positive_rank": 86,
+          "hybrid_rank_at_100": 29,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e0ed4915eaa95ea77f456baf",
+          "text_sha256": "c77c42b8095919c4ce34274b2c847765d9da1421e493b2248326f62b67933c29",
+          "char_count": 1200,
+          "dense_rank_at_150": 9,
+          "sparse_positive_rank": 41,
+          "hybrid_rank_at_100": 21,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f407c72a40d257f59f1c4991",
+          "text_sha256": "de50bf29464031632d35e6ed03642d594a84fa3dcc33921f5c73502a437dbedb",
+          "char_count": 1200,
+          "dense_rank_at_150": 11,
+          "sparse_positive_rank": 97,
+          "hybrid_rank_at_100": 34,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_042b3b4a66eb395a4b644a7c",
+      "question": "این فیلم چه کسی براساس زندگی واقعی ساخته شده است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:1fad20870727ec5db7627d0b",
+          "text_sha256": "4fb3c36b997861633b2a450211d34da4701a572f806e48664279bd5499712a87",
+          "char_count": 1200,
+          "dense_rank_at_150": 7,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:46682e91a7c06af37aaa980c",
+          "text_sha256": "6ef236adaf8d697d87ddffbdcb021e34dde4b4fcd5b4786c5d45c66fb8314ce9",
+          "char_count": 391,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_043f6046117b8eff2bfa45ce",
+      "question": "چه زمانی فرد به «خریددرمانی» می‌پردازد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:84e6d533c894cda203842ea1",
+          "text_sha256": "0fba76a38e65865a6dd261bf435b8d67b8bf2bd9b64ddde279ccb781f64b2412",
+          "char_count": 1200,
+          "dense_rank_at_150": 8,
+          "sparse_positive_rank": 15,
+          "hybrid_rank_at_100": 7,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_04689c693e62efe0e131f687",
+      "question": "وظیفه اصلی صندوق اضطراری چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:1f69050cb2b375fd594f2d1d",
+          "chunk:baseline_phase1_char_safe:retrieval:52b938a4af2b158ce5576307",
+          "chunk:baseline_phase1_char_safe:retrieval:cf5a2bfa2b38888772b507bb"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:1f69050cb2b375fd594f2d1d",
+          "chunk:baseline_phase1_char_safe:retrieval:cf5a2bfa2b38888772b507bb"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:1f69050cb2b375fd594f2d1d",
+          "chunk:baseline_phase1_char_safe:retrieval:cf5a2bfa2b38888772b507bb"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:1f69050cb2b375fd594f2d1d",
+          "text_sha256": "502888fc298f5c308dc34762fd946bcae616c20af31101fc57dc317c930531e4",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:52b938a4af2b158ce5576307",
+          "text_sha256": "7e861e0bf2216c47fa6bb1e18472c58f2c8213213e75f7ec8acc7980b4d1b059",
+          "char_count": 1200,
+          "dense_rank_at_150": 86,
+          "sparse_positive_rank": 63,
+          "hybrid_rank_at_100": 78,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:cf5a2bfa2b38888772b507bb",
+          "text_sha256": "eace3edfeb1aaa22cc1f08f7d3f71055f4f4821ec18ca03625cac7f48ae122c3",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 701,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_047d65decfcdeb8258f10102",
+      "question": "شرکا مالک محتوای آموزشی در حوزۀ سواد مالی و اجتماعی چه می‌شوند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:226e09c108f5b15ec26635eb",
+          "text_sha256": "556040a484a3d48983d2d5da8153ce34c3ce5b931c495836b3e7a8c2a993ab16",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a0c870de7599cc8e43696725",
+          "text_sha256": "65e6d70c5bbee65726301d514a16f6dc521684b2b2ac69fdecfc8faf0ebe61d4",
+          "char_count": 1096,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_048470562f145391e7623eef",
+      "question": "تقلای مالی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:6b58c3f5febeb31f321acc0c",
+          "text_sha256": "b8659784695361c67b160aa98cc704f29d34f34afd4027736937bc117b56c4da",
+          "char_count": 1200,
+          "dense_rank_at_150": 8,
+          "sparse_positive_rank": 13,
+          "hybrid_rank_at_100": 7,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_048ecc88cffa639c69e6d497",
+      "question": "قرض عالی زمانی اتفاق می‌افتد که تسهیلات با نرخ بهره چند درصدی دریافت شود و پول به‌کار گرفته شده بازدهی بالاتری داشته باشد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:c519219d4697ceecde42251b"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:c519219d4697ceecde42251b"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:c519219d4697ceecde42251b"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7d73e31f76cb47fd629a833d",
+          "text_sha256": "e20855a335c51e5485a7b9ab2cdb77a5bbc5d729bc28eac6b737836eb7a03b4b",
+          "char_count": 1200,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 6,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c519219d4697ceecde42251b",
+          "text_sha256": "c30c71ec73574532db806b75ea14e09383ef8d9d4f127c163d983edb1be758c0",
+          "char_count": 425,
+          "dense_rank_at_150": 32,
+          "sparse_positive_rank": 588,
+          "hybrid_rank_at_100": 70,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c73e39a54676e0ddd993c3c7",
+          "text_sha256": "04939007a4be79f3a972e568e66c9cbb5bd8a28ecaf32c07ba456160037e6dca",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 11,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_04a367abfeffff4fc3a2e4d1",
+      "question": "نوجوانان باید از چه منابعی آگاه باشند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:8dd46a6b54249505ca586ed0",
+          "text_sha256": "66f0961bbeb7399ac2f1d442630034d96ad8d6e6fd346962f5355a55e37c30ac",
+          "char_count": 379,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_04a45e987eda76056f7d58a3",
+      "question": "چیست حباب در بازار طلا؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:ae934930245bc01acf272063"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:ae934930245bc01acf272063"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:ae934930245bc01acf272063"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:ae934930245bc01acf272063",
+          "text_sha256": "63e24d186e3425853b13d4354c9996cf2566e0c4c5ee05ca40f66017fe294b01",
+          "char_count": 1200,
+          "dense_rank_at_150": 35,
+          "sparse_positive_rank": 42,
+          "hybrid_rank_at_100": 26,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d595e6d28eefb8dd0b3d586d",
+          "text_sha256": "9b78ec0af7d47024c57fe6d1df21b30957697cc66570bd733522229d70f8cc44",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_04dba4a4873669eff9db853f",
+      "question": "امنیت مالی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:51ec9976a0d033e337c348b4",
+          "chunk:baseline_phase1_char_safe:retrieval:64cd38b4edfd7737dedb7a57",
+          "chunk:baseline_phase1_char_safe:retrieval:6a079bee030c2f820d3c6725"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:51ec9976a0d033e337c348b4",
+          "chunk:baseline_phase1_char_safe:retrieval:64cd38b4edfd7737dedb7a57",
+          "chunk:baseline_phase1_char_safe:retrieval:6a079bee030c2f820d3c6725"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:51ec9976a0d033e337c348b4",
+          "chunk:baseline_phase1_char_safe:retrieval:64cd38b4edfd7737dedb7a57",
+          "chunk:baseline_phase1_char_safe:retrieval:6a079bee030c2f820d3c6725"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:51ec9976a0d033e337c348b4",
+          "text_sha256": "c0235a9e1ae6418e7385f2a431fd81deb2cd4be38ac79ddf25d61aa8ab8df8b8",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1359,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:64cd38b4edfd7737dedb7a57",
+          "text_sha256": "7e65c5b5541f56440d1a2028fc8009bd8143998529d84093a17451730c4b19a4",
+          "char_count": 1200,
+          "dense_rank_at_150": 37,
+          "sparse_positive_rank": 20,
+          "hybrid_rank_at_100": 18,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:6a079bee030c2f820d3c6725",
+          "text_sha256": "67bd78e450424c8d1314e668e62e8e4118763947a5288d5dcd2cc1a2bb0bc61b",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1096,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_05045bd53eb7605e799f02d0",
+      "question": "قیمتی که دلارهایی که وجود دارند باید به فروش برسند چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:21313bda02c9fe20c9138aa8",
+          "text_sha256": "f69c729995c9c5ac296599688cafd4013e536cc3ebe9e8647a1716a1c4c96107",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 14,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0512e3e06d94aa130c19dcdf",
+      "question": "سواد مالی به چه چیزی مرتبط است؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:56d76003d8f50acc4d374c91",
+          "chunk:baseline_phase1_char_safe:retrieval:c0d9a220607ac9f4a31a6740"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:56d76003d8f50acc4d374c91",
+          "chunk:baseline_phase1_char_safe:retrieval:c0d9a220607ac9f4a31a6740"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:56d76003d8f50acc4d374c91",
+          "chunk:baseline_phase1_char_safe:retrieval:c0d9a220607ac9f4a31a6740"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:56d76003d8f50acc4d374c91",
+          "text_sha256": "bb361f07e5f664b0b17a244d4a6dc38b6ff06a239fb7912fad454c2496006107",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c0d9a220607ac9f4a31a6740",
+          "text_sha256": "62f0cd90a271c2abe786bb06b453630449aad86e754aff3ef556820c68fd9c85",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1233,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0517113e838423006fcec9ae",
+      "question": "کارگرانی که تحت تأثیر تصویر کودکان قرار می‌گیرند چه کسانی هستند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:76a13a8992688d1adc601c7d",
+          "text_sha256": "93d0be24b1e6165af9fe261a60e581f9704de9f2f1ee7ca82bb07e2af3202184",
+          "char_count": 1200,
+          "dense_rank_at_150": 55,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 4,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c451973d9e6d79ef185c5a7c",
+          "text_sha256": "199c0da7afa652546b1833bef2f7929c2b49cfd17c91f1f4d04bfff9e6cc8ce9",
+          "char_count": 592,
+          "dense_rank_at_150": 8,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 9,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0517142ef427382ce84531a5",
+      "question": "پولی که فقط در یک محل ثابت می‌ماند و بازدهی نداشته باشد، تعدادش چه تغییری می‌کند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:8b8d2573745c11907fb9a5ab",
+          "text_sha256": "6064178a58bfe8533a4860d5ae1f9d6ac0f3821e3656b9f6b385923e896b061b",
+          "char_count": 967,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 10,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_057341c21ab3337192f24e4c",
+      "question": "برنامه‌های سواد مالی در جهان به چه شکل‌های اساسی وجود دارند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:449b68043fdf98d66b72443a",
+          "text_sha256": "634a17d1af08e1708640f3c02667a0150923b1c968cb3b759cec0994796357cc",
+          "char_count": 999,
+          "dense_rank_at_150": 5,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 9,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0575e1138a01aa12628a1508",
+      "question": "ابزار بودجه چه اثری بر نوسانات درآمد نامنظم دارد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e9b00839eec8f94b61eefa8b",
+          "text_sha256": "5910697d38881384871f04778f6c2fb0219487b3ff14d8260de024e7c1d00996",
+          "char_count": 1200,
+          "dense_rank_at_150": 4,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 4,
+          "varis_hits": 1,
+          "variz_hits": 1,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0588767d7c475905cab006b2",
+      "question": "سازوکار سرمایه‌گذاری در بورس برای عموم مردم چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "chunk:baseline_phase1_char_safe:retrieval:65c5945b294b74175d3352cd"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "chunk:baseline_phase1_char_safe:retrieval:65c5945b294b74175d3352cd"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "chunk:baseline_phase1_char_safe:retrieval:65c5945b294b74175d3352cd"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "text_sha256": "1a24107edc0ff07a0ed208d38e5fbb1c5ec5bfe925f7be4e1360b30bac2b423f",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:65c5945b294b74175d3352cd",
+          "text_sha256": "db727359b05e772d291f09661a199c4f83f02c90405e59c66be0e4f000653b86",
+          "char_count": 845,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:ac176ae03ccd50389d48b3e7",
+          "text_sha256": "7b2a9e652af23d12c97a0d2ea7be82597ce7ad7f995883a33a3a343197cf29f3",
+          "char_count": 1200,
+          "dense_rank_at_150": 39,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_058eebd08a5d4cc1bacd95aa",
+      "question": "کودکانی که از تجربه‌های جدید ممانعت می‌شوند، در بزرگسالی چه اتفاقی می‌افتد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:20749d34c570f4a2e0d8512e"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:20749d34c570f4a2e0d8512e"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:20749d34c570f4a2e0d8512e"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:20749d34c570f4a2e0d8512e",
+          "text_sha256": "d8dd18bf99d77172f70ea90cf998f2e29361185398eedd3a404bcf0658da00e8",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:a0d4bda011844a24382f26d7",
+          "text_sha256": "48dafd4589f0fe69c123a288bc54cf1bdef174934702959e45865034ac7b7142",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 244,
+          "hybrid_rank_at_100": 4,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0590a1a785f5ae84f9f027fb",
+      "question": "چند کارآفرین از هر ده ناکام می‌شوند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:156321d18f51576feee594ff",
+          "text_sha256": "39aab4170398a12c2a8159ce4dceceac5de571d0367183fe80ee915bcfdae3db",
+          "char_count": 1200,
+          "dense_rank_at_150": 17,
+          "sparse_positive_rank": 5,
+          "hybrid_rank_at_100": 5,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7cc0f3b48383436d18512cdd",
+          "text_sha256": "50a194bcb2363c7587d0181188206488bebb0c7e9809bca4f2bc16522d2c9cbd",
+          "char_count": 1200,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 4,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_059a37b516595bc161be767c",
+      "question": "افزایش درآمد بدون تغییر الگوی هزینه چه اثری بر ثروت خالص دارد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:42d44965070276e590673539",
+          "text_sha256": "09714f4df16bea8a669353143f082b1f663b94d23223a7878224f58432fb82a8",
+          "char_count": 1200,
+          "dense_rank_at_150": 5,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_05d08be4e700c188de494d52",
+      "question": "وضعیت افرادی که برنامه‌ای برای زندگی مالی خود ندارند چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d39aee2fdec83eee4f9dee13",
+          "text_sha256": "1c9c175c21c056fed42ae6da8ed9f8667bda9852a62c61f60b82f1e62ea6d5a8",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f99479c1911d6c26c4d75742",
+          "text_sha256": "b9ee49bff00b44c3e7713581d35d90a18d7691bbe34e21fa93fea621f1ffa94c",
+          "char_count": 977,
+          "dense_rank_at_150": 50,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 4,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_05f4f5787788a22b0bfbf4eb",
+      "question": "اعتیاد به وام چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "chunk:baseline_phase1_char_safe:retrieval:ac176ae03ccd50389d48b3e7"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "chunk:baseline_phase1_char_safe:retrieval:ac176ae03ccd50389d48b3e7"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "chunk:baseline_phase1_char_safe:retrieval:ac176ae03ccd50389d48b3e7"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2960253ca8a68090e5333fd2",
+          "text_sha256": "1a24107edc0ff07a0ed208d38e5fbb1c5ec5bfe925f7be4e1360b30bac2b423f",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 192,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:65c5945b294b74175d3352cd",
+          "text_sha256": "db727359b05e772d291f09661a199c4f83f02c90405e59c66be0e4f000653b86",
+          "char_count": 845,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:ac176ae03ccd50389d48b3e7",
+          "text_sha256": "7b2a9e652af23d12c97a0d2ea7be82597ce7ad7f995883a33a3a343197cf29f3",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 252,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_05f8941ee6be25c3b4e17eb7",
+      "question": "دارایی‌ها چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:1ae6ca538fb3744011430357",
+          "text_sha256": "fc33f47c3c6b3ddec6940bb7787d6c5f11ffc86b2048356ad21a3e65b6069371",
+          "char_count": 1010,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_06069f0faa4b1188494b8c40",
+      "question": "ما باید چه کاری انجام دهیم؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:868cc630498415478db708ad"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:868cc630498415478db708ad"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:868cc630498415478db708ad"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:868cc630498415478db708ad",
+          "text_sha256": "000f2aa29f5e3f7ea89213b9f27f5b16b706327e2ed4ab5524f8a0d60f29bcc0",
+          "char_count": 523,
+          "dense_rank_at_150": 40,
+          "sparse_positive_rank": 387,
+          "hybrid_rank_at_100": 87,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_063423a7963ebe78a5d5e15c",
+      "question": "تلنگر زدن چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:76a13a8992688d1adc601c7d",
+          "text_sha256": "93d0be24b1e6165af9fe261a60e581f9704de9f2f1ee7ca82bb07e2af3202184",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c451973d9e6d79ef185c5a7c",
+          "text_sha256": "199c0da7afa652546b1833bef2f7929c2b49cfd17c91f1f4d04bfff9e6cc8ce9",
+          "char_count": 592,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 5,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0634a6fcfa14eb228e7c19de",
+      "question": "مفهوم وام به عنوان بخشی از آموزش مالی کودکان چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:f60fa1cb74822cb2aa2a38c1"
+        ],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f60fa1cb74822cb2aa2a38c1",
+          "text_sha256": "78f0b39912a89c0cc328eb9cd4d1812f849b60a4edb5478b7301174d1694ccc8",
+          "char_count": 922,
+          "dense_rank_at_150": 36,
+          "sparse_positive_rank": 36,
+          "hybrid_rank_at_100": 22,
+          "exact_shared_terms": 6,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_066d8bacb7d5db5ddba3de24",
+      "question": "افرادی که حساب بانکی دارند از چه چیزی استفاده می‌کنند؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:59691d906070ef0ffc2a79f2"
+        ],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:59691d906070ef0ffc2a79f2",
+          "text_sha256": "c0f33f96c160f479eb7dbe5ec11de5a846cbe6ceedd9169bf884c3ed56bc090d",
+          "char_count": 1200,
+          "dense_rank_at_150": 37,
+          "sparse_positive_rank": 13,
+          "hybrid_rank_at_100": 18,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_068deb2d924a2f6039be455c",
+      "question": "چند برنامه سرمایه‌گذاری می‌توانیم قاعدتاً داشته باشیم؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:d4162b88dbab7cb6996ac852",
+          "text_sha256": "ea1361a749d7f8850bbbaafcfbb5762c8fb12cb5199bfefac1d3b4249d5f0535",
+          "char_count": 1200,
+          "dense_rank_at_150": 9,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_06a2225ff7a4b410c1c6dda5",
+      "question": "درست قضا خوردن چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:072bd2ccdc4452d3487b967c",
+          "text_sha256": "90cded10ea5ca3513e3f7f0615675e629a0e0df81864fee3a966365d3f1ae393",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:483144a8e9ebbb62ce81123b",
+          "text_sha256": "4f71f55b840f899a324847eb51d54d8dee51416fa472f327b0776850f930f7fd",
+          "char_count": 1200,
+          "dense_rank_at_150": 45,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 3,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_06d145801302c1bce90c655d",
+      "question": "هدف درک مبادله کالا با کالا چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:878c8df3022b62b56bf75126",
+          "text_sha256": "19eb29dc26fb9eca967be42994bdb03aa2c0ead2c91a09dd141c8f5b23f23d8c",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_06f3e6d3756459923fa95d23",
+      "question": "فعال کردن رمز یک‌بارمصرف کارت بانکی برای جلوگیری از کلاهبرداری‌های مالی چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:2313387282fc30c460fe176b",
+          "chunk:baseline_phase1_char_safe:retrieval:2d5edd029d5b31a64ea1167f",
+          "chunk:baseline_phase1_char_safe:retrieval:4973cd065f709cb67e58866f",
+          "chunk:baseline_phase1_char_safe:retrieval:5a479b007329c90db3e84bd6",
+          "chunk:baseline_phase1_char_safe:retrieval:ced9de04025bde9fab6aba70"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:2313387282fc30c460fe176b",
+          "chunk:baseline_phase1_char_safe:retrieval:2d5edd029d5b31a64ea1167f",
+          "chunk:baseline_phase1_char_safe:retrieval:4973cd065f709cb67e58866f",
+          "chunk:baseline_phase1_char_safe:retrieval:5a479b007329c90db3e84bd6",
+          "chunk:baseline_phase1_char_safe:retrieval:ced9de04025bde9fab6aba70"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:2313387282fc30c460fe176b",
+          "chunk:baseline_phase1_char_safe:retrieval:2d5edd029d5b31a64ea1167f",
+          "chunk:baseline_phase1_char_safe:retrieval:4973cd065f709cb67e58866f",
+          "chunk:baseline_phase1_char_safe:retrieval:5a479b007329c90db3e84bd6",
+          "chunk:baseline_phase1_char_safe:retrieval:ced9de04025bde9fab6aba70"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2313387282fc30c460fe176b",
+          "text_sha256": "37e4f707bc9e49db994add72c5528e6441317889146bf733f9d46e88df8e28d5",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 826,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2d5edd029d5b31a64ea1167f",
+          "text_sha256": "1795a2633a9e12702e1a3fcfa87b19b1f3cd671d4296fd644954e8cbd817d70a",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:4973cd065f709cb67e58866f",
+          "text_sha256": "71118e520a08126b53166c4b3da8f29304a852925b55dc79541f76f97560c34e",
+          "char_count": 1200,
+          "dense_rank_at_150": 112,
+          "sparse_positive_rank": 22,
+          "hybrid_rank_at_100": 51,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 5,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:5a479b007329c90db3e84bd6",
+          "text_sha256": "f3f1b3237c7fd04c3acef3a42061c6ca1f6e825edc3fa752625e72d33a6109a7",
+          "char_count": 802,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 818,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:9a94bc962e29920c7ca0f8d2",
+          "text_sha256": "1922b973dee833a1331a7dc379161cbae8051f881cfc3b014d455c2562673987",
+          "char_count": 1200,
+          "dense_rank_at_150": 4,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 9,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:ced9de04025bde9fab6aba70",
+          "text_sha256": "e3c4f259da62ee44275d1925b3c9849e70c9bb92a4bbab20ff563be751a60b78",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_07133477bf4f41c55448a584",
+      "question": "قرض چه احساساتی در بدهکار ایجاد می‌کند و چه تأثیری بر انجام وظایف دینی او دارد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:21d496b42e584bf04854901a",
+          "text_sha256": "cd7105b2c1ac102fae5338fd650e2d123ae7cb1d84589b1092f0460e0efef337",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 9,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": true
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:8156186c67cdfa7eabf813a6",
+          "text_sha256": "9e75140b9179d41bd36b2ab72e7fd105f8f45cfff3de6540af3ed260facf2b72",
+          "char_count": 1031,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 8,
+          "hybrid_rank_at_100": 2,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": true
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_071b850299e24e9a513c2148",
+      "question": "بودجه به چه معنی است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:aea7e77c9b3071198cbb7601"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:aea7e77c9b3071198cbb7601",
+          "text_sha256": "104d83c2a79110dfe8d5dff4b7bdfcd3f7e5a91da081f268b5eec342d7698adb",
+          "char_count": 1200,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_074f4a68d1347f8e1cf68cb3",
+      "question": "برنامه چهلستون به چه چیزی می‌پردازد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:253bf1c5c169d135d0cbc566",
+          "chunk:baseline_phase1_char_safe:retrieval:b8359b080f2e47db43222909"
+        ],
+        "post_rerank": [],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:253bf1c5c169d135d0cbc566"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:253bf1c5c169d135d0cbc566",
+          "text_sha256": "d9f901f519f2255ccddb5fa2b7326495af17a04ddafbb3ea6450f557685f9c72",
+          "char_count": 598,
+          "dense_rank_at_150": 19,
+          "sparse_positive_rank": 13,
+          "hybrid_rank_at_100": 15,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b8359b080f2e47db43222909",
+          "text_sha256": "c7172c1c95f187cfc9b24f8aa31e7c76ae0db635e1fc4a90c24aefd96feadf62",
+          "char_count": 609,
+          "dense_rank_at_150": 73,
+          "sparse_positive_rank": 27,
+          "hybrid_rank_at_100": 39,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_075b3a2156dc725f6a496476",
+      "question": "بیمه آتش‌سوزی چه نوع بیمه‌ای است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e0c514760f8b302ef426bfbb",
+          "text_sha256": "bbd6fc4a514d1027f7383ecdf341d57e0200b60c61180c378eb6f093107704d9",
+          "char_count": 1200,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 11,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0765d6df23eeadbd8b0330dd",
+      "question": "تب کارآفرینی شدت گرفتن چند آسیب جدی دارد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:fad831ea6481cfa4c9b7c16a"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:fad831ea6481cfa4c9b7c16a"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:fad831ea6481cfa4c9b7c16a"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:156321d18f51576feee594ff",
+          "text_sha256": "39aab4170398a12c2a8159ce4dceceac5de571d0367183fe80ee915bcfdae3db",
+          "char_count": 1200,
+          "dense_rank_at_150": 17,
+          "sparse_positive_rank": 10,
+          "hybrid_rank_at_100": 6,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7cc0f3b48383436d18512cdd",
+          "text_sha256": "50a194bcb2363c7587d0181188206488bebb0c7e9809bca4f2bc16522d2c9cbd",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:fad831ea6481cfa4c9b7c16a",
+          "text_sha256": "5d9e7dfcd5875c52aab9dd36fc2c36825b65cf8e023557f17ccbc0c25d14a5d1",
+          "char_count": 323,
+          "dense_rank_at_150": 71,
+          "sparse_positive_rank": 313,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 1,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0777139b8e3b7797d32db1a2",
+      "question": "موضوع قسمت سیزدهم برنامه چهلستون چه بود؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b06fa8ba39782443d9fee9f8",
+          "text_sha256": "aaf7ebe7195c07d91611950e0ef1532e884858b5a184c3c286b61e44cdd3cf01",
+          "char_count": 592,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_077f21bcb15b5f927f2c9569",
+      "question": "الگوی «خرید بازاریابانه» چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:3a695edb3114db4b013f2e17",
+          "chunk:baseline_phase1_char_safe:retrieval:bd7c93c7f7ab0d712422637e"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:3a695edb3114db4b013f2e17",
+          "chunk:baseline_phase1_char_safe:retrieval:bd7c93c7f7ab0d712422637e"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:3a695edb3114db4b013f2e17",
+          "chunk:baseline_phase1_char_safe:retrieval:bd7c93c7f7ab0d712422637e"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:3a695edb3114db4b013f2e17",
+          "text_sha256": "948d6f10a80bf70aa4ef4a263edc2d0cffede4a162efcd844eb116f1dc389ddb",
+          "char_count": 1200,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 50,
+          "hybrid_rank_at_100": 15,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:4348541b0d461d93d9ddff2e",
+          "text_sha256": "5ab64a5c85e5f507dfd312a1476d0f0929cd9e2dee1f31722c698040f06353a2",
+          "char_count": 724,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:bd7c93c7f7ab0d712422637e",
+          "text_sha256": "9ee582f3ab7763cbbbfc4283004e94e7163eb71950e30843d7f7f533eaece492",
+          "char_count": 1200,
+          "dense_rank_at_150": 31,
+          "sparse_positive_rank": 44,
+          "hybrid_rank_at_100": 34,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_079fbf4408d9c9c646985962",
+      "question": "تلاش اصلی تبلیغات در جذب مخاطبان چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:35995d4b8bd7bb8f387be268"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:35995d4b8bd7bb8f387be268"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:35995d4b8bd7bb8f387be268"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:35995d4b8bd7bb8f387be268",
+          "text_sha256": "f75c1981467aff0230647f5b3b656fa2fefe369b108b2349f31b3e6e42d04224",
+          "char_count": 1200,
+          "dense_rank_at_150": 9,
+          "sparse_positive_rank": 57,
+          "hybrid_rank_at_100": 21,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:3e167bd4d2a81026d32883e0",
+          "text_sha256": "ef65d5d4ce2d861c7226474a94fbcaef7980b556ccebff51c0890f422794feb7",
+          "char_count": 286,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:70786cd620bf0363ac440a7d",
+          "text_sha256": "8f47e16534f14b20a924f2da621d8baf63f1a73d25c82fe98a67f4403012e261",
+          "char_count": 1200,
+          "dense_rank_at_150": 3,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 3,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_07a81bf49f8ac8c710a4413c",
+      "question": "نام صندوق کمک به دیگرانه چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:4f39f047da24337f7da50525",
+          "text_sha256": "794bac3955e9a9f1a5a020e80b1a013956523e1cc74f76e0e3907df69f48a3a8",
+          "char_count": 1200,
+          "dense_rank_at_150": 50,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 4,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_07b12b5e3ee4593599b14b43",
+      "question": "ابزار خوب چه کاری باید انجام دهد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:31393b5dfc73eb7ed9c96806"
+        ],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:31393b5dfc73eb7ed9c96806",
+          "text_sha256": "adadb9a6cafdf3872e13971a329559026cadd23a60d77c5282de3de8e56e54ff",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 29,
+          "hybrid_rank_at_100": 47,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_07cdc654518b51d075e9773d",
+      "question": "چه چیزی به عنوان سیگنالی برای اجتناب از بورس می‌باشد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:e1149ad9e6753f0290034608"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:e1149ad9e6753f0290034608"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:e1149ad9e6753f0290034608"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:05e0baacf78f6ea624c44c2f",
+          "text_sha256": "684eda54b08ba5fa9de5271a0476cbe4aee2692005e526f86a8d3e1cda97a0e1",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:e1149ad9e6753f0290034608",
+          "text_sha256": "b46455d566a84ccb7d66c5e3e61de096daed49bd705122a1ca2ee9a946b12bf1",
+          "char_count": 1200,
+          "dense_rank_at_150": 35,
+          "sparse_positive_rank": 38,
+          "hybrid_rank_at_100": 22,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_07f34cc3054c5d60ebfc4b45",
+      "question": "کودکان از چند گروه از اطرافیان تأثیر می‌پذیرند و آن چه گروه‌هایی هستند؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:28d90fbd50140545cc7f9496",
+          "text_sha256": "813ef23bf6c580e67de39f037eaaf7c4350b4088894967a15bb890f283fa4cf8",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 9,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_082c099b88b4a70aea965dc5",
+      "question": "سقف پرداخت‌های بین بانکی چگونه می‌تواند باشد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:f074779c16c516ad40e6c1e7"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:10c82a1129073c6c76182710",
+          "text_sha256": "c5a6f2f554b078a71093960341bbeb399caed1cd4f763524523034f0d3d4aeaa",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f074779c16c516ad40e6c1e7",
+          "text_sha256": "7691fe3a10759486b3ea41e28cf4c9a8cd177e98c5bd6d3047eb8cf07e3e04ef",
+          "char_count": 1200,
+          "dense_rank_at_150": 2,
+          "sparse_positive_rank": 9,
+          "hybrid_rank_at_100": 3,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_086b108fcc6b2abb230b17c2",
+      "question": "چند سال شاگردی برای تبدیل شدن به کارشناس یک حرفه لازم است؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:b4883b5edf68402cf75ea77a"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:519fc6609ac294ac21ce5b8d",
+          "text_sha256": "0092fadcb6436511d488d60ada606cacb7dac0e09373ac7ed0ef8e9231f7747b",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b4883b5edf68402cf75ea77a",
+          "text_sha256": "d4520429f842bc94083b8c3fd0bc259aefee674263117fc25c58bf540091816a",
+          "char_count": 1200,
+          "dense_rank_at_150": 11,
+          "sparse_positive_rank": 9,
+          "hybrid_rank_at_100": 7,
+          "exact_shared_terms": 8,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_08724e61ad1570c007cb18ad",
+      "question": "اولین گام برای کاهش هزینه‌ها چیست؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:59a5df0de5e0e31d12993412",
+          "text_sha256": "c20898ec005ff10ba4e1ae8b9b453a3aa9c725f7cacb81621c0685be6823e779",
+          "char_count": 1200,
+          "dense_rank_at_150": 18,
+          "sparse_positive_rank": 3,
+          "hybrid_rank_at_100": 5,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_08d6edc6d1d2e79b61a21d27",
+      "question": "پس‌انداز ممکن است چه ویژگی‌ای داشته باشد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949",
+          "text_sha256": "4d923f803bf092ae5c032befaf4f4af861872bc912ca5821dc4fe8a22ca3c06a",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 205,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_08da2577585c848568a81d75",
+      "question": "چه چیزی باید در مقایسه قیمت کالاها در نظر گرفته شود؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:ab7daf23f9d7b9c45bb68c50"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:ab7daf23f9d7b9c45bb68c50"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:ab7daf23f9d7b9c45bb68c50"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:013e91b89716f4ba5d2000f1",
+          "text_sha256": "a69545a3440599664504f242bec3a0440c3f377bb6b84263660a33216dc3ff4d",
+          "char_count": 1200,
+          "dense_rank_at_150": 19,
+          "sparse_positive_rank": 7,
+          "hybrid_rank_at_100": 8,
+          "exact_shared_terms": 7,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:ab7daf23f9d7b9c45bb68c50",
+          "text_sha256": "ca3585bb5db2b70042dc778b8bbc8909b940c581664e918c036c751d61e24ec0",
+          "char_count": 375,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 524,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_09095f408de0aadcbe1106aa",
+      "question": "سواد مالی برای کی لازم است و چه نتیجه‌ای دارد؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:1f13e961c39cacf6cf428801",
+          "chunk:baseline_phase1_char_safe:retrieval:aa37d2d5a5efbf530d3a18ee"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:1f13e961c39cacf6cf428801",
+          "chunk:baseline_phase1_char_safe:retrieval:aa37d2d5a5efbf530d3a18ee"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:1f13e961c39cacf6cf428801",
+          "chunk:baseline_phase1_char_safe:retrieval:aa37d2d5a5efbf530d3a18ee"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:1f13e961c39cacf6cf428801",
+          "text_sha256": "227da0629dff3132dadb1bdadf8e5495ab050c7da5d1b1ff3d70fe99e278ec91",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 602,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:aa37d2d5a5efbf530d3a18ee",
+          "text_sha256": "092596908ba6b5414c028fa4044bf45de3332d52230b519bf00495f3fb57f268",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 825,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 5,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_0914b57879c163dbc3a2cfee",
+      "question": "هزینه ثابت چیست؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf",
+          "chunk:baseline_phase1_char_safe:retrieval:abf81bd9c5866392c38c63ba"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:216d0402bab133025c3e0cca",
+          "text_sha256": "a6bf048347c2166c57fc601ded93aca44b7974b3ee1cd15f646b2a8655f24224",
+          "char_count": 1200,
+          "dense_rank_at_150": 1,
+          "sparse_positive_rank": 2,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf",
+          "text_sha256": "bc949a6121d9543a5a7fc9cc06e047dff9edf9f41263e2aac6526021c874e304",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": null,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 0,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:abf81bd9c5866392c38c63ba",
+          "text_sha256": "d67ecbb814b52746085075033d8f357739130afeb6d236daf3458859e939a489",
+          "char_count": 1200,
+          "dense_rank_at_150": 104,
+          "sparse_positive_rank": 16,
+          "hybrid_rank_at_100": 19,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_093468aa9a3ecbfbce5c5199",
+      "question": "چه کاری باید انجام دهید؟",
+      "reference_misses": {
+        "pre_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949",
+          "chunk:baseline_phase1_char_safe:retrieval:5dc03fe07c2fa1f4c1425cd3"
+        ],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949",
+          "chunk:baseline_phase1_char_safe:retrieval:5dc03fe07c2fa1f4c1425cd3"
+        ],
+        "final": [
+          "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949",
+          "chunk:baseline_phase1_char_safe:retrieval:5dc03fe07c2fa1f4c1425cd3"
+        ]
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0e66a48bcc5a687d64a06949",
+          "text_sha256": "4d923f803bf092ae5c032befaf4f4af861872bc912ca5821dc4fe8a22ca3c06a",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 102,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:5dc03fe07c2fa1f4c1425cd3",
+          "text_sha256": "2d8f0d98dc5acebde860bc9aa16b638c2b319167b0f44c9fe31a19318b9e7ef7",
+          "char_count": 1200,
+          "dense_rank_at_150": null,
+          "sparse_positive_rank": 89,
+          "hybrid_rank_at_100": null,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    },
+    {
+      "candidate_id": "golden_v2_candidate_09735f7a8d0257ddd5aa2596",
+      "question": "شهریار چه کاری انجام می‌داد؟",
+      "reference_misses": {
+        "pre_rerank": [],
+        "post_rerank": [
+          "chunk:baseline_phase1_char_safe:retrieval:9ff539ca459210a6944386a7",
+          "chunk:baseline_phase1_char_safe:retrieval:b6decba9d807f3765ff0ffe4"
+        ],
+        "final": []
+      },
+      "relevant_chunks": [
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:9ff539ca459210a6944386a7",
+          "text_sha256": "346a774593ba28c41ff8b4e5de8c027fdcdd24d65fe0edd1fa6256a197f0736b",
+          "char_count": 1200,
+          "dense_rank_at_150": 90,
+          "sparse_positive_rank": 10,
+          "hybrid_rank_at_100": 9,
+          "exact_shared_terms": 2,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        },
+        {
+          "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:b6decba9d807f3765ff0ffe4",
+          "text_sha256": "e350b85f0a66daca2a792c1e71822b314a4da02d43b430df1ea77ba4fcd6c419",
+          "char_count": 1200,
+          "dense_rank_at_150": 6,
+          "sparse_positive_rank": 1,
+          "hybrid_rank_at_100": 1,
+          "exact_shared_terms": 3,
+          "varis_hits": 0,
+          "variz_hits": 0,
+          "has_zwnj": true,
+          "arabic_letter_variant": false
+        }
+      ]
+    }
+  ],
+  "typo": {
+    "واریس": {
+      "chunks": {
+        "chunk:baseline_phase1_char_safe:retrieval:e9b00839eec8f94b61eefa8b": 1
+      },
+      "golden_questions": {},
+      "locked_queries": {},
+      "locked_gold_chunks": [
+        "chunk:baseline_phase1_char_safe:retrieval:e9b00839eec8f94b61eefa8b"
+      ]
+    },
+    "واریز": {
+      "chunks": {
+        "chunk:baseline_phase1_char_safe:retrieval:818460cb64f667981e594987": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:a3d22be83742c699c0888ba1": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:72a05b50c18f303832f0460f": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:4203a7f4e4b6d3c5c6fd4f40": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:7e1a8e7dc860860c3aef7e20": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:2a88aad78865dd830c97cdc2": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:34692b7a84611d7232bb09a6": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:9bfa9065ec9e6ec9c060ff66": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:f9eccce713b154d6464e0bda": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:ca29c8e453d86ac1a9ea3527": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:22fbc5c0bbd04267b71572f5": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:fe4624b08bc59c73d1938845": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:75d6b2bd69ab431f3f848423": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:d8c918e70d1ddf01c369c2ec": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:4973cd065f709cb67e58866f": 5,
+        "chunk:baseline_phase1_char_safe:retrieval:bdaa1dbb4248a2b5c8af5a1c": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:ce387dafd6e928cba94d07c5": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:960b6b972ef95cfe615eff93": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:f6af49bd2993bbadef60e500": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:9ae2598378ee5503ce087c1f": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:a6cdc7795c06f6540403df2e": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:87f5d98f99e47468fbbfc5dd": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:24fc7cd7e1a4ae7689e39561": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:d865ca022de209520738e618": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:486841f2d2e60a45ab2ca72e": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:b7347fc879c48906e7c69652": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:b35ae7eb6634868940ebd2c2": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:ca20bee6f45724856159098b": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:9e91795bbcf9dd9d34503b3a": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:384776b043d6d3fb53c64844": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:48768afc6f8a397b0ae5bc22": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:11d8aff7a53567dd6a3ce0b2": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:cd575ee2d1d29bfaff6cda80": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:6c91c6ff8abd22f31b243074": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:7271afebb4a07898633a2ff0": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:1dc53737b4b761aa394e4cc5": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:9377614c89c650d707c92a48": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:37a628c62cde646aef607735": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:fb74772846d32f2a6991eadd": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:5db070345303620bbddb0e31": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:0d7e28a2c05afde2c08c53a9": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:9dc0896df64a44e564f275b6": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:03faa5a0dad6175e2b2f0c65": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:e02575fba520bee2200d7db9": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:44e39e94672e32161d2c4e86": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:404374ddc98f24d9aa5f817d": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:e9b00839eec8f94b61eefa8b": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:69a6637c209a4557e793ec3c": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:5205b25b5cb37e8c1fc91a85": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:31e310c02573a4f2ca35a70d": 2,
+        "chunk:baseline_phase1_char_safe:retrieval:707ac53b6384c00852768472": 3,
+        "chunk:baseline_phase1_char_safe:retrieval:83d6ebfccb9c5186b6364755": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:fba8b94760777bca05448426": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:2564dc7fc6e18da8037f3d22": 1,
+        "chunk:baseline_phase1_char_safe:retrieval:fe38061044a231cf9db5f7ca": 1
+      },
+      "golden_questions": {
+        "golden_v2_candidate_b26deab539e0904cd591f6ac": 1,
+        "golden_v2_candidate_15f7fa2f49d96e50a767f7ce": 1,
+        "golden_v2_candidate_c63f16602407fe31e2354b40": 1,
+        "golden_v2_candidate_be20c02499e7252b9f94573a": 1
+      },
+      "locked_queries": {},
+      "locked_gold_chunks": [
+        "chunk:baseline_phase1_char_safe:retrieval:4973cd065f709cb67e58866f",
+        "chunk:baseline_phase1_char_safe:retrieval:9bfa9065ec9e6ec9c060ff66",
+        "chunk:baseline_phase1_char_safe:retrieval:e9b00839eec8f94b61eefa8b"
+      ]
+    }
+  },
+  "orthography_eligible_ids": [],
+  "screen": [
+    {
+      "depth": 100,
+      "dense_weight": 0.25,
+      "Recall@1": 0.32166666666666666,
+      "Precision@1": 0.5,
+      "HitRate@1": 0.5,
+      "MRR@1": 0.5,
+      "Recall@3": 0.4483333333333333,
+      "Precision@3": 0.24,
+      "HitRate@3": 0.59,
+      "MRR@3": 0.5433333333333333,
+      "Recall@5": 0.5066666666666667,
+      "Precision@5": 0.16,
+      "HitRate@5": 0.66,
+      "MRR@5": 0.5588333333333333,
+      "Recall@10": 0.6453333333333333,
+      "Precision@10": 0.10400000000000001,
+      "HitRate@10": 0.79,
+      "MRR@10": 0.5772301587301587
+    },
+    {
+      "depth": 100,
+      "dense_weight": 0.35,
+      "Recall@1": 0.32166666666666666,
+      "Precision@1": 0.5,
+      "HitRate@1": 0.5,
+      "MRR@1": 0.5,
+      "Recall@3": 0.4483333333333333,
+      "Precision@3": 0.24,
+      "HitRate@3": 0.59,
+      "MRR@3": 0.5433333333333333,
+      "Recall@5": 0.5266666666666666,
+      "Precision@5": 0.166,
+      "HitRate@5": 0.67,
+      "MRR@5": 0.5613333333333334,
+      "Recall@10": 0.6653333333333333,
+      "Precision@10": 0.10700000000000001,
+      "HitRate@10": 0.81,
+      "MRR@10": 0.5808253968253968
+    },
+    {
+      "depth": 100,
+      "dense_weight": 0.4,
+      "Recall@1": 0.305,
+      "Precision@1": 0.48,
+      "HitRate@1": 0.48,
+      "MRR@1": 0.48,
+      "Recall@3": 0.44166666666666665,
+      "Precision@3": 0.23666666666666666,
+      "HitRate@3": 0.58,
+      "MRR@3": 0.53,
+      "Recall@5": 0.5166666666666667,
+      "Precision@5": 0.164,
+      "HitRate@5": 0.66,
+      "MRR@5": 0.548,
+      "Recall@10": 0.6603333333333333,
+      "Precision@10": 0.10600000000000001,
+      "HitRate@10": 0.8,
+      "MRR@10": 0.5684365079365079
+    },
+    {
+      "depth": 100,
+      "dense_weight": 0.45,
+      "Recall@1": 0.31,
+      "Precision@1": 0.48,
+      "HitRate@1": 0.48,
+      "MRR@1": 0.48,
+      "Recall@3": 0.45166666666666666,
+      "Precision@3": 0.24,
+      "HitRate@3": 0.6,
+      "MRR@3": 0.535,
+      "Recall@5": 0.5486666666666666,
+      "Precision@5": 0.17200000000000001,
+      "HitRate@5": 0.7,
+      "MRR@5": 0.558,
+      "Recall@10": 0.6603333333333333,
+      "Precision@10": 0.10600000000000001,
+      "HitRate@10": 0.8,
+      "MRR@10": 0.571968253968254
+    },
+    {
+      "depth": 100,
+      "dense_weight": 0.55,
+      "Recall@1": 0.2683333333333333,
+      "Precision@1": 0.44,
+      "HitRate@1": 0.44,
+      "MRR@1": 0.44,
+      "Recall@3": 0.4583333333333333,
+      "Precision@3": 0.24,
+      "HitRate@3": 0.61,
+      "MRR@3": 0.5166666666666667,
+      "Recall@5": 0.5286666666666666,
+      "Precision@5": 0.168,
+      "HitRate@5": 0.69,
+      "MRR@5": 0.5346666666666666,
+      "Recall@10": 0.6303333333333333,
+      "Precision@10": 0.101,
+      "HitRate@10": 0.77,
+      "MRR@10": 0.5469285714285714
+    },
+    {
+      "depth": 125,
+      "dense_weight": 0.25,
+      "Recall@1": 0.32166666666666666,
+      "Precision@1": 0.5,
+      "HitRate@1": 0.5,
+      "MRR@1": 0.5,
+      "Recall@3": 0.4483333333333333,
+      "Precision@3": 0.24,
+      "HitRate@3": 0.59,
+      "MRR@3": 0.5433333333333333,
+      "Recall@5": 0.5016666666666667,
+      "Precision@5": 0.158,
+      "HitRate@5": 0.65,
+      "MRR@5": 0.5568333333333333,
+      "Recall@10": 0.6453333333333333,
+      "Precision@10": 0.10400000000000001,
+      "HitRate@10": 0.79,
+      "MRR@10": 0.5770079365079365
+    },
+    {
+      "depth": 125,
+      "dense_weight": 0.35,
+      "Recall@1": 0.32166666666666666,
+      "Precision@1": 0.5,
+      "HitRate@1": 0.5,
+      "MRR@1": 0.5,
+      "Recall@3": 0.4583333333333333,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.6,
+      "MRR@3": 0.5466666666666666,
+      "Recall@5": 0.5316666666666666,
+      "Precision@5": 0.168,
+      "HitRate@5": 0.68,
+      "MRR@5": 0.5636666666666666,
+      "Recall@10": 0.6653333333333333,
+      "Precision@10": 0.10700000000000001,
+      "HitRate@10": 0.81,
+      "MRR@10": 0.5816031746031746
+    },
+    {
+      "depth": 125,
+      "dense_weight": 0.4,
+      "Recall@1": 0.315,
+      "Precision@1": 0.49,
+      "HitRate@1": 0.49,
+      "MRR@1": 0.49,
+      "Recall@3": 0.45666666666666667,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.59,
+      "MRR@3": 0.5383333333333333,
+      "Recall@5": 0.5166666666666667,
+      "Precision@5": 0.164,
+      "HitRate@5": 0.66,
+      "MRR@5": 0.5543333333333333,
+      "Recall@10": 0.6603333333333333,
+      "Precision@10": 0.10600000000000001,
+      "HitRate@10": 0.8,
+      "MRR@10": 0.5748968253968254
+    },
+    {
+      "depth": 125,
+      "dense_weight": 0.45,
+      "Recall@1": 0.31,
+      "Precision@1": 0.48,
+      "HitRate@1": 0.48,
+      "MRR@1": 0.48,
+      "Recall@3": 0.4666666666666667,
+      "Precision@3": 0.24666666666666665,
+      "HitRate@3": 0.61,
+      "MRR@3": 0.5383333333333333,
+      "Recall@5": 0.5536666666666666,
+      "Precision@5": 0.17400000000000002,
+      "HitRate@5": 0.71,
+      "MRR@5": 0.5608333333333333,
+      "Recall@10": 0.6553333333333333,
+      "Precision@10": 0.10500000000000001,
+      "HitRate@10": 0.8,
+      "MRR@10": 0.5731626984126984
+    },
+    {
+      "depth": 125,
+      "dense_weight": 0.55,
+      "Recall@1": 0.2683333333333333,
+      "Precision@1": 0.44,
+      "HitRate@1": 0.44,
+      "MRR@1": 0.44,
+      "Recall@3": 0.4683333333333333,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.62,
+      "MRR@3": 0.5183333333333333,
+      "Recall@5": 0.5286666666666666,
+      "Precision@5": 0.168,
+      "HitRate@5": 0.69,
+      "MRR@5": 0.5343333333333333,
+      "Recall@10": 0.6353333333333333,
+      "Precision@10": 0.10200000000000001,
+      "HitRate@10": 0.77,
+      "MRR@10": 0.546952380952381
+    },
+    {
+      "depth": 150,
+      "dense_weight": 0.25,
+      "Recall@1": 0.32166666666666666,
+      "Precision@1": 0.5,
+      "HitRate@1": 0.5,
+      "MRR@1": 0.5,
+      "Recall@3": 0.4583333333333333,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.6,
+      "MRR@3": 0.5466666666666666,
+      "Recall@5": 0.5066666666666667,
+      "Precision@5": 0.16,
+      "HitRate@5": 0.65,
+      "MRR@5": 0.5576666666666666,
+      "Recall@10": 0.6453333333333333,
+      "Precision@10": 0.10400000000000001,
+      "HitRate@10": 0.79,
+      "MRR@10": 0.5776031746031746
+    },
+    {
+      "depth": 150,
+      "dense_weight": 0.35,
+      "Recall@1": 0.32166666666666666,
+      "Precision@1": 0.5,
+      "HitRate@1": 0.5,
+      "MRR@1": 0.5,
+      "Recall@3": 0.4583333333333333,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.6,
+      "MRR@3": 0.5483333333333333,
+      "Recall@5": 0.535,
+      "Precision@5": 0.17,
+      "HitRate@5": 0.68,
+      "MRR@5": 0.5653333333333334,
+      "Recall@10": 0.6653333333333333,
+      "Precision@10": 0.10700000000000001,
+      "HitRate@10": 0.81,
+      "MRR@10": 0.5835753968253968
+    },
+    {
+      "depth": 150,
+      "dense_weight": 0.4,
+      "Recall@1": 0.31,
+      "Precision@1": 0.48,
+      "HitRate@1": 0.48,
+      "MRR@1": 0.48,
+      "Recall@3": 0.45666666666666667,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.59,
+      "MRR@3": 0.535,
+      "Recall@5": 0.5366666666666666,
+      "Precision@5": 0.168,
+      "HitRate@5": 0.68,
+      "MRR@5": 0.5545,
+      "Recall@10": 0.6553333333333333,
+      "Precision@10": 0.10500000000000001,
+      "HitRate@10": 0.79,
+      "MRR@10": 0.5705515873015873
+    },
+    {
+      "depth": 150,
+      "dense_weight": 0.45,
+      "Recall@1": 0.3,
+      "Precision@1": 0.47,
+      "HitRate@1": 0.47,
+      "MRR@1": 0.47,
+      "Recall@3": 0.45666666666666667,
+      "Precision@3": 0.24333333333333332,
+      "HitRate@3": 0.6,
+      "MRR@3": 0.53,
+      "Recall@5": 0.5536666666666666,
+      "Precision@5": 0.17400000000000002,
+      "HitRate@5": 0.71,
+      "MRR@5": 0.555,
+      "Recall@10": 0.6503333333333333,
+      "Precision@10": 0.10400000000000001,
+      "HitRate@10": 0.79,
+      "MRR@10": 0.5664563492063492
+    },
+    {
+      "depth": 150,
+      "dense_weight": 0.55,
+      "Recall@1": 0.2683333333333333,
+      "Precision@1": 0.44,
+      "HitRate@1": 0.44,
+      "MRR@1": 0.44,
+      "Recall@3": 0.4583333333333333,
+      "Precision@3": 0.24,
+      "HitRate@3": 0.61,
+      "MRR@3": 0.515,
+      "Recall@5": 0.5336666666666666,
+      "Precision@5": 0.17,
+      "HitRate@5": 0.69,
+      "MRR@5": 0.534,
+      "Recall@10": 0.6386666666666667,
+      "Precision@10": 0.10300000000000001,
+      "HitRate@10": 0.77,
+      "MRR@10": 0.5466190476190477
+    }
+  ],
+  "selected": {
+    "depth": 150,
+    "dense_weight": 0.35,
+    "Recall@1": 0.32166666666666666,
+    "Precision@1": 0.5,
+    "HitRate@1": 0.5,
+    "MRR@1": 0.5,
+    "Recall@3": 0.4583333333333333,
+    "Precision@3": 0.24333333333333332,
+    "HitRate@3": 0.6,
+    "MRR@3": 0.5483333333333333,
+    "Recall@5": 0.535,
+    "Precision@5": 0.17,
+    "HitRate@5": 0.68,
+    "MRR@5": 0.5653333333333334,
+    "Recall@10": 0.6653333333333333,
+    "Precision@10": 0.10700000000000001,
+    "HitRate@10": 0.81,
+    "MRR@10": 0.5835753968253968
+  },
+  "baseline_sha256": {
+    "locked_gate_100_ids.json": "7da40406fc08d94b1a20b6e446340ab5dc4f585effb34cabe1dfa82a34550503",
+    "results_per_query.jsonl": "d5ad0b49ae47d36b8bccf29c68bfd34130b2ae90a14d1a4fa1326764af453ae6",
+    "results_per_query_completed.jsonl": "a0793db34ed1bdcd51e1fbbc8a6f57190dcd1c3f62148d4eddc437bac268a3fc",
+    "baseline_summary.json": "5d67ccff11527f70a0f063093e36e213db6b7f4aee00a1580d8d2089030faf04",
+    "baseline_summary_completed.json": "c832adb5cec69f2174ca209f70f6b35d500976364278a652d723f80ac4c03484"
+  }
+}
