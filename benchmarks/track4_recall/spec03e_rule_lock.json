@@ -1,0 +1,13 @@
+{
+  "rule": {
+    "quota_weight": 0.8,
+    "character_weight": 0.19999999999999996,
+    "promotion_depth": 10,
+    "rrf_k": 10,
+    "replaced_rank": 10,
+    "require_strict_onnx_and_quota_preference": true
+  },
+  "source_audit_sha256": "765627fdd02030aecf9ec23a099fe5e025169589269f379e9e7a32263c792b5f",
+  "source_trace_sha256": "e11e82992db9787f6e797f01f0f9e9f53b25140f04e2d7bd3c93aa1c71cc01a9",
+  "gate": "Strictly higher Final Recall@10 on N=299 and N=399, with no drop at Recall@1/3/5 on N=299."
+}

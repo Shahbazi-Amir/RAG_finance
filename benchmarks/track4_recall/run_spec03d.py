@@ -20,7 +20,21 @@ HOOK = b"; _spec03d_capture(dense_ids, doc_ids, chosen, hybrid, local, quota, ch
 
 def run():
     manifest, _, qrels = inputs()
-    reference = reference100(manifest)
+    capture_trace(TRACE, reference100(manifest), qrels)
+
+
+def capture_trace(path, reference, qrels):
+    exists = path.exists()
+    raw = path.read_bytes() if exists else b""
+    if raw and not raw.endswith(b"\n"):
+        raise ValueError("Existing rank trace ends with an incomplete line")
+    previous = read_rows(raw)
+    if len(previous) > len(reference):
+        raise ValueError("Existing trace has more rows than the reference")
+    for row, old in zip(previous, reference):
+        validate_row(row, old, qrels[old["candidate_id"]][0])
+    if len(previous) == len(reference):
+        return
     questions = {r["candidate_id"]:r["evaluation_content"]["question"] for r in read_rows(
         subprocess.check_output(["git","show",f"HEAD:{GOLD}"],cwd=ROOT))}
     captured = {}
@@ -42,11 +56,11 @@ def run():
 
     os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
     timing = {}
-    with ExitStack() as stack, TRACE.open("x",encoding="utf-8") as out:
+    with ExitStack() as stack, path.open("a" if exists else "x",encoding="utf-8") as out:
         with patch.object(exp.baseline,"pinned",instrument):
             retrieve,boundaries,_,_ = exp.prepare_worker(stack,timing)
         retrieve.__globals__["_spec03d_capture"]=capture
-        for i,old in enumerate(reference,1):
+        for i,old in enumerate(reference[len(previous):],len(previous)+1):
             key=old["candidate_id"]
             gold,question_hash=qrels[key]
             assert sha(questions[key].encode())==question_hash
@@ -59,7 +73,7 @@ def run():
             validate_row(record,old,gold)
             out.write(canonical(record).decode()+"\n")
             out.flush()
-            print(f"Captured {i}/100, {obs['t_total_ms']:.3f} ms",flush=True)
+            print(f"Captured {i}/{len(reference)}, {obs['t_total_ms']:.3f} ms",flush=True)
 
 
 def validate_row(row,old,gold):
