@@ -1,0 +1,66 @@
+{
+  "n": 100,
+  "timestamp_utc": "2026-11-28T00:12:58.547112+00:00",
+  "git_head": "3162588eca5b10c34eb9a907a13c59bb7d45ed87",
+  "engine": {
+    "path": "_RAG_finance_NB23_speed_quality_outputs/NB23_PERF_CACHE01_TRIGRAM_PRIVATE_V4/private_char_cache_engine.py",
+    "sha256": "91a1a34628f221f7f8bc892a0fb6a917328817dae1328856d84aad7f880f406e",
+    "entry_point": "retrieve_context",
+    "c011": {
+      "filename": "C011.population_boundary.a3ffce372eab24e210bedae9b2b6087dc2493e45805c4c27836d223a6578fe80.json",
+      "sha256": "a3ffce372eab24e210bedae9b2b6087dc2493e45805c4c27836d223a6578fe80"
+    }
+  },
+  "dataset": {
+    "golden": {
+      "bytes": 10049406,
+      "file_bytes_sha256": "b9ca18e710686ddca48a25c637840b716adb306717cafd8ec7c96ce9e182e6f2",
+      "matches_prior_binding": true,
+      "path": "artifacts/phase2/golden_dataset_v2/golden_dataset_v2.jsonl",
+      "records": 3813
+    },
+    "split_receipt": {
+      "path": "reports/phase2/release/NB22.C056.retrieval_verification/C056.independent_retrieval_metric_verification.ff6d6e136043929e0156e43f6ea75e65bd64f40ab7bcdafef90a4ba40901de22.json",
+      "sha256": "ff6d6e136043929e0156e43f6ea75e65bd64f40ab7bcdafef90a4ba40901de22"
+    },
+    "split_counts": {
+      "development": 2664,
+      "test": 1149
+    },
+    "split": "development",
+    "development_ids_sha256": "589f440d93f1cfd7ca75b552642bc496a1fbb5e428524697bb86c85ad9a9822d",
+    "gold_mapping_sha256": "42216f67665cfc50697789dffe4eb550839ee22bcbfc0489accc407519dad4d1",
+    "question_field": "evaluation_content.question",
+    "source_has_split_field": false
+  },
+  "environment": {
+    "os": "macOS-12.7.6-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "cpu_count": 8,
+    "ram_bytes": null,
+    "cpu_model": null,
+    "python": "3.11.3 (v3.11.3:f3909b8bc8, Apr  4 2023, 20:12:10) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "venv": "/Library/Frameworks/Python.framework/Versions/3.11",
+    "packages": {
+      "onnxruntime": "1.16.3",
+      "qdrant-client": "1.18.0",
+      "numpy": "1.24.3",
+      "transformers": "4.53.2",
+      "tokenizers": "0.21.2",
+      "sentence-transformers": "5.0.0"
+    }
+  },
+  "baseline_sha256": {
+    "locked_gate_100_ids.json": "7da40406fc08d94b1a20b6e446340ab5dc4f585effb34cabe1dfa82a34550503",
+    "results_per_query.jsonl": "d5ad0b49ae47d36b8bccf29c68bfd34130b2ae90a14d1a4fa1326764af453ae6",
+    "results_per_query_completed.jsonl": "a0793db34ed1bdcd51e1fbbc8a6f57190dcd1c3f62148d4eddc437bac268a3fc",
+    "baseline_summary.json": "5d67ccff11527f70a0f063093e36e213db6b7f4aee00a1580d8d2089030faf04",
+    "baseline_summary_completed.json": "c832adb5cec69f2174ca209f70f6b35d500976364278a652d723f80ac4c03484"
+  },
+  "dense_logical_sha256": "2fc5e50ebbd1e1e66d59c703eb48f1367b2d3deadfed62efb9d5a5e6959f7ef4",
+  "harness_sha256": "67446c11ed67e7edb42321f047c92fab653669447e3a4de5bb103705b8339e90",
+  "onnx_intra_op_num_threads": 4,
+  "warmups": 1,
+  "verification_scope": "once_per_worker",
+  "n5_summary_sha256": "547e34068ddd3e20283ad7ed3ce20eed8a10fc128d3d4ea902a937015155f55e"
+}
