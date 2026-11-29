@@ -1,0 +1,27 @@
+{
+  "winner": null,
+  "policies": {
+    "G1_locator": [
+      "locator",
+      3,
+      0
+    ],
+    "G1_adjacent": [
+      "adjacent",
+      3,
+      1
+    ],
+    "G2_character40": [
+      "lexical",
+      40,
+      0
+    ],
+    "G2_character80": [
+      "lexical",
+      80,
+      0
+    ]
+  },
+  "token_cap": 128,
+  "n100_trace_sha256": "e11e82992db9787f6e797f01f0f9e9f53b25140f04e2d7bd3c93aa1c71cc01a9"
+}
