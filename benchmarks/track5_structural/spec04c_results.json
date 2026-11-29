@@ -1,0 +1,89 @@
+{
+  "lock_sha256": "5426eb6ade4b5c92dc775a1ef3109e8d118a8f90abd8f66ccd225df50b11deab",
+  "cohorts": {
+    "100": {
+      "control": {
+        "n": 100,
+        "healthy": 59,
+        "healthy_regressions": [],
+        "metrics": {
+          "Hybrid100": 0.845,
+          "Recall@1": 0.3283333333333333,
+          "Recall@3": 0.5333333333333333,
+          "Recall@5": 0.6453333333333333,
+          "Recall@10": 0.729,
+          "MRR@10": 0.632984126984127
+        },
+        "total_ms": {
+          "mean": 28566.77222913102,
+          "p50": 27876.21836399194,
+          "p95": 39039.420262495696
+        },
+        "peak_rss_mb": 1890.373632,
+        "collection": "track5_04c_control_f0485a313a92",
+        "rows_sha256": "e3c2961906b1116830a18c13de981368b968d7b24badd62fa23c3fa8a03ffb93",
+        "protected_hashes": 17,
+        "rollback": true,
+        "injected_pairs": 0
+      },
+      "structure": {
+        "n": 100,
+        "healthy": 59,
+        "healthy_regressions": [],
+        "metrics": {
+          "Hybrid100": 0.8483333333333334,
+          "Recall@1": 0.3283333333333333,
+          "Recall@3": 0.5333333333333333,
+          "Recall@5": 0.6453333333333333,
+          "Recall@10": 0.729,
+          "MRR@10": 0.6335396825396825
+        },
+        "total_ms": {
+          "mean": 19966.357610510895,
+          "p50": 17257.171814504545,
+          "p95": 28038.625165206027
+        },
+        "peak_rss_mb": 2261.36064,
+        "collection": "track5_04c_structure_f4e77bdc7dc2",
+        "rows_sha256": "4a88b3d6a6f74efd8b672ac4d6f1901a8f784b22ac1d4f44af9fc9d6b8ec0583",
+        "protected_hashes": 17,
+        "rollback": true,
+        "injected_pairs": 103
+      }
+    }
+  },
+  "slices": {
+    "locator_scope": {
+      "pairs": 12,
+      "queries": 9,
+      "control": {
+        "Hybrid100": 0,
+        "Final10": 0
+      },
+      "structure": {
+        "Hybrid100": 1,
+        "Final10": 0
+      }
+    },
+    "boundary": {
+      "pairs": 5,
+      "queries": 5,
+      "control": {
+        "Hybrid100": 0,
+        "Final10": 0
+      },
+      "structure": {
+        "Hybrid100": 0,
+        "Final10": 0
+      }
+    }
+  },
+  "advance": false,
+  "protected_current": true,
+  "verdict": "HOLD_BASELINE",
+  "n100_gate": {
+    "hybrid_shortfall": 0.006666666666666599,
+    "final_shortfall": 0.031000000000000028,
+    "healthy_regressions": 0
+  }
+}

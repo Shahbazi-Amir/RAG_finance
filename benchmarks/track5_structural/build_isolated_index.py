@@ -53,13 +53,21 @@ def assert_isolated(path,root):
 
 
 @contextmanager
-def build(files):
+def build(files, *, namespace="track5_04b_control", structure=None):
     """Disk clone preserves point/vector ordering, with a new local collection name."""
     from qdrant_client import QdrantClient
 
     digest=identity(files)
+    if namespace not in {"track5_04b_control","track5_04c_control","track5_04c_structure"}:
+        raise ValueError("Unapproved collection namespace")
+    if (namespace=="track5_04c_structure")!=(structure is not None):
+        raise ValueError("Structural namespace requires its bound layout")
+    layout = None
+    if structure is not None:
+        layout=json.dumps(structure,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+        digest=hashlib.sha256((digest+"|"+hashlib.sha256(layout).hexdigest()).encode()).hexdigest()
     tag=digest[:12]
-    collection=f"track5_04b_control_{tag}"
+    collection=f"{namespace}_{tag}"
     with tempfile.TemporaryDirectory(prefix=f"index_{tag}_",dir=HERE) as directory:
         root=Path(directory).resolve()
         dense=root/f"qdrant_{tag}"
@@ -81,6 +89,8 @@ def build(files):
             shutil.copyfile(source,dest)
             if file_hash(dest)!=files[str(source.relative_to(ROOT))]:
                 raise ValueError(f"Lexical copy differs for {name}")
+        if layout is not None:
+            (lexical/f"structure_{tag}.json").write_bytes(layout)
         client=QdrantClient(path=str(dense))
         try:
             found=[entry.name for entry in client.get_collections().collections]
@@ -91,6 +101,8 @@ def build(files):
         receipt=dict(digest=digest,tag=tag,collection=collection,storage_relative=str(dense.relative_to(HERE)),
                      lexical_relative=str(lexical.relative_to(HERE)),points=3488,
                      method="SQLite snapshot clone with local metadata rename and frozen BM25 copy")
+        if layout is not None:
+            receipt["structure_sha256"]=hashlib.sha256(layout).hexdigest()
         try:
             yield dense,lexical,collection,receipt
         finally:

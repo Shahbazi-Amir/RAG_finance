@@ -1,0 +1,16 @@
+{
+  "rule": {
+    "anchors": 10,
+    "max_additions": 4,
+    "neighbor_distance": 1,
+    "window_chars": 220,
+    "query_term_scoring": "NFKC diagnostic term overlap; fixed-corpus IDF",
+    "canonical_projection": "Selected original child only; no parent or rendered-neighbor credit"
+  },
+  "layout_sha256": "f0f7c33f521d18f39666034da59635ffc7a46fc9240a0786f3fa1d6852bc4dbb",
+  "target": {
+    "Hybrid100": 0.855,
+    "Recall@10": 0.76,
+    "healthy_regressions": 0
+  }
+}
