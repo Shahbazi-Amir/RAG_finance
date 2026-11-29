@@ -58,9 +58,9 @@ def build(files, *, namespace="track5_04b_control", structure=None):
     from qdrant_client import QdrantClient
 
     digest=identity(files)
-    if namespace not in {"track5_04b_control","track5_04c_control","track5_04c_structure"}:
+    if namespace not in {"track5_04b_control","track5_04c_control","track5_04c_structure","track5_04d_lexical"}:
         raise ValueError("Unapproved collection namespace")
-    if (namespace=="track5_04c_structure")!=(structure is not None):
+    if (namespace in {"track5_04c_structure","track5_04d_lexical"})!=(structure is not None):
         raise ValueError("Structural namespace requires its bound layout")
     layout = None
     if structure is not None:

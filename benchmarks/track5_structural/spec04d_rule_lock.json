@@ -1,0 +1,45 @@
+{
+  "rule": {
+    "dense_depth": 150,
+    "sparse_depth": 150,
+    "hybrid_depth": 100,
+    "dense_weight": 0.4,
+    "sparse_weight": 0.6,
+    "onnx_pairs": 100,
+    "aliases": [
+      [
+        "جیمپاستارت",
+        "جامپاستارت"
+      ],
+      [
+        "دلالی",
+        "واسطهگری"
+      ],
+      [
+        "ضمانتنامه",
+        "گارانتی"
+      ],
+      [
+        "وامدهی",
+        "لندتک"
+      ],
+      [
+        "رمزپویا",
+        "رمزیکبارمصرف"
+      ],
+      [
+        "مالیاتستانی",
+        "مالیاتگیری"
+      ]
+    ],
+    "expansion": "One missing alternate per matching group at half the original query term frequency.",
+    "gates": {
+      "Hybrid100": 0.89,
+      "Recall@10": 0.8,
+      "healthy_regressions": 0
+    }
+  },
+  "source": "Frozen V4",
+  "clean_control_sha256": "e3c2961906b1116830a18c13de981368b968d7b24badd62fa23c3fa8a03ffb93",
+  "qrels_sha256": "42216f67665cfc50697789dffe4eb550839ee22bcbfc0489accc407519dad4d1"
+}
