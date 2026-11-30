@@ -24,4 +24,4 @@
 ## یکپارچگی، امنیت و قیدهای ثابت
 - تطابق **`17/17` هش SHA-256 مرجع** پیش و پس از اجرا تأیید شد.
 - مسیرهای ممنوعه، فایل‌های اصلی `0600` در `NB22E.C055`، ایندکس پایهٔ Qdrant، شاخه‌های دیگر و `RAG_finance_app` کاملاً دست‌نخورده ماندند.
-- دو فایل `notebooks/phase2/25_nb23_engine_repair_lab.ipynb` و `notebooks/phase2/NB23_Deep_Audit_FA_2026-11-24.md` دست‌نخورده و خارج از `stage` و `commit` باقی ماندند.
+- دو فایل `notebooks/phase2/25_nb23_engine_repair_lab.ipynb` و `notebooks/phase2/NB23_Deep_Audit_FA_2026-11-24.md` خارج از `stage` و `commit` باقی ماندند.
