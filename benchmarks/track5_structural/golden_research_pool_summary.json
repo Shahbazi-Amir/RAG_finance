@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "after_id_and_agreement": 85575,
+    "conflicting_labels": 3734,
+    "heldout_id_or_split": 14509,
+    "heldout_question_text_or_claim": 1029,
+    "heldout_source_document_or_locator": 81884,
+    "none_overlaps_frozen_qrels": 3,
+    "paired_NONE": 1094,
+    "paired_SUFFICIENT": 214,
+    "retained_CONTEXT_ONLY": 913,
+    "retained_NONE": 1212,
+    "retained_PARTIAL": 281,
+    "retained_SUFFICIENT": 253
+  },
+  "heldout_questions": 1548,
+  "heldout_sources": 518,
+  "input_pairs": 103818,
+  "label_provenance": "historical_weak_labels",
+  "pair_file_sha256": "333baababa057c1217784093bb1c6184ccb5f7318aaf3ef3a8a562a14fe10207",
+  "questions_with_positive_and_negative": 100,
+  "retained_questions": 118,
+  "retained_rows": 2659,
+  "training_approved": false
+}
