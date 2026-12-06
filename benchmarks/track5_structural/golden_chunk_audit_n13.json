@@ -1,0 +1,683 @@
+{
+  "basis_commit": "cb5c1509e63a1633db6d4b0de270f8ef2f5cd290",
+  "scope": "N100_PRIORITY_ONLY",
+  "input_sha256": {
+    "benchmarks/track5_structural/source_boundary_human_review.jsonl": "2f686a35a4cba9ab2eb1d5cd2fff0153decc22abd7b10438d6c63ac463e50eea",
+    "artifacts/phase2/golden_dataset_v2/golden_dataset_v2.jsonl": "b9ca18e710686ddca48a25c637840b716adb306717cafd8ec7c96ce9e182e6f2",
+    "data/phase2/processed/documents_unified_v1.jsonl": "4ad6c3bcb1580d49f692e1d8a0406ee4c08bbf580cbb473e37baa107e89f5f04",
+    "data/phase2/chunks/nb11_benchmark_v1/baseline_phase1_char_safe_v1.jsonl": "3891c4ecad9332ba753cd605bbccd99da9d063f64934a30ee39e495349cffb50"
+  },
+  "raw_source_sha256": {
+    "data/phase2/raw/website/570588FB/article.html": "1b304c7e6e77a799db5d5b76c6b64c868bce548cc895660389e3c1a9b896a657",
+    "data/phase2/raw/website/599E864A/article.html": "f9f1ad9dce97df9250829e180dc08bb7061692cbdcca8b85fda47e4a2cd4efbc",
+    "data/phase2/raw/website/7B39B1F8/article.html": "5f30cc9864aef4d6aa733a9cea8dca2affe047ee9165a8cdf3d277d103846f93",
+    "data/phase2/raw/website/DA5BC3A1/article.html": "a527aff4396391cedff17ce8eb2c4858be4a9446a2818adaf9993070819fb8eb",
+    "data/transcripts/final/asre_shirin/season-1/episode-03.md": "7db1ebab113ada8284606ab7c5bd7e4b073f0a8231a9870137d630019e0d095c",
+    "data/transcripts/final/asre_shirin/season-2/episode-23.md": "74e8582c497ba7dbd1cfea4af654f3d89f9a51efafbe18b103ec445348552b5d",
+    "data/transcripts/final/asre_shirin/season-2/episode-24.md": "8aaeeb225529e262e68f2588d766b6b4061186075f304dfb0c0f756ed0788ec3",
+    "data/transcripts/final/asre_shirin/season-2/episode-25.md": "ffed37154759e1c6ce0a95779f53c038a6bca0f6a7e6b7e0f07782a63ccc8e7c",
+    "data/transcripts/final/uni-tehran/episode-03.md": "44db6c27e463266fe8e32b3a624f0ed9dfe6e7c04a39de273b98cfc314c436fa",
+    "data/transcripts/final/uni-tehran/episode-19.md": "a1320b0df0dfb60e55c231b1a7b769dfa0dab68c5f27f05109880f8d7612eaad",
+    "data/transcripts/final/uni-tehran/episode-34.md": "bd3237c271cd9c47cf8b677fc3109cd981e3684412aebf65d4fb05774b1c6de6"
+  },
+  "blind_packet_sha256": "dd6fb0382545883d2f151a81ebb83ec5422a14607c6eaa6169d5986b89bd4d0b",
+  "rights_by_unique_member_document": [
+    {
+      "source_type": "transcript",
+      "status": "EVIDENCE_REQUIRED",
+      "count": 51
+    },
+    {
+      "source_type": "website",
+      "status": "UNSPECIFIED",
+      "count": 4
+    }
+  ],
+  "publication_clearance": "NOT_ESTABLISHED",
+  "human_votes_received": 0,
+  "items": [
+    {
+      "review_id": "B-279402325f5d",
+      "candidate_id": "golden_v2_candidate_04689c693e62efe0e131f687",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:cf5a2bfa2b38888772b507bb",
+      "document_id": "program:uni-tehran:episode-019:utterance:00008",
+      "source_title": "یونی تهران",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 19,
+        "locator_id": "program:uni-tehran:episode-019:segment:00008",
+        "physical_file_id": "transcript-file:a1320b0df0dfb60e55c231b1a7b769dfa0dab68c5f27f05109880f8d7612eaad",
+        "program_id": "program:uni-tehran",
+        "season_number": null,
+        "source_line_end": 51,
+        "source_line_start": 47
+      },
+      "raw_path": "data/transcripts/final/uni-tehran/episode-19.md",
+      "raw_sha256": "a1320b0df0dfb60e55c231b1a7b769dfa0dab68c5f27f05109880f8d7612eaad",
+      "nb07_text_sha256": "a5d91dc9a0f7b32c41b26507322cae7e7d6b16205246d85c8cd1395810a4d196",
+      "question_sha256": "3ceaa817441d927b5611c4c38ff65ded6486da3fcfa1e399e55a51dade454e96",
+      "answer_sha256": "7618ede0cdb668d2dee08097931c2b24aa6a1ba9be0f3bbe67a6edfe4a4a8c04",
+      "chunk_sha256": "eace3edfeb1aaa22cc1f08f7d3f71055f4f4821ec18ca03625cac7f48ae122c3",
+      "golden_quote_sha256": "625a20ce439723c1cfd877b7274febcedd42733b4cd9adb07bec17c6842e72f9",
+      "listed_span": [
+        1572,
+        1711
+      ],
+      "observed_exact_quote_span": [
+        1572,
+        1711
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "CONTEXT_ONLY",
+        "question": "CLEAR",
+        "boundary": "SAME_LOCATOR_SCOPE",
+        "next_review": "GOLD_LABEL_REVIEW",
+        "note": "Borrowing discussion does not state the emergency fund function."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-4ad50e29633f",
+      "candidate_id": "golden_v2_candidate_04dba4a4873669eff9db853f",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:6a079bee030c2f820d3c6725",
+      "document_id": "program:asre-shirin:episode-003:utterance:00032",
+      "source_title": "عصر شیرین",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 3,
+        "locator_id": "program:asre-shirin:episode-003:segment:00032",
+        "physical_file_id": "transcript-file:7db1ebab113ada8284606ab7c5bd7e4b073f0a8231a9870137d630019e0d095c",
+        "program_id": "program:asre-shirin",
+        "season_number": 1,
+        "source_line_end": 223,
+        "source_line_start": 199
+      },
+      "raw_path": "data/transcripts/final/asre_shirin/season-1/episode-03.md",
+      "raw_sha256": "7db1ebab113ada8284606ab7c5bd7e4b073f0a8231a9870137d630019e0d095c",
+      "nb07_text_sha256": "53b55ca3cbdff22190e4694aafe025e3a701627408dff74a51adbb1a4cd57a5b",
+      "question_sha256": "323062a6b00bf78fcc61eab2cfbaf67d2ee2fc6d666b43a905555b5066facb15",
+      "answer_sha256": "521f7b6eae986f29f6c9feceef5246dcea00a9607b3b7cc7dbc6ef793f53d682",
+      "chunk_sha256": "67bd78e450424c8d1314e668e62e8e4118763947a5288d5dcd2cc1a2bb0bc61b",
+      "golden_quote_sha256": "a324e6c5cac4ddf82087bc15bc3ea8101a1a96d9e9d4a7a42abfc6f9634d6176",
+      "listed_span": [
+        2492,
+        2567
+      ],
+      "observed_exact_quote_span": [
+        2492,
+        2567
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "CONTEXT_ONLY",
+        "question": "CLEAR",
+        "boundary": "CUT_PRESENT_CAUSE_UNPROVEN",
+        "next_review": "GOLD_LABEL_AND_CHUNK_PROJECTION",
+        "note": "Opening cut is visible; no proof it removed the positive definition."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-4b0a4fe02f54",
+      "candidate_id": "golden_v2_candidate_01f52f3b01344f6c5ff3a0bd",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c6ed80fdc852073be070eb3b",
+      "document_id": "website:599E864A",
+      "source_title": "قرض بابرکت",
+      "source_type": "website",
+      "locator": {
+        "canonical_url": "https://www.fintelligence.ir/Blog/Detail/599E864A",
+        "url": "https://www.fintelligence.ir/Blog/Detail/599E864A/%D9%82%D8%B1%D8%B6-%D8%A8%D8%A7%D8%A8%D8%B1%DA%A9%D8%AA"
+      },
+      "raw_path": "data/phase2/raw/website/599E864A/article.html",
+      "raw_sha256": "f9f1ad9dce97df9250829e180dc08bb7061692cbdcca8b85fda47e4a2cd4efbc",
+      "nb07_text_sha256": "d85cf2478c73b673c30e727ce37dbb972b90414bf44b5593c6dce4a2825f4ee3",
+      "question_sha256": "c7e6ab0b0d958c3a22cad5d6b836f5f693cc3cc9b1c380e91e36f11c2bd053bd",
+      "answer_sha256": "fc97bd094810187ceba681ca2f0e8db500839188aec39b88e35ae48a96145b60",
+      "chunk_sha256": "8c939209525ce6a6e425c1d951b8c7a0e6639e9ba2876076bec9bd4e5004d4a7",
+      "golden_quote_sha256": "6488355acf79c136d5a92241cc03bdf51577c1da94fc72d074546b18c72bf65e",
+      "listed_span": [
+        339,
+        498
+      ],
+      "observed_exact_quote_span": [
+        339,
+        498
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "CONTEXT_ONLY",
+        "question": "BROAD",
+        "boundary": "UNALIGNED_PARENT",
+        "next_review": "CORPUS_ALIGNMENT_AND_GOLD_REVIEW",
+        "note": "Story example is not the explicit list; prove parent alignment before attributing loss to a boundary."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": null,
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": null
+      }
+    },
+    {
+      "review_id": "B-567b7468a59a",
+      "candidate_id": "golden_v2_candidate_05f4f5787788a22b0bfbf4eb",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:ac176ae03ccd50389d48b3e7",
+      "document_id": "website:DA5BC3A1",
+      "source_title": "دسترسی سریع‌تر به پول خوب است، اما برای چه کاری؟",
+      "source_type": "website",
+      "locator": {
+        "canonical_url": "https://www.fintelligence.ir/Blog/Detail/DA5BC3A1",
+        "url": "https://www.fintelligence.ir/Blog/Detail/DA5BC3A1/%D8%AF%D8%B3%D8%AA%D8%B1%D8%B3%DB%8C-%D8%B3%D8%B1%DB%8C%D8%B9%D8%AA%D8%B1-%D8%A8%D9%87-%D9%BE%D9%88%D9%84-%D8%AE%D9%88%D8%A8-%D8%A7%D8%B3%D8%AA-%D8%A7%D9%85%D8%A7-%D8%A8%D8%B1%D8%A7%DB%8C-%DA%86%D9%87-%DA%A9%D8%A7%D8%B1%DB%8C"
+      },
+      "raw_path": "data/phase2/raw/website/DA5BC3A1/article.html",
+      "raw_sha256": "a527aff4396391cedff17ce8eb2c4858be4a9446a2818adaf9993070819fb8eb",
+      "nb07_text_sha256": "671d60f1a925e6247bcd264176152139e813847c58411f84c056a9134cafc192",
+      "question_sha256": "14fbaceb6419f94ee524c53cb99735a3c3a443c04eb42eacd680ca97fa7f4f3f",
+      "answer_sha256": "ea1dd986a4634fdaafd9fbca87cf5db3d1acde69a9d3a6a4a5930b8cb7ff980b",
+      "chunk_sha256": "7b2a9e652af23d12c97a0d2ea7be82597ce7ad7f995883a33a3a343197cf29f3",
+      "golden_quote_sha256": "3ea9ed88f29cd78b32b5f6ccbaf2e9c2a366060526b2e5253ad26c8d44e1e136",
+      "listed_span": [
+        2367,
+        2580
+      ],
+      "observed_exact_quote_span": [
+        2372,
+        2585
+      ],
+      "span_matches_exactly": false,
+      "span_matches_after_normalization": false,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "CONTEXT_ONLY",
+        "question": "CLEAR",
+        "boundary": "NO_VERIFIED_CHILD",
+        "next_review": "GOLD_OFFSETS_AND_CORPUS_PROJECTION",
+        "note": "Portrayal of borrowing is related; definition is elsewhere and the stored offset is shifted."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": null,
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": null
+      }
+    },
+    {
+      "review_id": "B-6293c4aebb47",
+      "candidate_id": "golden_v2_candidate_06f3e6d3756459923fa95d23",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:2d5edd029d5b31a64ea1167f",
+      "document_id": "website:7B39B1F8",
+      "source_title": "حکایت مار و پله در خریدهای اینترنتی!",
+      "source_type": "website",
+      "locator": {
+        "canonical_url": "https://www.fintelligence.ir/Blog/Detail/7B39B1F8",
+        "url": "https://www.fintelligence.ir/Blog/Detail/7B39B1F8/%D8%AD%DA%A9%D8%A7%DB%8C%D8%AA-%D9%85%D8%A7%D8%B1-%D9%88-%D9%BE%D9%84%D9%87-%D8%AF%D8%B1-%D8%AE%D8%B1%DB%8C%D8%AF%D9%87%D8%A7%DB%8C-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C"
+      },
+      "raw_path": "data/phase2/raw/website/7B39B1F8/article.html",
+      "raw_sha256": "5f30cc9864aef4d6aa733a9cea8dca2affe047ee9165a8cdf3d277d103846f93",
+      "nb07_text_sha256": "b3d0bf4c688825930358c32c567b5bc588c05d72b5844d1c3ca85312b8b7c623",
+      "question_sha256": "afd8ec22ffcff2f43f100e8edb875f8892ad348e890fc96423e7479b7ca1d13a",
+      "answer_sha256": "d04fb6eaf6b22d92338f51c93cd1167ee619b53b8b1c580abf627cee829e989b",
+      "chunk_sha256": "1795a2633a9e12702e1a3fcfa87b19b1f3cd671d4296fd644954e8cbd817d70a",
+      "golden_quote_sha256": "03d53ae3ed7108fb7441dc1f07a444acacecbe246e44c02e69d2afaf68d4317b",
+      "listed_span": [
+        3699,
+        3790
+      ],
+      "observed_exact_quote_span": [
+        3700,
+        3791
+      ],
+      "span_matches_exactly": false,
+      "span_matches_after_normalization": false,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "NO_DIRECT_SUPPORT",
+        "question": "AWKWARD_BUT_INTELLIGIBLE",
+        "boundary": "SAME_LOCATOR_SCOPE",
+        "next_review": "GOLD_OFFSETS_AND_LABEL_REVIEW",
+        "note": "Advice appears elsewhere in the source; stored offset differs."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": null,
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": null
+      }
+    },
+    {
+      "review_id": "B-80cf809facee",
+      "candidate_id": "golden_v2_candidate_04689c693e62efe0e131f687",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:1f69050cb2b375fd594f2d1d",
+      "document_id": "program:uni-tehran:episode-019:utterance:00008",
+      "source_title": "یونی تهران",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 19,
+        "locator_id": "program:uni-tehran:episode-019:segment:00008",
+        "physical_file_id": "transcript-file:a1320b0df0dfb60e55c231b1a7b769dfa0dab68c5f27f05109880f8d7612eaad",
+        "program_id": "program:uni-tehran",
+        "season_number": null,
+        "source_line_end": 51,
+        "source_line_start": 47
+      },
+      "raw_path": "data/transcripts/final/uni-tehran/episode-19.md",
+      "raw_sha256": "a1320b0df0dfb60e55c231b1a7b769dfa0dab68c5f27f05109880f8d7612eaad",
+      "nb07_text_sha256": "a5d91dc9a0f7b32c41b26507322cae7e7d6b16205246d85c8cd1395810a4d196",
+      "question_sha256": "3ceaa817441d927b5611c4c38ff65ded6486da3fcfa1e399e55a51dade454e96",
+      "answer_sha256": "7618ede0cdb668d2dee08097931c2b24aa6a1ba9be0f3bbe67a6edfe4a4a8c04",
+      "chunk_sha256": "502888fc298f5c308dc34762fd946bcae616c20af31101fc57dc317c930531e4",
+      "golden_quote_sha256": "625a20ce439723c1cfd877b7274febcedd42733b4cd9adb07bec17c6842e72f9",
+      "listed_span": [
+        1572,
+        1711
+      ],
+      "observed_exact_quote_span": [
+        1572,
+        1711
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "PARTIAL_SUBJECT_CUT",
+        "question": "CLEAR",
+        "boundary": "DIRECT_BOUNDARY_EVIDENCE",
+        "next_review": "CHUNK_BOUNDARY",
+        "note": "Function remains, but the fund name is truncated at the start."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-8f4f6d50003e",
+      "candidate_id": "golden_v2_candidate_012abb2f0843bb7939485135",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:f81cad25b067bff1b60791c7",
+      "document_id": "program:asre-shirin:episode-023:utterance:00008",
+      "source_title": "عصر شیرین",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 23,
+        "locator_id": "program:asre-shirin:episode-023:segment:00008",
+        "physical_file_id": "transcript-file:74e8582c497ba7dbd1cfea4af654f3d89f9a51efafbe18b103ec445348552b5d",
+        "program_id": "program:asre-shirin",
+        "season_number": 2,
+        "source_line_end": 56,
+        "source_line_start": 50
+      },
+      "raw_path": "data/transcripts/final/asre_shirin/season-2/episode-23.md",
+      "raw_sha256": "74e8582c497ba7dbd1cfea4af654f3d89f9a51efafbe18b103ec445348552b5d",
+      "nb07_text_sha256": "1ae2ff0849414f397775c936f87d1281aa5d859b7e7a762f8c5922439972fb17",
+      "question_sha256": "5c2a6803313bfc412767390344d48b80af67d375918a2d95d299c9e4f3993344",
+      "answer_sha256": "a0857df0cc8f66bf5aea0f9bff144d80a6b458187a384671cbfc243b4aed07d0",
+      "chunk_sha256": "f8959695a68e9bc6616500e8af1daf9b66a914f2e2b527b5670143db01ba9091",
+      "golden_quote_sha256": "524bbe2bf0efabac59e1f9adbace2219bf8bed5018031eceaa2131bd3b705ad1",
+      "listed_span": [
+        0,
+        143
+      ],
+      "observed_exact_quote_span": [
+        0,
+        143
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "PARTIAL_EXAMPLE",
+        "question": "CLEAR",
+        "boundary": "POSSIBLE_SAME_LOCATOR_SCOPE",
+        "next_review": "GOLD_LABEL_REVIEW",
+        "note": "Check definition span and synonym; illustrative Chunk omits explicit definition."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-ae460ddfe9c6",
+      "candidate_id": "golden_v2_candidate_02ec361121d6016565eb8022",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:c50288e49258f93ccd210a02",
+      "document_id": "website:570588FB",
+      "source_title": "طراحی ابزارهایی برای بهبود تصمیم‌‌های مالی",
+      "source_type": "website",
+      "locator": {
+        "canonical_url": "https://www.fintelligence.ir/Blog/Detail/570588FB",
+        "url": "https://www.fintelligence.ir/Blog/Detail/570588FB/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%A7%D8%A8%D8%B2%D8%A7%D8%B1%D9%87%D8%A7%DB%8C%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%AA%D8%B5%D9%85%DB%8C%D9%85%D9%87%D8%A7%DB%8C-%D9%85%D8%A7%D9%84%DB%8C"
+      },
+      "raw_path": "data/phase2/raw/website/570588FB/article.html",
+      "raw_sha256": "1b304c7e6e77a799db5d5b76c6b64c868bce548cc895660389e3c1a9b896a657",
+      "nb07_text_sha256": "4de323d4c8fe209884eb699da3cdf758daef68e22f0eec99c07376c19e8a1080",
+      "question_sha256": "ecedce630c55e257fba03c1a791843cd6a293ed872d61fd771fde8e776f98242",
+      "answer_sha256": "09062ba27f1c097e9847a46b24b4b0241e993569f916e0257f574bed0b1f8269",
+      "chunk_sha256": "5bca1affa90428baae87d4a1372a843277967d5e22885df2ede02c92ea6b7f20",
+      "golden_quote_sha256": "b3c8247ad3afe0307286916cf1ded73ec1a74e1c7bfb21e4b425b57e6a9b8f12",
+      "listed_span": [
+        287,
+        429
+      ],
+      "observed_exact_quote_span": [
+        287,
+        429
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "NO_DIRECT_SUPPORT",
+        "question": "CLEAR",
+        "boundary": "SAME_LOCATOR_SCOPE",
+        "next_review": "GOLD_LABEL_AND_CHUNK_PROJECTION",
+        "note": "Exact mechanism exists elsewhere in the source; check span-to-Chunk relevance."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": null,
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": null
+      }
+    },
+    {
+      "review_id": "B-be94bbb16d8d",
+      "candidate_id": "golden_v2_candidate_04dba4a4873669eff9db853f",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:51ec9976a0d033e337c348b4",
+      "document_id": "program:asre-shirin:episode-003:utterance:00032",
+      "source_title": "عصر شیرین",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 3,
+        "locator_id": "program:asre-shirin:episode-003:segment:00032",
+        "physical_file_id": "transcript-file:7db1ebab113ada8284606ab7c5bd7e4b073f0a8231a9870137d630019e0d095c",
+        "program_id": "program:asre-shirin",
+        "season_number": 1,
+        "source_line_end": 223,
+        "source_line_start": 199
+      },
+      "raw_path": "data/transcripts/final/asre_shirin/season-1/episode-03.md",
+      "raw_sha256": "7db1ebab113ada8284606ab7c5bd7e4b073f0a8231a9870137d630019e0d095c",
+      "nb07_text_sha256": "53b55ca3cbdff22190e4694aafe025e3a701627408dff74a51adbb1a4cd57a5b",
+      "question_sha256": "323062a6b00bf78fcc61eab2cfbaf67d2ee2fc6d666b43a905555b5066facb15",
+      "answer_sha256": "521f7b6eae986f29f6c9feceef5246dcea00a9607b3b7cc7dbc6ef793f53d682",
+      "chunk_sha256": "c0235a9e1ae6418e7385f2a431fd81deb2cd4be38ac79ddf25d61aa8ab8df8b8",
+      "golden_quote_sha256": "a324e6c5cac4ddf82087bc15bc3ea8101a1a96d9e9d4a7a42abfc6f9634d6176",
+      "listed_span": [
+        2492,
+        2567
+      ],
+      "observed_exact_quote_span": [
+        2492,
+        2567
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "CONTEXT_ONLY",
+        "question": "CLEAR",
+        "boundary": "SAME_LOCATOR_SCOPE",
+        "next_review": "GOLD_LABEL_REVIEW",
+        "note": "Negative example concerns inability, not the positive definition."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-cae417ce0887",
+      "candidate_id": "golden_v2_candidate_0168524c1db2d3aa10620317",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:167b5a16149e4fb8139a3b91",
+      "document_id": "program:uni-tehran:episode-034:utterance:00050",
+      "source_title": "یونی تهران",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 34,
+        "locator_id": "program:uni-tehran:episode-034:segment:00050",
+        "physical_file_id": "transcript-file:bd3237c271cd9c47cf8b677fc3109cd981e3684412aebf65d4fb05774b1c6de6",
+        "program_id": "program:uni-tehran",
+        "season_number": null,
+        "source_line_end": 233,
+        "source_line_start": 225
+      },
+      "raw_path": "data/transcripts/final/uni-tehran/episode-34.md",
+      "raw_sha256": "bd3237c271cd9c47cf8b677fc3109cd981e3684412aebf65d4fb05774b1c6de6",
+      "nb07_text_sha256": "f5c21ab19d9be07197e1557369ddc15c8ee7182c65cdb891edf8548e6557c7d3",
+      "question_sha256": "fd6d1fa131e2d73db7f8182ce9a099c319a02f1115aba4347f21758d173bccd2",
+      "answer_sha256": "4158d6538a23afebbab22cb901c2f9a79de8591c45f5e98e9683638d5c974166",
+      "chunk_sha256": "21b2fbeb266f11968b3e9d8f1796cfa737a1e07742e18999ffae5b9f675c183b",
+      "golden_quote_sha256": "3d9571c25439dd67e720413cc875aa3803331ca7db06bbeb5f736776806a5d2f",
+      "listed_span": [
+        1104,
+        1268
+      ],
+      "observed_exact_quote_span": [
+        1104,
+        1268
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "PARTIAL_SUBJECT_CUT",
+        "question": "CLEAR",
+        "boundary": "DIRECT_BOUNDARY_EVIDENCE",
+        "next_review": "CHUNK_BOUNDARY",
+        "note": "Chunk starts mid-statement; source names retirement explicitly."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-dce6656ee3d7",
+      "candidate_id": "golden_v2_candidate_0914b57879c163dbc3a2cfee",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:477649e16eafd214a62e1faf",
+      "document_id": "program:asre-shirin:episode-024:utterance:00019",
+      "source_title": "عصر شیرین",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 24,
+        "locator_id": "program:asre-shirin:episode-024:segment:00019",
+        "physical_file_id": "transcript-file:8aaeeb225529e262e68f2588d766b6b4061186075f304dfb0c0f756ed0788ec3",
+        "program_id": "program:asre-shirin",
+        "season_number": 2,
+        "source_line_end": 144,
+        "source_line_start": 118
+      },
+      "raw_path": "data/transcripts/final/asre_shirin/season-2/episode-24.md",
+      "raw_sha256": "8aaeeb225529e262e68f2588d766b6b4061186075f304dfb0c0f756ed0788ec3",
+      "nb07_text_sha256": "32dbb916d8d4e1c2c14d1ff3a91f151202bd01057901c314a6f331dcd2e8b106",
+      "question_sha256": "310f839aa219bd3924fabea6836562688c55c4b9b580373524c9f9e0a47f2f67",
+      "answer_sha256": "e25d4c651f681240b5dc8da5559eb8678b1e23d3660836b572fd7a3b306f99b2",
+      "chunk_sha256": "bc949a6121d9543a5a7fc9cc06e047dff9edf9f41263e2aac6526021c874e304",
+      "golden_quote_sha256": "e25d4c651f681240b5dc8da5559eb8678b1e23d3660836b572fd7a3b306f99b2",
+      "listed_span": [
+        813,
+        914
+      ],
+      "observed_exact_quote_span": [
+        813,
+        914
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": false,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "NO_DIRECT_SUPPORT",
+        "question": "CLEAR",
+        "boundary": "SAME_LOCATOR_SCOPE",
+        "next_review": "GOLD_LABEL_REVIEW",
+        "note": "Business-accounting context does not define fixed cost."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-de94a8806a41",
+      "candidate_id": "golden_v2_candidate_013c0cd2d8bb10c0b403b8e7",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:dc8bd18acfdd3b63e19ef327",
+      "document_id": "program:uni-tehran:episode-003:utterance:00020",
+      "source_title": "یونی تهران",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 3,
+        "locator_id": "program:uni-tehran:episode-003:segment:00020",
+        "physical_file_id": "transcript-file:44db6c27e463266fe8e32b3a624f0ed9dfe6e7c04a39de273b98cfc314c436fa",
+        "program_id": "program:uni-tehran",
+        "season_number": null,
+        "source_line_end": 111,
+        "source_line_start": 107
+      },
+      "raw_path": "data/transcripts/final/uni-tehran/episode-03.md",
+      "raw_sha256": "44db6c27e463266fe8e32b3a624f0ed9dfe6e7c04a39de273b98cfc314c436fa",
+      "nb07_text_sha256": "af998ee91a90aff525d3b79bc6b5479d729e2087d39c1f05fcee201777ec96f5",
+      "question_sha256": "a9641e8c47088bc2e5baebc14fb50503a26b76589a92a57ea0af26945c6a0e0b",
+      "answer_sha256": "e6b498487cb0b5ed307c198ee3ad9cb17b6b2b4ab69884fee6237c4fe9ba1c14",
+      "chunk_sha256": "04bf7b1b6a750e0308edd64ee224e1ee36d32f4003c1d7cf9151c6d5c0fa824e",
+      "golden_quote_sha256": "ea25eba1cd116eca2e84e62c24be53da366ee26bd8c4d321181db39931e8f5d7",
+      "listed_span": [
+        0,
+        125
+      ],
+      "observed_exact_quote_span": [
+        0,
+        125
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": true,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "LIKELY_SUFFICIENT",
+        "question": "ENTITY_ALIAS",
+        "boundary": "NO_CUT_INDICATED",
+        "next_review": "RETRIEVAL_ALIAS",
+        "note": "Review the entity alias independently before evaluating it."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    },
+    {
+      "review_id": "B-e82aaecad78e",
+      "candidate_id": "golden_v2_candidate_0342e241d0deb980876b66ec",
+      "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:0189058e439087656caa220a",
+      "document_id": "program:asre-shirin:episode-025:utterance:00010",
+      "source_title": "عصر شیرین",
+      "source_type": "transcript",
+      "locator": {
+        "episode_number": 25,
+        "locator_id": "program:asre-shirin:episode-025:segment:00010",
+        "physical_file_id": "transcript-file:ffed37154759e1c6ce0a95779f53c038a6bca0f6a7e6b7e0f07782a63ccc8e7c",
+        "program_id": "program:asre-shirin",
+        "season_number": 2,
+        "source_line_end": 84,
+        "source_line_start": 82
+      },
+      "raw_path": "data/transcripts/final/asre_shirin/season-2/episode-25.md",
+      "raw_sha256": "ffed37154759e1c6ce0a95779f53c038a6bca0f6a7e6b7e0f07782a63ccc8e7c",
+      "nb07_text_sha256": "a48db154539fe8be6b19bb7df3fb7592aec91740d2a54bd4872853d10b15be1a",
+      "question_sha256": "3ae1434ceded440144b3c3de07e1cf314c96181fe6713bef4ff7ea1fa66108b7",
+      "answer_sha256": "6ed41bc54e4df074aa383ddc0bee15a32554cabeaaf4ba8d589696ff5d866668",
+      "chunk_sha256": "6c00eb29b6c2122da0bc8777d82e3ab4385339aec10cc8707d33a1aaae259e2b",
+      "golden_quote_sha256": "a48db154539fe8be6b19bb7df3fb7592aec91740d2a54bd4872853d10b15be1a",
+      "listed_span": [
+        0,
+        173
+      ],
+      "observed_exact_quote_span": [
+        0,
+        173
+      ],
+      "span_matches_exactly": true,
+      "span_matches_after_normalization": true,
+      "quote_in_chunk_normalized": true,
+      "source_locator_chain": "MATCHED_NB07_AND_CHUNK_MEMBER",
+      "source_observation": "EXACT_QUOTE_IN_PINNED_NB07_TEXT",
+      "analyst_triage_not_human_vote": {
+        "chunk": "TEXT_PRESENT",
+        "question": "UNDERSPECIFIED",
+        "boundary": "NO_CUT_INDICATED",
+        "next_review": "GOLD_QUESTION_SCOPE",
+        "note": "All three events appear; standalone wording leaves the referent open."
+      },
+      "rights": {
+        "allowed_uses": null,
+        "basis": "NO_INDEPENDENT_RIGHTS_EVIDENCE_RECORDED",
+        "rights_evidence_id": null,
+        "rights_holder": null,
+        "status": "EVIDENCE_REQUIRED"
+      }
+    }
+  ]
+}
