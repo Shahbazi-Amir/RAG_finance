@@ -64,3 +64,106 @@ Zero-inference search on the E2 equal150 saved pool and E1.5 channel ranks. RRF 
 | 120 | 86.6667% / 59 | 87.6667% / 59 | 87.6667% / 59 |
 
 No eligible configuration. Best exploratory candidate is round-robin K=100 (87.66666666666667%, 59/59), 0.333333 percentage points below gate. Runner `benchmarks/track5_structural/run_e32b_pilot.py` retains the exact original 20-query cohort. The default run is gated; explicit `--allow-below-gate` permits an exploratory pilot only. Two concurrent 50-chunk batches select 12 IDs each; final 24 candidates select 10. Temperature zero, strict JSON ID array, one invalid-output retry per stage, 50/50 safety RRF with Frozen V4 (k=10). Outputs are under ignored `tmp/track5_e32b/`. No external calls performed in E3.2b.
+
+### E3.2b DeepSeek-V4-Flash pilot — FAIL
+
+20/20 evaluated using exploratory round-robin K=100. Six invalid queries, 20 invalid attempts out of 68 HTTP 200 responses. All 20 invalid attempts consumed the 180 completion-token cap; saved receipts omit content and finish reason on parsing errors, so truncation is strongly indicated and exact formatting/ID errors are unverified. Four healthy queries were invalid, two valid healthy queries had incomplete recall (0 and 0.5). The original 50/50 safety blend preserved healthy recall but reduced MRR. Exact metrics from `tmp/track5_e32b/DeepSeek-V4-Flash/summary.json`:
+
+```json
+{
+  "frozen": {
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "mrr": 0.6091666666666666,
+    "overall": 0.645,
+    "rescue": 0.29
+  },
+  "raw": {
+    "completion_tokens": 265.8,
+    "healthy": 0.45,
+    "healthy_preserved": 4,
+    "invalid": 6,
+    "mean_s": 9.486828255144065,
+    "median_s": 9.130390417500166,
+    "mrr": 0.2115079365079365,
+    "overall": 0.3516666666666667,
+    "prompt_tokens": 39989.95,
+    "rescue": 0.25333333333333335
+  },
+  "safety": {
+    "completion_tokens": 265.8,
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "invalid": 6,
+    "mean_s": 9.486828255144065,
+    "median_s": 9.130390417500166,
+    "mrr": 0.5192261904761905,
+    "overall": 0.7016666666666667,
+    "prompt_tokens": 39989.95,
+    "rescue": 0.4033333333333333
+  }
+}
+```
+
+## E3.2c — FAIL (Gemini pilot); HOLD_BASELINE
+
+Same exploratory funnel, cohort, and candidate ordering. Integer indices are local to each call; strict count, uniqueness, membership, and integer checks apply to one JSON array (plain, fenced, or surrounded by prose). Compact 32-character titles, 24-character source locators, 160-character snippets, compact row arrays, and concise system instruction. Completion cap 320; temperature 0; one retry. Estimated 2.70x reduction in serialized prompt bytes. Calibrated against the saved DeepSeek usage, approximately 12.1k prompt tokens for three calls without retries (11.7k–12.9k across the pilot), 14.8k average with the previous retry/failure mix. Measured Gemini usage follows below.
+
+Safety preserves Frozen V4 ranks 1–9 and returns exact V4 if any stage is invalid or retried, if the raw rank-1 pick is already in V4, or if fewer than three V4 top-five chunks occur in the raw top five. Otherwise the new raw rank-1 pick replaces slot 10. A confident promotion can still affect a query whose first relevant chunk is at rank 10. New receipts under `tmp/track5_e32c/` preserve prior E3.2b results. Offline runner preparation made no network calls.
+
+### E3.2c Gemini-2.5-Flash-lite live results — FAIL
+
+20/20 evaluated locally using exploratory round-robin K=100. `tmp/track5_e32c_gemini.log` and `tmp/track5_e32c/Gemini-2.5-Flash-lite/summary.json` agree exactly. Same 20-query cohort and frozen reference as E3.2b. The safety arm returned the exact Frozen V4 rankings for all 20 queries. Exact recorded metrics:
+
+```json
+{
+  "frozen": {
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "mrr": 0.6091666666666666,
+    "overall": 0.645,
+    "rescue": 0.29
+  },
+  "raw": {
+    "completion_tokens": 130.2,
+    "healthy": 0.4,
+    "healthy_preserved": 3,
+    "invalid": 1,
+    "mean_s": 9.427573185798247,
+    "median_s": 6.5467212239746,
+    "mrr": 0.3067261904761905,
+    "overall": 0.44333333333333336,
+    "prompt_tokens": 9736.65,
+    "rescue": 0.4866666666666667
+  },
+  "safety": {
+    "completion_tokens": 130.2,
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "invalid": 1,
+    "mean_s": 9.427573185798247,
+    "median_s": 6.5467212239746,
+    "mrr": 0.6091666666666666,
+    "overall": 0.645,
+    "prompt_tokens": 9736.65,
+    "rescue": 0.29
+  }
+}
+```
+
+| Pass gate | Observed | Verdict |
+|---|---:|---|
+| Invalid ≤1/20 | 1/20 | PASS |
+| Mean prompt tokens ≤15,000 | 9,736.65 | PASS |
+| Median latency ≤4.0 s | 6.5467212239746 s | FAIL |
+| Safety healthy preserved =10/10 | 10/10 | PASS |
+| Safety MRR@10 ≥60.0% | 60.91666666666666% | PASS |
+| Safety rescue recall ≥49.0% | 29.0% | FAIL |
+
+Overall FAIL (4/6 gates); HOLD_BASELINE. Frozen V4 17/17 hashes and Golden v2 byte digest match the pinned E2 and baseline manifests. No advance to N=299.
+
+### Gateway policy
+
+- Standardize reranker trials on `Gemini-2.5-Flash-lite` via `rag-finance-diag` (`ai-diag.ragfinance.ir`, confirmed from `.env` host); reserve production `rag-finance` and `gateway-x525p` (`local_rag`).
+- Avoid spending reranker quota on `GPT-5-Mini` (costly) or `Qwen3-30B-A3B` (costly, prior MRR drop).
+- Avoid spending reranker quota on `DeepSeek-V4-Flash` (oversized prompts and truncation).
