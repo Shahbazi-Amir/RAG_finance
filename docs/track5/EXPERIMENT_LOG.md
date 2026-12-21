@@ -927,4 +927,53 @@ Raw lost five healthy queries (six gold pairs); Top5 ≥6 lost four healthy quer
 }
 ```
 
-Symmetric audit preparation: `docs/track5/E33_SYMMETRIC_AUDIT_SAMPLE.md` contains 12 blinded queries and 48 candidate slots (four healthy regression queries plus eight deterministic unseen rescue disagreements). Selection prioritizes candidates near the decision boundary and balances both sides when possible; all excerpts use the same deterministic query-term window, about 450 characters. Candidate origin, rank, IDs and private reverse mapping are withheld from the sheet and registry. Private key only in `tmp/track5_e33/e33_sample_key.json`; original `disagreement_key.json` hash verified unchanged. Human review pending. No API calls or Golden edits.
+Symmetric audit preparation: `docs/track5/E33_SYMMETRIC_AUDIT_SAMPLE.md` contains 12 blinded queries and 48 candidate slots (four healthy regression queries plus eight deterministic unseen rescue disagreements). Selection prioritizes candidates near the decision boundary and balances both sides when possible; all excerpts use the same deterministic query-term window, about 450 characters. Candidate origin, rank, IDs and private reverse mapping are withheld from the sheet and registry. Private key only in `tmp/track5_e33/e33_sample_key.json`; original `disagreement_key.json` hash verified unchanged. No API calls or Golden edits.
+
+### E3.3 symmetric human audit closeout — MIXED
+
+Amir Shahbazi, 2026-12-21, commit `20f0abb`. Of 12 queries and 48 candidates, 11 queries and 44 non-v1-gold candidates were scorable. Q08 was excluded from this audit as `UNDERSPECIFIED_QUERY` (N=80 unseen, Rescue). Relevant means Direct + Support.
+
+| Top-10 origin | n | Direct | Support | Irrelevant | Relevant |
+|---|---:|---:|---:|---:|---:|
+| Frozen V4 only | 21 | 2 | 11 | 8 (38.1%) | 61.9% |
+| E3.3 Raw only | 23 | 6 | 14 | 3 (13.0%) | 87.0% |
+
+The four sampled V4-Top5 healthy regressions were Q06 `REAL_LABEL_GAP` and Q02/Q05/Q12 `AMBIGUOUS`. The displaced v1 gold chunks were unshown in all four cases and present in RR-100. Q06 included a promoted, unlabeled Direct chunk.
+
+NB24/C017 overlap was 10 exact pairs, all scorable. In NB24 column order SUFFICIENT / PARTIAL / NONE, the human Direct row was 2 / 0 / 0, Support 3 / 1 / 1, and Irrelevant 0 / 0 / 3. Agreement was 6/10 (60%) on the three-way labels and 9/10 (90%) after binarizing Direct + Support versus Irrelevant and SUFFICIENT + PARTIAL versus NONE. Both human Direct judgments were SUFFICIENT and all three human Irrelevant judgments were NONE. Three of the four mismatches were human Support versus NB24 SUFFICIENT.
+
+The small, selected disagreement sample measures relevance within this sample. Its results cannot establish whole-cohort recall or resolve the three ambiguous regressions. Ad-hoc manual labeling on N=100 is closed to limit overfitting and reviewer time. Future qualitative checks use automated hygiene flags, an optional cross-family secondary judge tagged `LLM-judged`, and a tiny final sign-off at release. Secondary model judgments do not enter human gold or frozen v1 qrels.
+
+### EXPLORATORY — must be validated untouched on N=297
+
+Replay the saved RR-100 score receipts with the gold sets fixed. For a Top5 or Top7 anchor, retain that V4 prefix, fill in descending Gemini score order, then backfill any vacancies in frozen order. Deduplicate in that order and take ten. Equal scores use the full V4 rank followed by RR position, exactly as in the cached score merge. Only accepted saved scores are eligible for scored fill. Removing the cutoff eliminates threshold-induced reordering of the fallback, while protecting a longer prefix does not guarantee gold preservation. The two comparison fusions use reciprocal ranks with constant 60 and V4:Gemini weights of 1:1 and 2:1 over the union of the full V4 ranking and Gemini's cached ranking. Missing ranks contribute zero. Break fusion ties by full V4 rank, then Gemini rank.
+
+Each cell reports Overall R@10 / Healthy / Rescue / MRR@10 as percentages, followed by Healthy Preserved. Rescue means Frozen V4 Recall@10 < 1.
+
+| Ranking | N=20 reused | N=80 unseen | N=100 full |
+|---|---|---|---|
+| Frozen V4 | 64.5000 / 100.0000 / 29.0000 / 60.9167 / 10/10 | 75.0000 / 100.0000 / 35.4839 / 63.8938 / 49/49 | 72.9000 / 100.0000 / 33.9024 / 63.2984 / 59/59 |
+| V4-Top5 + score fill | 71.1667 / 95.0000 / 47.3333 / 62.3115 / 9/10 | 76.2500 / 96.9388 / 43.5484 / 64.0362 / 46/49 | 75.2333 / 96.6102 / 44.4715 / 63.6913 / 55/59 |
+| V4-Top7 + score fill | 69.5000 / 95.0000 / 44.0000 / 62.0972 / 9/10 | 77.9167 / 98.9796 / 44.6237 / 64.0188 / 48/49 | 76.2333 / 98.3051 / 44.4715 / 63.6345 / 57/59 |
+| RRF 1:1 | 66.0000 / 100.0000 / 32.0000 / 68.1448 / 10/10 | 73.1250 / 97.9592 / 33.8710 / 65.6369 / 47/49 | 71.7000 / 98.3051 / 33.4146 / 66.1385 / 57/59 |
+| RRF 2:1 | 66.0000 / 100.0000 / 32.0000 / 65.5198 / 10/10 | 75.2083 / 100.0000 / 36.0215 / 63.6925 / 49/49 | 73.3667 / 100.0000 / 35.0407 / 64.0579 / 59/59 |
+
+### N=297 holdout plan — scoring pending
+
+The locked N=299 trace matches the frozen comparator's 299 remaining rows in order. Exclude exactly `golden_v2_candidate_1256f0208893f7e022c4e481` and `golden_v2_candidate_1668700fe05e5ac3f90a75f6`. Both have the exact same question text as N=100's `golden_v2_candidate_01a767445da0a5860422cdd9` and are the only N=299 rows with an exact N=100 question-text match. The remaining 297 unique IDs are disjoint from N=100. Keep their order, including all 152 baseline-healthy and 145 rescue queries, frozen for paired scoring.
+
+RR interleaves E5, BM25 and BGE-M3. The `v4_anchored` pool starts with the frozen Top30, then interleaves BGE-M3, E5 and BM25. N=100 RR-100 candidate lists match the E3.3 cache exactly. Pool healthy preservation means all v1 gold is in the candidate pool for a baseline-healthy query. The overlap denominator is the number of slots in each proposed pool, counted separately per query. N=297 E5/BM25 and V4 traces are available, but none of the saved BGE-M3 rank caches covers any of the 297 IDs. All three N=297 pool metrics are therefore unmeasured. Generate BGE-M3 query ranks locally against the pinned passage vectors with the same encoder and contract before authorized scoring.
+
+| Pool | N=100 coverage / healthy retained | N=100 overlap with cached RR-100 | N=297 prompt / completion estimate | N=297 est. toman | Batch median / p95 s | Query median / p95 s |
+|---|---|---|---:|---:|---:|---:|
+| RR-100 | 87.67% / 59/59 | 100.00% (10,000/10,000) | 11,741,297 / 175,093 | 398,133.408 | 8.00 / 18.44 | 11.88 / 24.79 |
+| V4-anchored K=60 | 85.83% / 59/59 | 96.77% (5,806/6,000) | 7,100,209 / 105,056 | 240,653.856 | 4.82 / 10.93 | 7.29 / 15.03 |
+| V4-anchored K=80 | 86.67% / 59/59 | 97.55% (7,804/8,000) | 9,437,251 / 140,074 | 319,921.504 | 6.36 / 14.57 | 9.69 / 19.44 |
+
+Estimates use the 80 fresh E3.3 queries, all 328 attempts, four concurrent stratified batches of 25/15/20 rows for K=100/60/80, and rates of 32,000/128,000 toman per million prompt/completion tokens. For smaller pools, scale each batch's prompt tokens and latency by the counterfactual-to-RR serialized request byte ratio using the actual N=80 query and chunk texts. Scale completion tokens by row count. Extrapolate mean token usage to 297 queries and round to whole tokens. Batch latency includes retries. Query latency is the maximum of the four batch times. The linear latency estimate assumes unchanged retry behavior and no fixed overhead; actual gateway latency may be closer to RR-100. There is no N=297 usage, and candidate overlap conveys neither score-cache reuse for a different request nor a billing credit.
+
+Freeze one challenger for N=297 based on N=100 only: RR-100 with V4-Top7 and descending score fill, without a threshold. It had the best unseen recall of the replayed arms (+2.92 points) and lost one healthy query on N=80 and two on N=100, within the E3.3 drop allowance. RR-100 retains the largest v1 pool coverage of these three options. Keep V4 as the paired comparator. Before scoring, pin the pool, ranker, prompt, model, batch/retry contract, exclusions, and hygiene rule. The exploratory results do not resolve the latency gate or promote the challenger.
+
+Report strict Golden v1 paired totals for all 297 queries, including R@10, healthy/rescue recall, MRR@10, healthy preserved and individual drops, pool coverage, invalid responses, retries and HTTP errors, token totals, estimated cost and batch/query latency. Apply a frozen, offline query-text flag for standalone fragments, unbound references to previous material and missing referents. Report `self-contained` and `context-dependent` diagnostic strata with their denominators and keep the raw 297-query table primary so flag errors cannot hide misses. If separately authorized, run a small, predetermined symmetric disagreement sample through an independent LLM family, report provenance and agreement as `LLM-judged`, and keep it outside v1 metrics and human gold. Reserve the only human sign-off for release.
+
+Offline closeout verification: all 17 Frozen V4 hashes match. The pinned Golden v1 byte digest matches HEAD and the working copy. Zero API calls.
