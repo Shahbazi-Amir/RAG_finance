@@ -421,3 +421,141 @@ All five invalid outputs had finish reason `stop`, below the 450 completion-toke
   }
 ]
 ```
+
+## E3.2h — HOLD_BASELINE (offline headroom analysis)
+
+Saved E3.2g exhaustive scores, full Frozen V4 tie-break. Macro Recall@K over the 20 pilot queries; K=100 is the unranked pool oracle, not inferred scores for the missing batch.
+
+| K | Overall | Healthy | Rescue | Healthy preserved |
+|---|---:|---:|---:|---:|
+| 10 | 71.8333% | 95.00% | 48.6667% | 9/10 |
+| 15 | 73.5000% | 95.00% | 52.0000% | 9/10 |
+| 20 | 77.6667% | 100.00% | 55.3333% | 10/10 |
+| 25 | 78.6667% | 100.00% | 57.3333% | 10/10 |
+| 30 | 80.3333% | 100.00% | 60.6667% | 10/10 |
+| 50 | 89.6667% | 100.00% | 79.3333% | 10/10 |
+| 100 pool oracle | 96.6667% | 100.00% | 93.3333% | 10/10 |
+
+Average per-query score histogram across 100 candidates: 10=8.80, 9=6.95, 8=6.35, 7=6.05, 6=5.65, 5=2.20, 4=5.90, 3=4.45, 2=9.55, 1=10.30, 0=32.55, invalid/missing=1.25. Fully 28.15 candidates/query scored ≥7.
+
+- Invalid healthy query `05f8941e`: batch 2 twice duplicated index 1 instead of index 13 (169/450 completion tokens, finish `stop`); 75 scores accepted from other batches. Its gold was retrieved, so the invalid batch caused no Raw Top-10 gold miss.
+- Dropped healthy `00bb65ab`: gold `bcaff349b6f76c01a1de4a26` score 10 at rank 1; gold `7637cff7f68d22c5fd8c6034` score 7 at rank 17 (RR pool rank 25, batch 1). The latter was outranked by 15 higher-scoring non-gold chunks, with four same-score non-gold chunks behind it.
+- All 16 Raw Top-10 gold misses: 2 absent from pool, 0 invalid-batch, 3 scored <7, 11 scored ≥7 and ranked outside Top-10 (10 rescue, 1 healthy). There are 42 gold pairs total (15 healthy, 27 rescue). Top-25 ceiling requires 96.61% conversion to reach 76% pilot recall; Top-50 gives a wider 89.6667% ceiling.
+
+N=100: 59 healthy queries have 83/83 gold pairs in the RR K=100 pool; 20 E3.2c rescue-eligible queries have 47/51 (4 missing), and the other 21 have just 22/47 (25 missing across 17 queries). Overall 29/181 gold pairs missing, macro ceiling 87.6667%, requiring 96.96% conversion to reach 85% final Recall@10. Saved tuned RRF150 ceiling is 89.1667%, 26/181 missing (22 in those 21 queries). Revisit wider-pool retrieval before N=100. No API calls.
+
+## E3.2i — FAIL (live Top-50 finalist pilot); HOLD_BASELINE
+
+New runner `benchmarks/track5_structural/run_e32i_top50_finalist.py` uses exact saved E3.2g ranking Top-50 for the 20 pilot queries (zero stage-1 calls). Verified oracle 89.6667% overall, 100% healthy with 10/10 preserved, 79.3333% rescue. One comparative Gemini-2.5-Flash-lite call per query via diagnostic Gateway, full ≤1,200-character text, integer indices, exact 10 picks, temperature zero, thinking disabled, max completion tokens 120. One invalid-output retry with capped 400-character preview and fallback to saved E3.2g Top-10 if both attempts fail; HTTP/network errors stop with receipts. Evaluate Raw, V4 Top3 + Finalist, equal RRF(k=10) with E3.2g Top20 and track `00bb65ab` gold rank movement. Estimated 19,089 prompt tokens/query (14,613–20,325), 33.84 completion tokens/query; total 381,781 prompt and 677 completion tokens for 20 first attempts. Estimates scale saved E3.2g first-attempt token counts by serialized UTF-8 prompt bytes and use E3.2c successful final-call completion token mean. Mocked 20-query run including retry and fallback, byte-identical summary on cache rerun, and 17/17 Frozen V4 hashes plus Golden byte hash passed. Offline preparation made no external calls. Receipts under `tmp/track5_e32i/`.
+
+### E3.2i Gemini-2.5-Flash-lite live results — FAIL
+
+20/20 pilot queries evaluated, same cohort as E3.2g. All 20 query receipts, all 21 call attempts, `tmp/track5_e32i_gemini.log` and `tmp/track5_e32i/summary.json` agree exactly. HTTP 200: 21; HTTP 429: 0; other HTTP/network errors: 0. One malformed response recovered after retry; 0/20 invalid final results and zero fallbacks. Exact recorded results (API costs apply only to the finalist arms; E3.2g stage-1 results reused without new calls):
+
+```json
+{
+  "api": {
+    "attempts": 21,
+    "completion_tokens": 36.5,
+    "http_429": 0,
+    "invalid": 0,
+    "mean_call_s": 3.8121349496705945,
+    "mean_s": 4.002741697154124,
+    "median_call_s": 3.4898361819796264,
+    "median_s": 3.6927340935217217,
+    "other_http_or_network_errors": 0,
+    "prompt_tokens": 20009.75
+  },
+  "e32g_raw": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6770833333333334,
+    "overall": 0.7183333333333334,
+    "rescue": 0.48666666666666664
+  },
+  "finalist_e32g_rrf": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.69375,
+    "overall": 0.6683333333333333,
+    "rescue": 0.38666666666666666
+  },
+  "finalist_raw": {
+    "healthy": 0.9,
+    "healthy_preserved": 8,
+    "mrr": 0.6383333333333333,
+    "overall": 0.6333333333333333,
+    "rescue": 0.36666666666666664
+  },
+  "frozen": {
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "mrr": 0.6091666666666666,
+    "overall": 0.645,
+    "rescue": 0.29
+  },
+  "v4_top3_finalist": {
+    "healthy": 0.9,
+    "healthy_preserved": 8,
+    "mrr": 0.5888888888888889,
+    "overall": 0.6083333333333333,
+    "rescue": 0.31666666666666665
+  }
+}
+```
+
+Historical E3.2g API metrics (reference only):
+
+```json
+{
+  "completion_tokens": 623.35,
+  "invalid": 1,
+  "mean_s": 5.406670329644112,
+  "median_s": 4.958179796987679,
+  "prompt_tokens": 40017
+}
+```
+
+| Pass gate | Observed (best new arm: Finalist + E3.2g RRF) | Verdict |
+|---|---:|---|
+| Invalid ≤1/20 | 0/20 | PASS |
+| Zero HTTP 429 | 0 | PASS |
+| Median latency ≤4.5 s | 3.6927340935217217 s | PASS |
+| Healthy preserved =10/10 | 9/10 | FAIL |
+| MRR@10 ≥62.0% | 69.375% | PASS |
+| Rescue ≥52.0% | 38.666666666666664% | FAIL |
+| Overall ≥76.0% | 66.83333333333333% | FAIL |
+
+All finalist variants reduce recall relative to the saved E3.2g Raw reference (71.8333% overall, 48.6667% rescue); the best new arm raises MRR but reduces overall recall by 5 percentage points and rescue by 10 points. Overall FAIL (4/7 gates); HOLD_BASELINE. Do not advance to K=150/N=100 scaling on this finalist method. Frozen V4 17/17 hashes and Golden byte hash matched.
+
+#### Rank-17 spotlight and invalid preview
+
+`00bb65ab` gold chunk `7637cff7f68d22c5fd8c6034` was at Frozen V4 rank 8 and E3.2g full rank 17. It did not enter the Top-10 of any finalist arm. Exact movement and capped invalid response preview:
+
+```json
+{
+  "spotlight_movement": {
+    "candidate_id": "golden_v2_candidate_00bb65abf424b81d2d6f83cd",
+    "chunk_id": "chunk:baseline_phase1_char_safe:retrieval:7637cff7f68d22c5fd8c6034",
+    "e32g_full_rank": 17,
+    "ranks": {
+      "e32g_raw": null,
+      "finalist_e32g_rrf": null,
+      "finalist_raw": null,
+      "frozen": 8,
+      "v4_top3_finalist": null
+    }
+  },
+  "invalid_attempts": [
+    {
+      "candidate_id": "golden_v2_candidate_057341c21ab3337192f24e4c",
+      "attempt": 1,
+      "status": 200,
+      "error": "duplicate_index",
+      "finish_reason": "stop",
+      "completion_tokens": 35,
+      "raw_response_text": "[1, 4, 14, 19, 20, 25, 45, 4, 4, 4]"
+    }
+  ]
+}
+```
