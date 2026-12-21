@@ -977,3 +977,69 @@ Freeze one challenger for N=297 based on N=100 only: RR-100 with V4-Top7 and des
 Report strict Golden v1 paired totals for all 297 queries, including R@10, healthy/rescue recall, MRR@10, healthy preserved and individual drops, pool coverage, invalid responses, retries and HTTP errors, token totals, estimated cost and batch/query latency. Apply a frozen, offline query-text flag for standalone fragments, unbound references to previous material and missing referents. Report `self-contained` and `context-dependent` diagnostic strata with their denominators and keep the raw 297-query table primary so flag errors cannot hide misses. If separately authorized, run a small, predetermined symmetric disagreement sample through an independent LLM family, report provenance and agreement as `LLM-judged`, and keep it outside v1 metrics and human gold. Reserve the only human sign-off for release.
 
 Offline closeout verification: all 17 Frozen V4 hashes match. The pinned Golden v1 byte digest matches HEAD and the working copy. Zero API calls.
+
+## E3.4 — N=297 untouched holdout PASS
+
+The preregistered primary arm was RR-100 + V4-Top7 with threshold-free descending Gemini score fill and the frozen V4 tie-break. All 297 results and 1,221 HTTP 200 attempt receipts were replayed against strict Golden v1. The archived HTTP 504 accounted for the remaining attempt. Recomputed results match `tmp/track5_e34/summary.json` and the final report in `tmp/track5_e34_rest_120_296.log`. Both previously pinned exact-text duplicates were excluded. The baseline has 152 healthy and 145 rescue queries, and RR-100 pool recall is 85.712282%, preserving all 152 healthy queries at the pool stage.
+
+| Preregistered gate | Result | Verdict |
+|---|---|---|
+| Invalid ≤5% | 9/297 (3.03%) | PASS |
+| Zero blocking HTTP 429s | 0 | PASS |
+| Primary overall Recall@10 > Frozen V4 | 72.425044% vs 67.534873% | PASS |
+| Primary healthy drops ≤2% | 2/152 (1.32%), maximum 3 | PASS |
+| Primary MRR@10 ≥ Frozen V4 | 70.301026% vs 69.852092% | PASS |
+
+| Arm | Overall R@10 | Healthy R@10 | Rescue R@10 | MRR@10 | Healthy preserved |
+|---|---:|---:|---:|---:|---:|
+| Frozen V4 | 67.534873% | 100.000000% | 33.502463% | 69.852092% | 152/152 |
+| V4-Top7 score fill (primary) | 72.425044% | 99.342105% | 44.208539% | 70.301026% | 150/152 |
+| V4-Top5 score fill | 72.829084% | 98.355263% | 46.070608% | 70.392149% | 148/152 |
+| Raw K=0 | 71.108706% | 94.188596% | 46.914614% | 70.378120% | 138/152 |
+| RRF V4:Gemini 2:1 | 69.555075% | 99.342105% | 38.330049% | 71.432580% | 151/152 |
+| Simulated V4-anchored K=60 | 72.501203% | 99.342105% | 44.364532% | 70.258939% | 150/152 |
+| Simulated V4-anchored K=80 | 72.649511% | 99.342105% | 44.668309% | 70.301026% | 150/152 |
+
+API accounting: 1,222 attempts, including 33 additional HTTP 200 attempts over four batches × 297 queries and one archived HTTP 504. Usage was 11,762,825 prompt and 173,586 completion tokens. At 32,000/128,000 toman per million prompt/completion tokens, the known cost was **398,629.408 toman**. The HTTP 504 lacked both usage fields, so `cost_complete: false`. Completed-query critical-path latency was **14.41 s median / 47.92 s p95 / 20.53 s mean** with retries included in the completed receipts. Batch latency was 10.24 s median / 34.30 s p95 / 13.46 s mean. The earlier failed request is in the attempt count and outside the completed-query latency distribution. No latency threshold was preregistered for E3.4.
+
+### N=297 paired statistics
+
+Deltas are candidate minus Frozen V4 in percentage points. The 95% percentile bootstrap uses 10,000 paired query-level resamples, shared across systems and metrics, with NumPy PCG64 seed 340297. The two-sided Wilcoxon signed-rank p-values condition on the nonzero differences and enumerate their sign assignments via rank-sum counts. Equal absolute differences use average ranks. Exact rational metric differences preserve ties. The secondary comparisons are diagnostic with unadjusted p-values. Wilcoxon tests signed ranks, while the bootstrap interval estimates the mean delta.
+
+| Arm | Recall delta [95% CI] | Recall Wilcoxon p | MRR delta [95% CI] | MRR Wilcoxon p |
+|---|---:|---:|---:|---:|
+| V4-Top7 score fill (primary) | +4.8902 [2.8620, 7.0988] | 2.52633e-6 | +0.4489 [0.2095, 0.7249] | 0.000488281 |
+| V4-Top5 score fill | +5.2942 [2.9421, 7.7273] | 1.51415e-5 | +0.5401 [0.1594, 0.9501] | 0.0106983 |
+| RRF V4:Gemini 2:1 | +2.0202 [0.5331, 3.6476] | 0.00576782 | +1.5805 [−0.2989, 3.4269] | 0.0189150 |
+| Simulated V4-anchored K=60 | +4.9663 [2.9181, 7.1829] | 2.42400e-6 | +0.4068 [0.1767, 0.6631] | 0.000976563 |
+
+### Combined N=397 (descriptive)
+
+Each cell is Overall R@10 / Healthy / Rescue / MRR@10 in percent, then Healthy Preserved. N=100 is the E3.3 development replay. N=297 is the E3.4 holdout. The pooled column weights literal per-query metrics, including 211 healthy and 186 rescue queries. The combined column has no holdout gate or paired test.
+
+| Arm | N=100 development | N=297 holdout | N=397 query-weighted |
+|---|---|---|---|
+| Frozen V4 | 72.900000 / 100.000000 / 33.902439 / 63.298413 / 59/59 | 67.534873 / 100.000000 / 33.502463 / 69.852092 / 152/152 | 68.886290 / 100.000000 / 33.590630 / 68.201291 / 211/211 |
+| V4-Top7 score fill | 76.233333 / 98.305085 / 44.471545 / 63.634524 / 57/59 | 72.425044 / 99.342105 / 44.208539 / 70.301026 / 150/152 | 73.384311 / 99.052133 / 44.266513 / 68.621806 / 207/211 |
+| V4-Top5 score fill | 75.233333 / 96.610169 / 44.471545 / 63.691270 / 55/59 | 72.829084 / 98.355263 / 46.070608 / 70.392149 / 148/152 | 73.434689 / 97.867299 / 45.718126 / 68.704270 / 203/211 |
+| Raw K=0 | 72.366667 / 94.915254 / 39.918699 / 65.125000 / 54/59 | 71.108706 / 94.188596 / 46.914614 / 70.378120 / 138/152 | 71.425573 / 94.391785 / 45.372504 / 69.054916 / 192/211 |
+
+### DIAGNOSTIC SIMULATION — V4-anchored pool depth
+
+Preserve the V4 Top7, then fill by the cached RR-100 score ranking restricted to each anchored pool. Use the same frozen backfill. The overlap denominator is all N×K anchored slots. Anchored candidates outside the scored intersection receive no score. Project usage from matching E3.4 batch receipts, including parse retries, by scaling prompt tokens by serialized request bytes and completion tokens by row count. The HTTP 504 has no usage to project. These are counterfactual costs and rankings from cached scores, with actual standalone ranking and latency pending.
+
+| K | Recall@10 | MRR@10 | Healthy preserved | RR-100 overlap | Projected prompt / completion tokens | Projected toman |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 70.817701% | 70.132676% | 151/152 | 93.23% (8,307/8,910) | 3,685,753 / 52,116 | 124,614.944 |
+| 40 | 72.304794% | 70.292609% | 151/152 | 94.92% (11,277/11,880) | 4,828,641 / 69,434 | 163,404.064 |
+| 60 | 72.501203% | 70.258939% | 150/152 | 96.62% (17,217/17,820) | 7,143,352 / 104,152 | 241,918.720 |
+| 80 | 72.649511% | 70.301026% | 150/152 | 97.45% (23,155/23,760) | 9,463,592 / 138,869 | 320,610.176 |
+| 100 | 72.593394% | 70.301026% | 150/152 | 95.74% (28,435/29,700) | 11,776,006 / 173,586 | 399,051.200 |
+
+Raw V4 model scores and margins are absent from the saved trace. Two rank-only skip checks reverted the eligible queries to Frozen V4 while retaining the primary arm for all others. Quota/character Top-1 agreement would skip 119 queries and lower cohort Recall@10 by 0.841751 points. Dense/BM25 Top-1 agreement would skip 85 and lower it by 1.010101 points. Neither proxy supports a recall-safe skip rule on this replay.
+
+- `golden_v2_candidate_1ab8dbf9c52f1166bd8a8834`: dropped V4 rank-9 gold scored 4. The sole newcomer was V4 rank 21, scored 7, at primary rank 10.
+- `golden_v2_candidate_1f2fc1697b62a8195ad8b050`: dropped V4 rank-8 gold scored 2. The three newcomers had V4 ranks 17/117/177 and scored 8/8/7 at primary ranks 8/9/10.
+- The frozen hygiene rule flags E3.3 Q08 («چه چیزی می‌تواند اتفاق بیفتد؟»), which is absent from N=297. It flags 0/297 and misses context-dependent patterns such as «گام دوم چیست؟». The full total and heuristic self-contained total therefore coincide. The frozen heuristic remains as preregistered and does not establish semantic self-containment.
+
+Close Track 5 after a standalone K=60 validation of quality, latency and cost. Its cached simulation preserves the primary arm's 150/152 healthy results and projects 39.3% lower known cost. Treat any repeat on these 297 queries as a standalone configuration check on an already observed cohort. This closeout used zero API or network calls and verified all 17 Frozen V4 hashes and the pinned Golden v1 byte hash. No manual review sheets were generated.
