@@ -559,3 +559,44 @@ All finalist variants reduce recall relative to the saved E3.2g Raw reference (7
   ]
 }
 ```
+
+## E3.2j — REJECTED / HOLD_BASELINE (offline fusion, normalization and document cap)
+
+For all 11 E3.2g missed gold pairs with score ≥7, 396 outranking non-gold/gold comparisons: 7/396 shared the same underlying source document (canonical website page, transcript file, or book edition), 389/396 came from different documents. One shared an exact member document. Across 101 Top-10 non-gold/gold comparisons, 1 shared a source. Of the 389 cross-document comparisons, 42 had identical whitespace-normalized 120-character prefixes; none had identical normalized full text. 13/14 multi-gold pilot queries had all gold chunks in the same underlying document. Examples of potential alternative evidence include the cross-page identical excerpt for `074f4a68` and other budget definitions for `01a76744`. These are review hypotheses, not adjudicated labels.
+
+| Offline arm (N=20) | Overall R@10 | Healthy recall | Rescue recall | MRR@10 | Healthy preserved |
+|---|---:|---:|---:|---:|---:|
+| E3.2g Raw reference | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 |
+| Within-batch z-score, Equal RRF tie-break | 70.8333% | 95% | 46.6667% | 56.8532% | 9/10 |
+| Raw score, Equal RRF tie-break | 71.8333% | 95% | 48.6667% | 62.4583% | 9/10 |
+| RRF 70/30 E3.2g/Equal RRF | 71.8333% | 95% | 48.6667% | 65.7639% | 9/10 |
+| RRF 50/50 E3.2g/Equal RRF | 72.0000% | 95% | 49.0000% | 59.8889% | 9/10 |
+| Finalist rank 1 locked | 71.8333% | 95% | 48.6667% | 67.2917% | 9/10 |
+| RRF 80/20 E3.2g/Finalist | 71.8333% | 95% | 48.6667% | 68.5417% | 9/10 |
+| Document cap = 2 | 68.5000% | 95% | 42.0000% | 67.7083% | 9/10 |
+
+Equal RRF tie-breaking/fusion used the clean E2 equal150 saved order; within-batch z-score used population standard deviation on each valid batch. RRF k=10. All policies failed healthy preservation. Pure fusion, normalization, document cap rejected.
+
+| Budget (N=100) | Round-Robin coverage / healthy | Equal RRF coverage / healthy | V4-Anchored coverage / healthy |
+|---:|---:|---:|---:|
+| 100 | 87.6667% / 59 | 85.3333% / 59 | 86.6667% / 59 |
+| 150 | 88.6667% / 59 | 88.1667% / 59 | 88.6667% / 59 |
+| 200 | 89.1667% / 59 | 89.1667% / 59 | 89.1667% / 59 |
+
+Only cached E5/BM25150 and BGE100 channels used; two queries exhausted unique candidates at 194 and 199. Two clean alias BM25 tails are not saved, but their unknown ranks cannot affect Recall@200: for the missing gold absent from all known channels, its maximum possible tail-only RRF score is 1/(3×161), below the known rank-200 score. Interleaving prefix checks also exclude consumption of the missing tail through K=200. Recommend targeted blind evidence review before spending reranker quota.
+
+## E3.2k — HOLD_BASELINE (content dedup and blind audit preparation)
+
+Historical overlap: the 35-pair target crosswalk (`tmp/golden-historical/followup.json`, underlying `GOLDEN_HISTORICAL_AUDIT*.md`) contains 3/7 of the current query IDs. Two of 11 missed gold pairs match exactly: `0062eaec` / `0b61220e844dc3979d099aed` and `01a76744` / `bff5d18bc2e5ee3b7c6f3ca1` (both fusion-excluded, non-priority, no archived exact-pair votes). `02892c7b` was flagged for a different gold chunk (`b7e026cb8ac4f56852194820`). None of these exact pairs was in the prior 13-priority review group; no prior adjudication can be reused for them.
+
+Content normalization: Unicode NFC and collapsed whitespace. Dedup scans the saved E3.2g full ranked list, retains the first member of each cluster and selects up to ten. Duplicate clusters occur independently per K=100 query pool: full normalized text = 1 cluster (1 extra occurrence), first 120 normalized characters = 8 clusters (61 extra occurrences). Exact-text credit is separately reported using full normalized equality, a one-to-one gold match per ranked result and the original gold denominator. Prefix equivalence alone earns no credit. Strict ID qrels remain fixed.
+
+| Arm | Overall R@10 | Healthy | Rescue | MRR@10 | Healthy preserved | K100 duplicate clusters |
+|---|---:|---:|---:|---:|---:|---:|
+| Original strict ID | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 | — |
+| Full-text dedup, strict ID | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 | 1 |
+| Full-text dedup, exact-text gold credit | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 | 1 |
+| Prefix120 dedup, strict ID | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 | 8 |
+| Prefix120 dedup, exact-text gold credit | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 | 8 |
+
+No change in measured strict metrics or exact-text diagnostic credit. Content dedup alone does not close the gap. Prepared `E32K_GOLDEN_COMPETITOR_AUDIT.md` and separate `E32K_AUDIT_KEY.md`: seven unique queries, 11 missed gold pairs, top three competing non-gold chunks per query, 32 unique query/chunk pairs (31 distinct chunks), 35 displayed candidates including three repeated competitors for one query split into two panels of five. Each panel has four or five candidates in deterministic shuffled order. Excerpts use the same deterministic query-term window selection for all candidates without exposing IDs, labels, ranks, or scores in the blind sheet. Human review pending. No API calls or Golden edits.
