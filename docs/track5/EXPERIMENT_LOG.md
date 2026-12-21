@@ -167,3 +167,91 @@ Overall FAIL (4/6 gates); HOLD_BASELINE. Frozen V4 17/17 hashes and Golden v2 by
 - Standardize reranker trials on `Gemini-2.5-Flash-lite` via `rag-finance-diag` (`ai-diag.ragfinance.ir`, confirmed from `.env` host); reserve production `rag-finance` and `gateway-x525p` (`local_rag`).
 - Avoid spending reranker quota on `GPT-5-Mini` (costly) or `Qwen3-30B-A3B` (costly, prior MRR drop).
 - Avoid spending reranker quota on `DeepSeek-V4-Flash` (oversized prompts and truncation).
+
+## E3.2d — FAIL / HOLD_BASELINE (offline forensic replay)
+
+Saved Gemini pilot: 20 queries, 19 valid Raw Top-10 rankings (all unique), one invalid query. Six malformed attempts across 65 calls: one duplicate index, two wrong counts, three invalid indices (including two final-stage failures on the same query). All had finish reason `stop`. Of 15 healthy gold pairs, all 15 were in the 100-candidate pool, 6 reached Raw Top-10, and 9 were missed (6 eliminated by batch selection, 1 dropped by a valid final ranking, 2 lost to an invalid final response). The 10 rescue queries contained 27 gold pairs: Frozen found 8, Gemini found 11, including 7 new pairs and 4 lost Frozen hits. Healthy macro recall fell to 40.00% (3/10 preserved), rescue rose from 29.00% to 48.6667%. Two verified truncated answers: `05f8941e` (assets definition) and `08724e61` (first expense-reduction step, recording expenses); their sole gold chunks were eliminated in the batch round, and the answer text was beyond the 160-character excerpts.
+
+Safety returned all 20 exact Frozen Top-10 rankings: 1 invalid, 4 retried, 10 valid/confident with raw rank 1 already in V4, 5 rejected for insufficient top-five agreement. Latency including retries (median seconds / mean prompt tokens / mean completion tokens): batch 1 = 2.780413 / 3761.45 / 45.9; batch 2 = 3.095227 / 4126.65 / 49.05; final = 2.313157 / 1848.55 / 35.25. Concurrent batch critical path median 3.262376 s (13/20 ≤4.0 s), total median 6.546721 s. Removing the sequential final phase has promising latency; a larger single call is unmeasured.
+
+| Offline blend | Overall R@10 | Healthy recall | Rescue recall | MRR@10 | Healthy preserved |
+|---|---:|---:|---:|---:|---:|
+| V4-Top3 + Gemini fill | 71.00% | 90.00% | 52.00% | 60.5139% | 8/10 |
+| V4-Top5 + Gemini fill | 72.00% | 95.00% | 49.00% | 60.7976% | 9/10 |
+| RRF 70/30 (k=10) | 64.50% | 100.00% | 29.00% | 56.7500% | 10/10 |
+| RRF 50/50 (k=10) | 69.50% | 95.00% | 44.00% | 45.0893% | 9/10 |
+
+Additional anchors K=4/6/7 preserved 8/9/9 of 10; none qualified. No blend meets all gates (10/10 healthy, MRR ≥59%, rescue ≥39%, overall ≥69.5%). Top5 passes three of four. Receipts: `tmp/track5_e32c/Gemini-2.5-Flash-lite/summary.json`, `tmp/track5_e32c_gemini.log`.
+
+## E3.2e — FAIL (live parallel pilot); HOLD_BASELINE
+
+All 2,000 candidate occurrences (1,460 unique chunks) in the exact 20-query round-robin K=100 pools have raw character lengths min/median/p95/max = 32/1200/1200/1200. Use full untruncated chunks with a 1200-character cap verified against the pinned corpus. Both E3.2d answer strings are retained. Estimated mean 42,466 prompt tokens/query (33,490–44,502, no retries) using prior Gemini first-attempt token counts scaled by serialized UTF-8 prompt bytes; measured usage follows below. Four concurrent 25-candidate batches, max 10 integer-index/score pairs per batch, score 1–3, temperature zero, 220 completion-token cap, no sequential final call. New runner `benchmarks/track5_structural/run_e32e_parallel_pilot.py`; receipts under `tmp/track5_e32e/`. Mocked offline checks passed, Frozen V4 17/17 hashes and Golden byte hash matched. Offline preparation made no network calls.
+
+### E3.2e Gemini-2.5-Flash-lite live results — FAIL
+
+20/20 queries evaluated locally, same cohort as E3.2c. `tmp/track5_e32e_gemini.log` agrees exactly with `tmp/track5_e32e/summary.json`; all 20 query receipts and 83 batch attempts match. HTTP 200: 83; HTTP 429: 0; other HTTP/network errors: 0. Four invalid attempts (2 invalid JSON, 2 invalid fences), three retries. One rescue query (`golden_v2_candidate_03dfcc4837c7990e730ca129`) remained invalid after batch 2 returned `invalid_fence` twice. Partial valid batch scores were retained as specified by the runner. Exact measured results (the `api` section applies to all parallel scored arms):
+
+```json
+{
+  "api": {
+    "completion_tokens": 95.35,
+    "invalid": 1,
+    "mean_s": 4.402168055353104,
+    "median_s": 3.6794307554955594,
+    "prompt_tokens": 39254.45
+  },
+  "frozen": {
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "mrr": 0.6091666666666666,
+    "overall": 0.645,
+    "rescue": 0.29
+  },
+  "raw_parallel": {
+    "healthy": 0.9,
+    "healthy_preserved": 8,
+    "mrr": 0.6201388888888889,
+    "overall": 0.685,
+    "rescue": 0.47
+  },
+  "v4_top3_score_fill": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6258333333333334,
+    "overall": 0.7,
+    "rescue": 0.45
+  },
+  "v4_top3_unfiltered": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6258333333333334,
+    "overall": 0.7,
+    "rescue": 0.45
+  },
+  "v4_top5_score_fill": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6208333333333333,
+    "overall": 0.685,
+    "rescue": 0.42
+  },
+  "v4_top5_unfiltered": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6208333333333333,
+    "overall": 0.685,
+    "rescue": 0.42
+  }
+}
+```
+
+| Pass gate | Observed (best anchored blend: V4-Top3 + Score Fill, tied with unfiltered) | Verdict |
+|---|---:|---|
+| Invalid ≤1/20 | 1/20 | PASS |
+| Median latency ≤4.0 s | 3.6794307554955594 s | PASS |
+| Healthy preserved =10/10 | 9/10 | FAIL |
+| MRR@10 ≥60.0% | 62.58333333333334% | PASS |
+| Rescue recall ≥49.0% | 45.0% | FAIL |
+| Overall Recall@10 ≥74.5% | 70.0% | FAIL |
+
+Overall FAIL (3/6 gates); HOLD_BASELINE. Mean prompt tokens 39,254.45/query, approximately 4.03× E3.2c and 3,925,445 projected for N=100 at the same usage. Optimize evidence prompts before N=100; the quality gates also remain unmet. Frozen V4 17/17 hashes and Golden v2 byte digest match the pinned manifests.
