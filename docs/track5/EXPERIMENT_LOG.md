@@ -600,3 +600,331 @@ Content normalization: Unicode NFC and collapsed whitespace. Dedup scans the sav
 | Prefix120 dedup, exact-text gold credit | 71.8333% | 95% | 48.6667% | 67.7083% | 9/10 | 8 |
 
 No change in measured strict metrics or exact-text diagnostic credit. Content dedup alone does not close the gap. Prepared `E32K_GOLDEN_COMPETITOR_AUDIT.md` and separate `E32K_AUDIT_KEY.md`: seven unique queries, 11 missed gold pairs, top three competing non-gold chunks per query, 32 unique query/chunk pairs (31 distinct chunks), 35 displayed candidates including three repeated competitors for one query split into two panels of five. Each panel has four or five candidates in deterministic shuffled order. Excerpts use the same deterministic query-term window selection for all candidates without exposing IDs, labels, ranks, or scores in the blind sheet. Human review pending. No API calls or Golden edits.
+
+### E3.2k human blind audit — PASS (diagnostic gate)
+
+Review recorded in `docs/track5/E32K_GOLDEN_COMPETITOR_AUDIT.md`, commit `a05c16d`, reviewer Amir Shahbazi, 2026-12-21. Compared with the separate audit key: 9/11 REAL_LABEL_GAP, 2/11 DUPLICATE, 0/11 TRUE_MODEL_ERROR, 0/11 AMBIGUOUS. Gate PASSED (11/11 label gaps or duplicates ≥5/11). The label-gap classification includes unlabelled direct or complementary evidence in the reviewed excerpts; it does not automatically promote all such candidates to strict qrels. Q03.2 B/C-panel1, D/E-panel1, E/B-panel1 have exact matching chunk IDs; Q03.2 A is a distinct continuing/overlapping gold chunk with Q03.1 A. Across the audit, 35 displayed slots are 32 unique query/chunk pairs.
+
+Full-text verification note: Q01 (`077f21bc`, gold `bd7c93c7f7ab0d712422637e`) discusses emotional shopping and the childlike buying pattern throughout, with no marketing-buying definition, consistent with the reviewer marking it irrelevant. Q02 (`0062eaec`, gold `0b61220e844dc3979d099aed`) contains material on inner joy and liberation/autonomy in a meaningful job outside the reviewed excerpt; treat the full text as potential partial support and verify before any proposed label removal. The original reviewer selections remain intact. This audit was asymmetrically selected from Gemini high-score gold misses and competitors, so its labels alone must not be used for an official V4-versus-Gemini metric comparison. Keep frozen v1 strict reporting and obtain symmetric, blinded candidate judgments across both systems before assembling an audited v2 research reference.
+
+## E3.3 — HOLD_BASELINE / PARTIAL (N=100 completed)
+
+Runner `benchmarks/track5_structural/run_e33_n100_scored.py` reuses the E3.2g batch prompt, exhaustive parser, request, retry, and merge functions unchanged. All 20 cached pilot jobs, 84 attempt receipts, candidate order/text/title/locator, stratified batch mappings, prompt messages, model/settings, score merge and full V4 tie-break verified exactly; imported 20 query results and 84 attempts to `tmp/track5_e33/`, 80 unseen queries pending. No new API calls. N=100 Frozen V4 strict Recall@10 72.9000%, Hybrid100 coverage 84.5000%, 59/59 healthy; Round-Robin K=100 coverage 87.6667% with 59/59 healthy. Reuse 20-query metrics, evaluate unseen 80 as the primary scoring holdout, and report full 100 separately. Rescue means all queries with Frozen V4 Recall@10 <1: N20 10 healthy/10 rescue, N80 49/31, N100 59/41. The unseen slice has no prior Gemini scoring; the retrieval funnel was already selected on N=100, so this is not an independent retrieval-parameter holdout.
+
+Estimated unseen cost: 3,221,839 prompt tokens (scaled prior measured Gemini usage including retries by serialized prompt byte totals), 49,868 completion tokens (623.35/query pilot mean), approximately 102–103K Tomans using the prior ~128K Tomans/100 estimate. Actual cost unmeasured. One worker per stratified batch, `--limit` caps newly attempted queries per explicit `--run`; valid completed query receipts never call again. HTTP/network failure stops new queries, archives failed attempts and permits explicit resume using successful batch caches. Report query critical-path median/p95/mean and usage from completed query receipts, plus archived HTTP/network error counts. On 100/100 completion, export non-v1-gold members of the symmetric Top-10 set difference into shuffled anonymized `disagreement_pool.json` and a private `disagreement_key.json` for future unbiased review. Mocked 20/80/100 slice reporting, limited and interrupted resume, HTTP 429 archival, byte-identical complete rerun, independent symmetric export membership/origin isolation, 17/17 Frozen V4 hashes and Golden byte hash passed.
+
+### E3.3 live N=100 results — HOLD_BASELINE / PARTIAL
+
+100/100 completed, including 20 exact pilot reuses and 80 new scoring queries. The local log, all 100 query receipts and all 412 attempt receipts match. Strict frozen v1 qrels only. Rescue = V4 Recall@10 <1; N20 healthy/rescue 10/10, N80 49/31, N100 59/41. Exact per-slice metrics (all scored arms share the API metrics of their slice):
+
+```json
+{
+  "N100_full": {
+    "api": {
+      "attempts": 412,
+      "completion_tokens": 596.3,
+      "http_429": 0,
+      "invalid": 2,
+      "mean_s": 11.90669675895304,
+      "median_s": 10.786959903518436,
+      "other_http_or_network_errors": 0,
+      "p95_s": 21.128846802897158,
+      "prompt_tokens": 39629.79
+    },
+    "complete": true,
+    "completed_n": 100,
+    "expected_n": 100,
+    "frozen": {
+      "healthy": 1.0,
+      "healthy_preserved": 59,
+      "mrr": 0.632984126984127,
+      "overall": 0.729,
+      "rescue": 0.3390243902439024
+    },
+    "healthy_n": 59,
+    "raw_k0": {
+      "healthy": 0.9491525423728814,
+      "healthy_preserved": 54,
+      "mrr": 0.65125,
+      "overall": 0.7236666666666667,
+      "rescue": 0.3991869918699187
+    },
+    "rescue_n": 41,
+    "v4_top3_score_fill_ge6": {
+      "healthy": 0.9661016949152542,
+      "healthy_preserved": 55,
+      "mrr": 0.6320515873015873,
+      "overall": 0.7403333333333333,
+      "rescue": 0.41544715447154473
+    },
+    "v4_top5_score_fill_ge6": {
+      "healthy": 0.9661016949152542,
+      "healthy_preserved": 55,
+      "mrr": 0.6369126984126984,
+      "overall": 0.7473333333333333,
+      "rescue": 0.432520325203252
+    }
+  },
+  "N20_reused": {
+    "api": {
+      "attempts": 84,
+      "completion_tokens": 623.35,
+      "http_429": 0,
+      "invalid": 1,
+      "mean_s": 5.406670329644112,
+      "median_s": 4.958179796987679,
+      "other_http_or_network_errors": 0,
+      "p95_s": 9.242316934757401,
+      "prompt_tokens": 40017
+    },
+    "complete": true,
+    "completed_n": 20,
+    "expected_n": 20,
+    "frozen": {
+      "healthy": 1.0,
+      "healthy_preserved": 10,
+      "mrr": 0.6091666666666666,
+      "overall": 0.645,
+      "rescue": 0.29
+    },
+    "healthy_n": 10,
+    "raw_k0": {
+      "healthy": 0.95,
+      "healthy_preserved": 9,
+      "mrr": 0.6770833333333334,
+      "overall": 0.7183333333333334,
+      "rescue": 0.48666666666666664
+    },
+    "rescue_n": 10,
+    "v4_top3_score_fill_ge6": {
+      "healthy": 0.95,
+      "healthy_preserved": 9,
+      "mrr": 0.6238888888888889,
+      "overall": 0.7183333333333334,
+      "rescue": 0.48666666666666664
+    },
+    "v4_top5_score_fill_ge6": {
+      "healthy": 0.95,
+      "healthy_preserved": 9,
+      "mrr": 0.6231150793650794,
+      "overall": 0.7116666666666667,
+      "rescue": 0.47333333333333333
+    }
+  },
+  "N80_unseen": {
+    "api": {
+      "attempts": 328,
+      "completion_tokens": 589.5375,
+      "http_429": 0,
+      "invalid": 1,
+      "mean_s": 13.531703366280272,
+      "median_s": 11.884433261497179,
+      "other_http_or_network_errors": 0,
+      "p95_s": 24.787049937670233,
+      "prompt_tokens": 39532.9875
+    },
+    "complete": true,
+    "completed_n": 80,
+    "expected_n": 80,
+    "frozen": {
+      "healthy": 1.0,
+      "healthy_preserved": 49,
+      "mrr": 0.6389384920634921,
+      "overall": 0.75,
+      "rescue": 0.3548387096774194
+    },
+    "healthy_n": 49,
+    "raw_k0": {
+      "healthy": 0.9489795918367347,
+      "healthy_preserved": 45,
+      "mrr": 0.6447916666666667,
+      "overall": 0.725,
+      "rescue": 0.3709677419354839
+    },
+    "rescue_n": 31,
+    "v4_top3_score_fill_ge6": {
+      "healthy": 0.9693877551020408,
+      "healthy_preserved": 46,
+      "mrr": 0.6340922619047619,
+      "overall": 0.7458333333333333,
+      "rescue": 0.3924731182795699
+    },
+    "v4_top5_score_fill_ge6": {
+      "healthy": 0.9693877551020408,
+      "healthy_preserved": 46,
+      "mrr": 0.6403621031746032,
+      "overall": 0.75625,
+      "rescue": 0.41935483870967744
+    }
+  }
+}
+```
+
+N80: 1/80 invalid, 0 HTTP 429 or other HTTP/network errors, 328 HTTP 200 attempts (320 initial + 8 retries), median 11.884433261497179 s, p95 24.787049937670233 s, mean 13.531703366280272 s. Prompt/completion totals 3,162,639/47,163 (mean 39,532.9875/589.5375 per query), including retry attempts. First attempts alone 3,085,845/45,946 tokens; retry increments 76,794/1,217. At 32,000/128,000 Tomans per million prompt/completion tokens, cost 107,241.312 Tomans. Median latency 2.3969× E3.2g (4.958179796987679 s).
+
+New 51/80 `golden_v2_candidate_0588767d7c475905cab006b2` (rescue) had batch 2 twice return duplicate index 1 in place of index 19, finish `stop`, 128/125 completion tokens, 75/100 scores accepted; no transport error. Exact failed-attempt previews:
+
+```json
+[
+  {
+    "batch": 2,
+    "attempt": 1,
+    "error": "duplicate_index",
+    "finish_reason": "stop",
+    "completion_tokens": 128,
+    "preview": "```json\n[[1,10],[2,10],[3,10],[4,10],[5,10],[6,8],[7,8],[8,4],[9,6],[10,3],[11,6],[12,1],[13,1],[14,10],[15,8],[16,4],[17,4],[18,8],[1,1],[20,8],[21,6],[22,6],[23,10],[24,6],[25,1]]\n```"
+  },
+  {
+    "batch": 2,
+    "attempt": 2,
+    "error": "duplicate_index",
+    "finish_reason": "stop",
+    "completion_tokens": 125,
+    "preview": "```json\n[[1,10],[2,10],[3,10],[4,8],[5,8],[6,8],[7,5],[8,4],[9,6],[10,3],[11,4],[12,1],[13,1],[14,8],[15,8],[16,2],[17,5],[18,8],[1,1],[20,8],[21,4],[22,3],[23,10],[24,4],[25,1]]\n```"
+  }
+]
+```
+
+HOLD_BASELINE / PARTIAL: Raw K=0 N80 72.50% falls below Frozen V4 75.00%. Top5 ≥6 reaches 75.6250% N80 and 74.7333% N100 but preserves 46/49 and 55/59 healthy queries (drops 3 and 4, exceeding the allowed ≤2). Median latency 2.4× slower. No acceptance or N299 scaling without further validation. Frozen V4 17/17 hashes and Golden v1 byte hash verified.
+
+#### EXPLORATORY — stricter thresholds; must be validated on untouched N=299
+
+All thresholds selected/replayed on the completed N100; not independent validation. Columns contain overall / healthy / rescue / MRR / healthy preserved.
+
+| Anchor | Threshold | N80 unseen | N100 full |
+|---|---:|---|---|
+| Top5 | ≥7 | 75.6250% / 97.9592% / 40.3226% / 64.0362% / 47/49 | 74.7333% / 97.4576% / 42.0325% / 63.6913% / 56/59 |
+| Top5 | ≥8 | 75.0000% / 97.9592% / 38.7097% / 64.0362% / 47/49 | 74.2333% / 97.4576% / 40.8130% / 63.6913% / 56/59 |
+| Top5 | ≥9 | 73.7500% / 97.9592% / 35.4839% / 63.8403% / 47/49 | 73.2333% / 97.4576% / 38.3740% / 63.5345% / 56/59 |
+| Top5 | ≥10 | 71.8750% / 94.8980% / 35.4839% / 63.7188% / 45/49 | 71.5667% / 95.7627% / 36.7480% / 63.3262% / 55/59 |
+| Top7 | ≥7 | 76.8750% / 100.0000% / 40.3226% / 64.0188% / 49/49 | 75.4000% / 99.1525% / 41.2195% / 63.6345% / 58/59 |
+| Top7 | ≥8 | 76.2500% / 100.0000% / 38.7097% / 64.0188% / 49/49 | 74.9000% / 99.1525% / 40.0000% / 63.6345% / 58/59 |
+| Top7 | ≥9 | 75.0000% / 100.0000% / 35.4839% / 63.8800% / 49/49 | 73.9000% / 99.1525% / 37.5610% / 63.5234% / 58/59 |
+| Top7 | ≥10 | 73.1250% / 96.9388% / 35.4839% / 63.7411% / 47/49 | 72.5667% / 97.4576% / 36.7480% / 63.3123% / 57/59 |
+
+Raw lost five healthy queries (six gold pairs); Top5 ≥6 lost four healthy queries (four gold pairs). Every missed healthy gold was in RR-100. Top5 displaced exclusively V4 ranks 6–10; Raw also lost two early V4 golds. Gold-only miss details (no non-gold system mapping):
+
+```json
+{
+  "raw_k0": [
+    {
+      "query": "golden_v2_candidate_005d9dadfce4b780f29b37cf",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 7,
+          "in_pool": true,
+          "score": 7,
+          "scored_rank": 26
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_00bb65abf424b81d2d6f83cd",
+      "slice": "pilot",
+      "misses": [
+        {
+          "v4_rank": 8,
+          "in_pool": true,
+          "score": 7,
+          "scored_rank": 17
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_00be7727b295239519c2bac9",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 2,
+          "in_pool": true,
+          "score": 2,
+          "scored_rank": 29
+        },
+        {
+          "v4_rank": 6,
+          "in_pool": true,
+          "score": 9,
+          "scored_rank": 12
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_026a73abd26794ee69301ee5",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 3,
+          "in_pool": true,
+          "score": 0,
+          "scored_rank": 32
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_086b108fcc6b2abb230b17c2",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 9,
+          "in_pool": true,
+          "score": 3,
+          "scored_rank": 14
+        }
+      ]
+    }
+  ],
+  "v4_top5_score_fill_ge6": [
+    {
+      "query": "golden_v2_candidate_005d9dadfce4b780f29b37cf",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 7,
+          "in_pool": true,
+          "score": 7,
+          "scored_rank": 26
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_00bb65abf424b81d2d6f83cd",
+      "slice": "pilot",
+      "misses": [
+        {
+          "v4_rank": 8,
+          "in_pool": true,
+          "score": 7,
+          "scored_rank": 17
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_00be7727b295239519c2bac9",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 6,
+          "in_pool": true,
+          "score": 9,
+          "scored_rank": 12
+        }
+      ]
+    },
+    {
+      "query": "golden_v2_candidate_086b108fcc6b2abb230b17c2",
+      "slice": "unseen",
+      "misses": [
+        {
+          "v4_rank": 9,
+          "in_pool": true,
+          "score": 3,
+          "scored_rank": 14
+        }
+      ]
+    }
+  ]
+}
+```
+
+Symmetric audit preparation: `docs/track5/E33_SYMMETRIC_AUDIT_SAMPLE.md` contains 12 blinded queries and 48 candidate slots (four healthy regression queries plus eight deterministic unseen rescue disagreements). Selection prioritizes candidates near the decision boundary and balances both sides when possible; all excerpts use the same deterministic query-term window, about 450 characters. Candidate origin, rank, IDs and private reverse mapping are withheld from the sheet and registry. Private key only in `tmp/track5_e33/e33_sample_key.json`; original `disagreement_key.json` hash verified unchanged. Human review pending. No API calls or Golden edits.
