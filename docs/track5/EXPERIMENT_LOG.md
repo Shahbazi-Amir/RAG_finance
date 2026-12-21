@@ -1043,3 +1043,51 @@ Raw V4 model scores and margins are absent from the saved trace. Two rank-only s
 - The frozen hygiene rule flags E3.3 Q08 («چه چیزی می‌تواند اتفاق بیفتد؟»), which is absent from N=297. It flags 0/297 and misses context-dependent patterns such as «گام دوم چیست؟». The full total and heuristic self-contained total therefore coincide. The frozen heuristic remains as preregistered and does not establish semantic self-containment.
 
 Close Track 5 after a standalone K=60 validation of quality, latency and cost. Its cached simulation preserves the primary arm's 150/152 healthy results and projects 39.3% lower known cost. Treat any repeat on these 297 queries as a standalone configuration check on an already observed cohort. This closeout used zero API or network calls and verified all 17 Frozen V4 hashes and the pinned Golden v1 byte hash. No manual review sheets were generated.
+
+## E3.5 — K=40 standalone stratified-60 technical PASS
+
+The fixed smoke cohort contains 31 healthy and 29 rescue queries from the already observed N=297. All 60 results, 124 HTTP 200 attempt receipts, five archived transport errors and the final six progress lines match the recomputed report in `tmp/track5_e35_k40/summary_n60.json` and `tmp/track5_e35_k40_rest6.log`. The two technical gates passed with 0/60 invalid and zero blocking HTTP 429s. The 129 attempts include four parser retries, four HTTP 504s and one network error. Usage totals were 964,378 prompt and 14,258 completion tokens, for **32,685.120 toman** at 32,000/128,000 per million tokens. All five transport errors lacked usage, so `cost_complete: false`.
+
+| Same 60 queries | Recall@10 | MRR@10 | Healthy preserved |
+|---|---:|---:|---:|
+| Frozen V4 | 72.333333% | 77.333333% | 31/31 |
+| E3.4 cached K=40 simulation | 77.472222% | 77.541667% | 31/31 |
+| E3.5 standalone K=40 | 74.500000% | 77.518519% | 31/31 |
+
+Standalone completed-query latency, including parse retries, was **9.25 s median / 19.09 s p95 / 10.34 s mean**, versus 13.85 / 47.81 / 21.71 s for E3.4 on the same IDs. The full E3.4 reference was 14.41 / 47.92 / 20.53 s. Standalone matched the simulator's full ranking exactly on 3/60 queries. Spearman was 0.772866 across 2,276 matched scores and 0.570505 averaged over the 60 per-query coefficients.
+
+### Paired statistics on the smoke cohort
+
+Deltas compare standalone with the named reference in percentage points. The percentile bootstrap uses 10,000 paired query draws and NumPy PCG64 seed 3504060. Two-sided exact Wilcoxon signed-rank p-values condition on nonzero differences and average tied absolute ranks.
+
+| Metric and reference | Delta | 95% CI | Wilcoxon p | Win / tie / loss |
+|---|---:|---|---:|---|
+| R@10 vs Frozen V4 | +2.1667 | [−0.3333, +5.5000] | 0.25 | 3 / 56 / 1 |
+| R@10 vs cached simulation | −2.9722 | [−7.5556, +0.7778] | 0.25 | 1 / 54 / 5 |
+| MRR@10 vs Frozen V4 | +0.1852 | [0.0000, +0.5556] | 1.00 | 1 / 59 / 0 |
+| MRR@10 vs cached simulation | −0.0231 | [−0.6250, +0.5556] | 1.00 | 1 / 58 / 1 |
+
+Three of the five recall losses were at zero-based indices 39, 44 and 52. The inclusive 39–53 window was 0 / 12 / 3 and contributed −2.9167 points to the full 60-query mean. Both recall intervals span zero.
+
+### Batch and loss diagnostics
+
+The shared scorer splits by stride using `pool[i::count]`. All 60 saved mappings verify alternating zero-based positions with no shuffle. Matched values below compare each question–chunk pair against its accepted E3.4 score.
+
+| Batch | Slice | E3.5 all mean / median | Matched n | E3.5 matched mean / median | E3.4 matched mean / median | Matched mean shift | Lost gold |
+|---|---|---|---:|---|---|---:|---:|
+| 1 | `pool[0::2]` | 3.0925 / 2 | 1,141 | 3.1323 / 2 | 3.2165 / 2 | −0.0841 | 3 |
+| 2 | `pool[1::2]` | 3.2483 / 2 | 1,135 | 3.2476 / 2 | 2.9366 / 1 | +0.3110 | 2 |
+
+The per-query mean shift was 0.4180 score points greater in Batch 2 than Batch 1 (paired bootstrap 95% CI [0.0490, 0.8227]). Eight of the ten new non-gold fills on loss queries came from Batch 2. All ten were in RR-100, including two with no accepted E3.4 score. The K=40 population had 104/2,400 (4.33%) slots outside RR-100 and another 20 inside RR-100 without an accepted cached score. None of the outside-pool chunks produced these losses. Three lost gold chunks scored strictly below the cutoff and two tied it.
+
+| Zero-based index | Query ID prefix | Lost gold batch | E3.4 → E3.5 gold score | E3.5 fills at ranks 8–10 (batch:score) | Gold in RR-100 |
+|---:|---|---|---|---|---|
+| 25 | `152b0500` | B1 | 9 → 7 | B2:9, B1:8, B2:8 | Yes |
+| 34 | `1b988666` | B2 | 10 → 10 | B2:10, B2:10, B2:10 | Yes |
+| 39 | `1d513381` | B1 | 9 → 8 | B2:10, B2:9, B2:9 | Yes |
+| 44 | `1f5b2257` | B1 | 10 → 1 | B2:9, B2:9, B2:9 | Yes |
+| 52 | `213fc4b1` | B2 | 6 → 2 | B1:3, B1:3, B2:2 | Yes |
+
+**Diagnosis:** `BATCH_CALIBRATION_BIAS` describes the measured batch asymmetry. This run cannot isolate batch assignment causally from changes in prompt context and model outputs. On fixed common scored membership, substituting standalone scores accounted for −2.1389 points. Admitting the standalone-only scores accounted for the remaining −0.8333 points in that order of replay. Switching the cached tie order to the K=40 pool order alone changed recall on zero queries. Integer ties still decided two of the observed cutoffs.
+
+**Next step:** Compare standalone K=60 on the same fixed 60 IDs before considering expansion. Both pools use 20 chunks per batch. This comparison checks the standalone quality, latency and cost trade-off on an observed cohort. All 17 Frozen V4 hashes and the Golden v1 byte hash matched. This closeout used zero API or network calls and generated no manual review sheets.
