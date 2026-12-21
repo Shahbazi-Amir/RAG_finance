@@ -1091,3 +1091,68 @@ The per-query mean shift was 0.4180 score points greater in Batch 2 than Batch 1
 **Diagnosis:** `BATCH_CALIBRATION_BIAS` describes the measured batch asymmetry. This run cannot isolate batch assignment causally from changes in prompt context and model outputs. On fixed common scored membership, substituting standalone scores accounted for −2.1389 points. Admitting the standalone-only scores accounted for the remaining −0.8333 points in that order of replay. Switching the cached tie order to the K=40 pool order alone changed recall on zero queries. Integer ties still decided two of the observed cutoffs.
 
 **Next step:** Compare standalone K=60 on the same fixed 60 IDs before considering expansion. Both pools use 20 chunks per batch. This comparison checks the standalone quality, latency and cost trade-off on an observed cohort. All 17 Frozen V4 hashes and the Golden v1 byte hash matched. This closeout used zero API or network calls and generated no manual review sheets.
+
+## E3.6 — K=37 fill-only 1×30 stratified-60 technical PASS, expansion FAIL
+
+The E3.6 plan and all 60 results were replayed against the 64 saved attempt receipts. The recomputed report matches `tmp/track5_e36_k37/summary_n60.json` byte for byte. The ordered IDs are exactly the E3.5 smoke cohort (31 healthy and 29 rescue), drawn from the already observed N=297. The seven locked V4 chunks were excluded from the one-batch scoring payload. Technical status was `PASS` with `invalid_at_most_5_percent=true` and `zero_blocking_429=true`. The expansion gate failed on recall, so the K=37 full N=297 run is closed.
+
+| Technical metric | E3.6 result |
+|---|---|
+| Completed | 60/60 |
+| Attempts | 64 HTTP 200, including four parser retries |
+| HTTP 429 / other transport errors / transport retries | 0 / 0 / 0, with 0 s backoff |
+| Invalid output on final attempt | 2/60 (3.3333%) |
+| Accepted overlap with E3.5 K=40 | 1,740/1,800 eligible scores |
+| Prompt / completion usage | 741,765 / 11,224 tokens |
+| Known cost | 25,173.152 toman, or 419.553 toman/query at 32,000/128,000 per million tokens |
+| Usage completeness | `cost_complete: true`, with 0 attempts missing either token field |
+
+Each invalid query lacked all 30 scores and fell back to the frozen V4 tail. `0a0df2d3` ended in `invalid_json` after an `invalid_score` retry trigger. `155a06a7` returned quoted numeric strings and failed `invalid_score` twice. Two `duplicate_index` retries recovered. Neither invalid query was among the five recall losses versus cached K=37.
+
+| Same 60 IDs, query time (s) | Median | p95 | Mean |
+|---|---:|---:|---:|
+| E3.4 RR-100 | 13.849828 | 47.808437 | 21.710272 |
+| E3.5 standalone K=40 | 9.247342 | 19.087664 | 10.338017 |
+| E3.6 standalone K=37 | 8.834485 | 23.940169 | 10.056635 |
+| E3.6 − E3.4 | −5.015343 | −23.868268 | −11.653637 |
+| E3.6 − E3.5 | −0.412857 | +4.852505 | −0.281383 |
+
+| Same 60 IDs | R@10 | MRR@10 | Healthy preserved | E3.6 recall win / tie / loss |
+|---|---:|---:|---:|---|
+| Frozen V4 | 72.333333% | 77.333333% | 31/31 | 3 / 56 / 1 |
+| E3.4 cached K=37 simulation | 78.305556% | 77.708333% | 31/31 | 0 / 55 / 5 |
+| E3.5 standalone K=40 | 74.500000% | 77.518519% | 31/31 | 1 / 58 / 1 |
+| E3.6 standalone K=37 | 74.500000% | 77.333333% | 31/31 | — |
+
+E3.6 improved recall by +2.166667 points versus Frozen V4, missed cached K=37 by −3.805556 points, and tied E3.5 on recall. Pooled / mean query Spearman was 0.746973 / 0.529965 versus E3.4 (1,629 common scores, 43 usable within-query coefficients), and 0.739966 / 0.633243 versus E3.5 (1,740 common scores, 43 usable within-query coefficients).
+
+### E3.6 recall change traces
+
+Scores and fills are in E3.4 cached K=37 / E3.5 standalone K=40 / E3.6 standalone K=37 order. None of the six E3.6 responses had a parser error. All focal gold chunks were scored in all three stages.
+
+| Query ID prefix | Gold score chain | Fill scores at ranks 8–10 (E3.4 / E3.5 / E3.6) | Parser evidence and ranking change |
+|---|---|---|---|
+| `10bcd1e3` | 6 → 8 → 6 | 8/8/6 · 8/8/8 · 7/7/7 | E3.5 recovered a `wrong_count` retry. E3.6 valid; three score-7 competitors displaced the gold. |
+| `152b0500` | 9 → 7 → 4 | 9/9/9 · 9/8/8 · 7/6/6 | No parser errors. Gold fell below the fill cutoff again. |
+| `1b988666` | 10 → 10 → 10 | 10/10/10 · 10/10/10 · 10/10/10 | No parser errors. The full V4 tie-break favored three earlier V4 ranks in E3.6. |
+| `1f5b2257` | 10 → 1 → 8 | 10/9/9 · 9/9/9 · 9/9/9 | E3.4 had a batch failure (`invalid_score`, then `duplicate_index)). E3.6 gold recovered to 8, below three 9s. |
+| `213fc4b1` | 6 → 2 → 0 | 6/5/4 · 3/3/2 · 0/0/0 | No parser errors. Three zero-scored non-gold chunks won the V4 tie-break. |
+| `1d513381` | 9 → 8 → 8 | 10/9/9 · 10/9/9 · 9/8/7 | E3.4 had a batch failure (two `duplicate_index` errors). E3.6 restored gold at rank 9 as the fill cutoff fell to 7. |
+
+### Track 5 Final Closeout Table
+
+| Configuration | Evaluation scope | R@10 vs V4 / cached simulation | Healthy preserved | Query median | Known API toman/query | Decision |
+|---|---|---|---:|---:|---:|---|
+| Frozen V4 | N=297 / same 60 IDs | 67.534873% / 72.333333% | 152/152 / 31/31 | Existing production baseline | 0 incremental Gemini cost | Default |
+| E3.4 RR-100 + V4-Top7 | Untouched N=297 | 72.425044% vs 67.534873%, +4.890172 pp, Wilcoxon p=2.52633e-6 | 150/152 | 14.41 s | 1,342.187 | 5/5 PASS |
+| E3.5 K=40 · 2×20 | Standalone, fixed 60 | 74.500000% vs 72.333333% / 77.472222% | 31/31 | 9.25 s | 544.752 | Technical PASS |
+| E3.6 K=37 · 1×30 fill-only | Standalone, fixed 60 | 74.500000% vs 72.333333% / 78.305556% | 31/31 | 8.83 s | 419.553 | Technical PASS, expansion FAIL |
+
+Shrinking the anchored pool concentrated likely hard negatives. On the shared 60 IDs, the share of scored non-v1-gold fill chunks rated ≥7 by the cached E3.4 scorer increased from 700/5,518 (12.69%) in RR-100 to 303/1,670 (18.14%) in K=37. This is a competition proxy because non-v1-gold chunks can still be relevant. The scorer assigns individual scores in a shared list prompt, so changing the list can shift calibration even with zero cross-batch drift. Cached RR-100 sub-pool simulations overestimated standalone recall by **2.97 pp in E3.5 and 3.81 pp in E3.6**. The density shift and paired score changes support recalibration as an explanation. The replay does not isolate a causal contribution from density, membership or response variability.
+
+Track 5 usage-priced Gemini spend is **635,767.040 toman** (E3.2 72,038.048 + E3.3 fresh queries 107,241.312 + E3.4 398,629.408 + E3.5 32,685.120 + E3.6 25,173.152). E3.3's reused E3.2g pilot adds zero. E3.2b DeepSeek adds an estimated **35,399.626 toman** at its documented historical tariff, for **671,166.666 toman** combined. These are known usage and tariff estimates. Unreported attempt usage is excluded, and the total is not an invoice.
+
+- **Option A — default for ragfinance.ir.** Keep Frozen V4 for the fast, low-cost path until a local cross-encoder or a confirmed latency budget supports a change.
+- **Option B — opt-in deep retrieval.** Offer RR-100 + Top7 for high-value queries where the validated recall uplift justifies its latency and cost. K=37 is the lower-cost standalone candidate and remains limited to the tested smoke scope after failing expansion.
+
+This supersedes the earlier suggestion to expand standalone testing. No K=37 N=297 expansion is planned. The closeout used zero API/network calls, and all 17 Frozen V4 hashes and the Golden v1 byte hash matched.
