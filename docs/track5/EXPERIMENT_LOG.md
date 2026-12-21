@@ -255,3 +255,169 @@ All 2,000 candidate occurrences (1,460 unique chunks) in the exact 20-query roun
 | Overall Recall@10 ≥74.5% | 70.0% | FAIL |
 
 Overall FAIL (3/6 gates); HOLD_BASELINE. Mean prompt tokens 39,254.45/query, approximately 4.03× E3.2c and 3,925,445 projected for N=100 at the same usage. Optimize evidence prompts before N=100; the quality gates also remain unmet. Frozen V4 17/17 hashes and Golden v2 byte digest match the pinned manifests.
+
+## E3.2f — FAIL / HOLD_BASELINE (offline forensic replay)
+
+Query 10/20 `03dfcc4837c7990e730ca129` (rescue): batch 2 twice returned `invalid_fence`, HTTP 200, finish `stop`, 40/45 completion tokens of 220; response text was not retained, so exact malformed fence is unknown. Other three batches returned 30 scores. Raw recall 20%, Top3 Score Fill recall 0% on this query.
+
+Two healthy queries lost one gold each in Raw Parallel. `0590a1a7`: gold `156321d18f51576feee594ff`, RR rank 11, batch 1, unreturned despite valid batch; gold `7cc0f3b48383436d18512cdd`, RR rank 7, batch 1, score 3, retained. Top3 restored both. `00bb65ab`: gold `7637cff7f68d22c5fd8c6034`, RR rank 25, batch 1, score 1, ranked 19th behind 16 higher scores and missed by Raw and Top3; other gold `bcaff349b6f76c01a1de4a26`, RR rank 5, batch 1, score 3, retained. All four were in K=100. Gold IDs use the prefix `chunk:baseline_phase1_char_safe:retrieval:`.
+
+Top3 missed 17 rescue gold pairs of 27: 2 absent from pool, 11 unreturned by valid batches, 3 scored but excluded (1 threshold, 2 score-3 cutoff), 1 within invalid batch of query 10. Query 10 accounts for five misses (one invalid-batch, three valid-batch unreturned, one score-3 cutoff). Score histogram across 20×100 candidates: score 3 = 182 (9.10/query), score 2 = 96 (4.80/query), score 1 = 34 (1.70/query), unreturned = 1,688 (84.40/query). The original contiguous batches concentrated high scores in batch 1 (91 score-3 results versus 36/29/26 in batches 2/3/4).
+
+| Full V4 rank tie-break (then RR) | Overall R@10 | Healthy recall | Rescue recall | MRR@10 | Healthy preserved |
+|---|---:|---:|---:|---:|---:|
+| K=0 Raw | 69.1667% | 90.00% | 48.3333% | 66.2698% | 8/10 |
+| K=3 Score Fill (≥2) | 71.6667% | 95.00% | 48.3333% | 61.8889% | 9/10 |
+| K=5 Score Fill (≥2) | 69.3333% | 95.00% | 43.6667% | 62.3115% | 9/10 |
+
+Tie-break alone did not clear the quality gates. The second E3.2e invocation reused all 20 cached query results; semantic summary equality was confirmed, but numeric batch mapping keys serialized in numeric order initially and in lexical string order after JSON reload, causing `ValueError: Artifact mismatch: summary.json`. No duplicate API calls. Do not advance to N=100; test exhaustive graded scoring first.
+
+## E3.2g — FAIL (live stratified exhaustive pilot); HOLD_BASELINE
+
+New runner `benchmarks/track5_structural/run_e32g_scored_pilot.py`, same exact 20-query cohort, K=100 and full 1,200-character text. Four 25-candidate batches assigned by zero-based RR rank modulo four. Require every integer index to receive integer score 0–10; max completion tokens 450 per batch, temperature zero, thinking disabled. Tolerant single-array extraction, retry invalid response once, capped 400-character diagnostic content; HTTP errors terminate with receipts. Full V4 rank then RR tie-breaking. K=0 Raw, Top3 thresholds ≥6 and ≥4, Top5 threshold ≥6. Diagnostics report 17 distinct target gold pairs, including the 11 previously unreturned rescue pairs. Estimated 38,019 prompt tokens/query (28,779–40,284, no retries) using prior first-attempt Gemini usage scaled by serialized UTF-8 prompt bytes; approximately 522 completion tokens/query extrapolated from valid E3.2e output pairs (measured usage below). Mocked 20-query cache rerun returned byte-identical summary with zero duplicate calls; exhaustive parsing, stratification, fence/prose tolerance, 17/17 Frozen V4 hashes, Golden byte hash passed. Offline preparation made no external calls. Receipts under `tmp/track5_e32g/`.
+
+### E3.2g Gemini-2.5-Flash-lite live results — FAIL
+
+20/20 pilot queries evaluated, same cohort as E3.2e. `tmp/track5_e32g_gemini.log`, `tmp/track5_e32g/summary.json`, all 20 query receipts, and all 84 batch attempts agree. HTTP 200: 84; HTTP 429: 0; other HTTP/network errors: 0. Four retries and five invalid attempts (four duplicate-index, one invalid-score); one healthy query `05f8941ee6be25c3b4e17eb7` remained invalid with 75/100 scores after batch 2 failed twice. Exact metrics (API costs shared across scored arms):
+
+```json
+{
+  "api": {
+    "completion_tokens": 623.35,
+    "invalid": 1,
+    "mean_s": 5.406670329644112,
+    "median_s": 4.958179796987679,
+    "prompt_tokens": 40017
+  },
+  "frozen": {
+    "healthy": 1.0,
+    "healthy_preserved": 10,
+    "mrr": 0.6091666666666666,
+    "overall": 0.645,
+    "rescue": 0.29
+  },
+  "raw_k0": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6770833333333334,
+    "overall": 0.7183333333333334,
+    "rescue": 0.48666666666666664
+  },
+  "v4_top3_score_fill_ge4": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6238888888888889,
+    "overall": 0.7183333333333334,
+    "rescue": 0.48666666666666664
+  },
+  "v4_top3_score_fill_ge6": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6238888888888889,
+    "overall": 0.7183333333333334,
+    "rescue": 0.48666666666666664
+  },
+  "v4_top5_score_fill_ge6": {
+    "healthy": 0.95,
+    "healthy_preserved": 9,
+    "mrr": 0.6231150793650794,
+    "overall": 0.7116666666666667,
+    "rescue": 0.47333333333333333
+  }
+}
+```
+
+| Pass gate | Observed (K=0 Raw, highest MRR, tied on recall with both Top3 arms) | Verdict |
+|---|---:|---|
+| Invalid ≤1/20 | 1/20 | PASS |
+| Zero HTTP 429 | 0 | PASS |
+| Median latency ≤4.5 s | 4.958179796987679 s | FAIL |
+| Healthy preserved =10/10 | 9/10 | FAIL |
+| MRR@10 ≥61.0% | 67.70833333333334% | PASS |
+| Rescue ≥52.0% | 48.666666666666664% | FAIL |
+| Overall ≥76.0% | 71.83333333333334% | FAIL |
+
+All arms fail the quality gate. Overall FAIL (3/7 gates); HOLD_BASELINE. Mean 40,017 prompt tokens/query, 623.35 completion tokens/query; 4,001,700 projected prompt tokens for N=100. No advance at the estimated ~128K Tomans. Frozen V4 17/17 hashes and Golden byte hash matched.
+
+#### Diagnostic gold scores
+
+Eleven formerly unreturned rescue pairs: 9 scored ≥6 (scores 6, 7, 8, 8, 9, 9, 9, 9, 10), 1 scored 4–5 (score 4), 1 scored 0–3 (score 3), 0 invalid/absent. Three spotlight queries: `0590a1a7` = 10/10; `00bb65ab` = 7/10; `03dfcc48` = 7/7/7/9/10 (individual scores in chunk-ID order). These overlap three of the eleven rescue pairs. All 17 distinct target scores: ≥6 =15, 4–5 =1, 0–3 =1, invalid/absent =0. Gold chunk ID prefix `chunk:baseline_phase1_char_safe:retrieval:`.
+
+| Score group | Query ID | Gold chunk ID | Pool rank | Batch | Score | Reason |
+|---|---|---|---:|---:|---:|---|
+| >=6 | `00bb65abf424b81d2d6f83cd` | `bcaff349b6f76c01a1de4a26` | 5 | 1 | 10 | target_query |
+| >=6 | `03dfcc4837c7990e730ca129` | `f407c72a40d257f59f1c4991` | 21 | 1 | 10 | target_query, previously_unreturned_rescue |
+| >=6 | `0590a1a785f5ae84f9f027fb` | `156321d18f51576feee594ff` | 11 | 3 | 10 | target_query |
+| >=6 | `0590a1a785f5ae84f9f027fb` | `7cc0f3b48383436d18512cdd` | 7 | 3 | 10 | target_query |
+| >=6 | `0168524c1db2d3aa10620317` | `85b091953b88f97b0d10231a` | 18 | 2 | 9 | previously_unreturned_rescue |
+| >=6 | `02892c7b81cec0ed44891574` | `0b5d702511d3dc30ad26ed9d` | 30 | 2 | 9 | previously_unreturned_rescue |
+| >=6 | `03dfcc4837c7990e730ca129` | `e0ed4915eaa95ea77f456baf` | 6 | 2 | 9 | target_query, previously_unreturned_rescue |
+| >=6 | `074f4a68d1347f8e1cf68cb3` | `b8359b080f2e47db43222909` | 50 | 2 | 9 | previously_unreturned_rescue |
+| >=6 | `0062eaec0ff770e1005ee1a3` | `0b61220e844dc3979d099aed` | 42 | 2 | 8 | previously_unreturned_rescue |
+| >=6 | `077f21bcb15b5f927f2c9569` | `bd7c93c7f7ab0d712422637e` | 52 | 4 | 8 | previously_unreturned_rescue |
+| >=6 | `00bb65abf424b81d2d6f83cd` | `7637cff7f68d22c5fd8c6034` | 25 | 1 | 7 | target_query |
+| >=6 | `03dfcc4837c7990e730ca129` | `392dea799858a34bd8f07a3b` | 39 | 3 | 7 | target_query |
+| >=6 | `03dfcc4837c7990e730ca129` | `9bfa9065ec9e6ec9c060ff66` | 3 | 3 | 7 | target_query, previously_unreturned_rescue |
+| >=6 | `03dfcc4837c7990e730ca129` | `b5f5c809531576345bb1a050` | 19 | 3 | 7 | target_query |
+| >=6 | `0062eaec0ff770e1005ee1a3` | `d7c38fea2b523e1b07d45ce6` | 59 | 3 | 6 | previously_unreturned_rescue |
+| 4-5 | `077f21bcb15b5f927f2c9569` | `3a695edb3114db4b013f2e17` | 13 | 1 | 4 | previously_unreturned_rescue |
+| 0-3 | `019ff81d98e242e4c5a4120c` | `525a16d5f0433b10a2d11e35` | 10 | 2 | 3 | previously_unreturned_rescue |
+
+#### Invalid response previews
+
+All five invalid outputs had finish reason `stop`, below the 450 completion-token cap. The actual returned arrays show repeated index 1 in place of other indices and one score of 17. Exact capped previews from saved receipts (JSON-escaped newlines):
+
+```json
+[
+  {
+    "candidate_id": "golden_v2_candidate_05f8941ee6be25c3b4e17eb7",
+    "batch": 2,
+    "attempt": 1,
+    "error": "duplicate_index",
+    "status": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 169,
+    "raw_response_text": "```json\n[[1,9],\n [2,9],\n [3,8],\n [4,7],\n [5,9],\n [6,3],\n [7,6],\n [8,7],\n [9,5],\n [10,6],\n [11,7],\n [12,7],\n [1,0],\n [14,7],\n [15,4],\n [16,0],\n [17,7],\n [18,2],\n [19,0],\n [20,8],\n [21,3],\n [22,7],\n [23,6],\n [24,2],\n [25,0]]\n```"
+  },
+  {
+    "candidate_id": "golden_v2_candidate_05f8941ee6be25c3b4e17eb7",
+    "batch": 2,
+    "attempt": 2,
+    "error": "duplicate_index",
+    "status": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 169,
+    "raw_response_text": "```json\n[[1,9],\n [2,9],\n [3,8],\n [4,7],\n [5,9],\n [6,3],\n [7,6],\n [8,7],\n [9,5],\n [10,7],\n [11,7],\n [12,8],\n [1,3],\n [14,7],\n [15,4],\n [16,1],\n [17,8],\n [18,3],\n [19,2],\n [20,8],\n [21,5],\n [22,7],\n [23,6],\n [24,2],\n [25,1]]\n```"
+  },
+  {
+    "candidate_id": "golden_v2_candidate_05f8941ee6be25c3b4e17eb7",
+    "batch": 3,
+    "attempt": 1,
+    "error": "duplicate_index",
+    "status": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 169,
+    "raw_response_text": "```json\n[[1,10],\n [2,8],\n [3,2],\n [4,8],\n [5,7],\n [6,6],\n [7,7],\n [8,8],\n [9,5],\n [10,7],\n [11,6],\n [1,1],\n [13,7],\n [14,2],\n [15,1],\n [16,8],\n [1,1],\n [18,6],\n [19,8],\n [20,4],\n [21,5],\n [22,7],\n [23,1],\n [24,6],\n [25,5]]\n```"
+  },
+  {
+    "candidate_id": "golden_v2_candidate_08724e61ad1570c007cb18ad",
+    "batch": 3,
+    "attempt": 1,
+    "error": "invalid_score",
+    "status": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 125,
+    "raw_response_text": "```json\n[[1,10],[2,5],[3,10],[4,10],[5,1],[6,7],[7,4],[8,1],[9,2],[10,6],[11,3],[12,4],[13,3],[14,1],[15,8],[16,7],[1,17],[18,2],[19,3],[20,3],[21,6],[22,2],[23,3],[24,3],[25,1]]\n```"
+  },
+  {
+    "candidate_id": "golden_v2_candidate_00bb65abf424b81d2d6f83cd",
+    "batch": 2,
+    "attempt": 1,
+    "error": "duplicate_index",
+    "status": 200,
+    "finish_reason": "stop",
+    "completion_tokens": 124,
+    "raw_response_text": "```json\n[[1,8],[2,10],[3,10],[4,2],[5,5],[6,1],[7,7],[8,10],[9,5],[10,7],[11,6],[1,1],[13,1],[14,8],[15,1],[16,7],[17,8],[18,1],[19,1],[20,3],[21,1],[22,1],[23,7],[24,1],[25,1]]\n```"
+  }
+]
+```
