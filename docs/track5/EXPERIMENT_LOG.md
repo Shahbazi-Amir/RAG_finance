@@ -1194,3 +1194,24 @@ Full K=100 V4:reranker RRF 1:2 gave 69.500000% Recall@10, 69.125000% MRR@10, 62.
 Zero-E5/MiniLM RRF on the BGE+BM25 K=60 prefix reached 72.000000% Recall@10 and 9/10 healthy for every weight tested. At 1:1, MRR/nDCG were 77.666667% / 66.255482%. At 1:2 they were 74.583333% / 64.186369%, and at 1:3 they were 74.583333% / 64.433028%. Neither heavier weight restored the lost gold or retained raw K=60's 75.333333% recall.
 
 ONNX INT8 readiness (local imports only): `onnxruntime` 1.16.3 imports. `onnx` is absent, so `onnxruntime.quantization`, `quantize_dynamic`, `QuantType.QInt8` and `QuantType.QUInt8` could not be imported. Repo and tmp share 77.396 GB free, above the approximately 2.2 GB FP32 plus 0.6 GB INT8 planning sizes. No download, export, quantization or network/API call was made. All 17 Frozen V4 hashes and the Golden v1 byte hash matched.
+
+## E4.2b — ONNX INT8, fixed N=100 stratified-20 parity PASS
+
+All 20 INT8 receipts and 20 FP32 references match the exact E4.2a development IDs (10 healthy, 10 rescue). The cached rollup matches `tmp/track5_e42b_part2.log`. ONNX opset 17, ONNX Runtime 1.16.3 CPUExecutionProvider, three intra-op threads, one inter-op thread, batch size 16, context cap 512, and PyTorch-free inference. Dynamic QUInt8 quantized 146 MatMuls. The 1,362.954 MB INT8 artifact includes its external weights. The independently stored FP32 graph is 2,271.580 MB with sidecars.
+
+| Arm on the exact same 20 development queries | Recall@10 | MRR@10 | Binary nDCG@10 | Healthy preserved |
+|---|---:|---:|---:|---:|
+| Frozen V4 | 64.500000% | 60.916667% | 52.975486% | 10/10 |
+| Gemini E3.4 Top7 rule, E3.3 N=100 scores | 69.500000% | 62.097222% | 54.785977% | 9/10 |
+| FP32 BGE+BM25 K=40 | 72.000000% | 72.083333% | 64.974266% | 9/10 |
+| FP32 BGE+BM25 K=60 | 75.333333% | 72.916667% | 66.550273% | 9/10 |
+| INT8 BGE+BM25 K=40 | 73.666667% | 78.333333% | 70.210404% | 9/10 |
+| INT8 BGE+BM25 K=60 | 77.000000% | 79.333333% | 71.830243% | 9/10 |
+
+K=40 is a prefix replay of logits from the same BGE+BM25 1:1 K=60 pool. No additional inference was needed. INT8 K=60 recall win/tie/loss was 5/13/2 vs V4, 4/16/0 vs Gemini, and 1/19/0 vs FP32. At K=40, these counts were 4/14/2, 3/16/1, and 1/19/0, respectively, with same-depth FP32 for the last comparison. The only K=60 recall change was `00d44427`: INT8 moved one gold chunk from FP32 rank 13 to rank 10, raising the query from 2/3 to 3/3 and the cohort mean by 1.666667 points.
+
+Across 1,200 paired K=60 scores, Pearson was 0.99815395, Spearman 0.99796031, max absolute logit difference 1.12263012 and mean absolute difference 0.20607906. Mean Top-10 set overlap was 9.10/10, with identical order on 1/20. Measured INT8 query latency was 77.393302 s median / 90.742875 s p95 / 76.988232 s mean. The cached FP32 timings scaled from the full union to 60 pairs give 94.540246 / 107.126215 / 94.011753 s and an estimated 1.2211× mean speedup. Peak process RSS was 1,603.801 MiB against 2,807.613 MiB for the prior FP32 run. This is a fixed development-cohort parity check.
+
+Full N=100 mode now keeps standalone Recall@10, MRR@10, nDCG@10, healthy preservation and paired wins/ties/losses versus Frozen V4 and cached Gemini at both depths for all completed IDs. FP32 parity is restricted to intersecting receipts. The compatible-plan check preserves the original 20 INT8 results byte for byte. Offline full-scope dry run verified 20 reused / 80 remaining / zero model loads and zero inference. The new-query limit skips cached IDs even when they are interleaved in the cohort. All six tests passed. No N=297 outputs or network/API calls.
+
+The FP32 ONNX directory can be removed for INT8-only scoring and parity replay. The quantized graph references only its own external weights, and parity uses the cached PyTorch FP32 JSON receipts. Re-export FP32 before re-quantization or the exporter's smoke workflow. The directory was retained during this check. All 17 Frozen V4 hashes and the Golden v1 byte hash matched.
