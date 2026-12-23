@@ -1156,3 +1156,41 @@ Track 5 usage-priced Gemini spend is **635,767.040 toman** (E3.2 72,038.048 + E3
 - **Option B — opt-in deep retrieval.** Offer RR-100 + Top7 for high-value queries where the validated recall uplift justifies its latency and cost. K=37 is the lower-cost standalone candidate and remains limited to the tested smoke scope after failing expansion.
 
 This supersedes the earlier suggestion to expand standalone testing. No K=37 N=297 expansion is planned. The closeout used zero API/network calls, and all 17 Frozen V4 hashes and the Golden v1 byte hash matched.
+
+## E4.2a — BGE reranker v2-m3 FP32, fixed N=100 stratified-20
+
+Replayed all 20 finite-logit receipts in `tmp/track5_e42_bge_reranker/n100/cpu-b16-l512-t3/` on the fixed 10 healthy / 10 rescue development IDs. The input and runner digests matched, and the complete rollup matched `tmp/track5_e42_part4.log`. The pointwise scorer scored each unique query–chunk union once. It ran on CPU with three intra-op threads, batch size 16 and max length 512. The mean union was 117.85 pairs/query, latency was 186.752049 s median / 216.235008 s p95 / 184.768664 s mean, and peak process RSS was 2,807.613 MiB. N=297 remained untouched.
+
+Gemini uses the E3.4 threshold-free RR-100 + V4-Top7 rule on the E3.3 N=100 scores, with no E3.4 holdout data used. All 20 query receipts are present and each matches the reused E3.2g pilot receipt. The comparator retains the same top-seven prefix and V4 backfill policy. This is a paired development comparison.
+
+| Arm on the exact same 20 IDs | Recall@10 | MRR@10 | Binary nDCG@10 | Healthy preserved |
+|---|---:|---:|---:|---:|
+| Frozen V4 | 64.500000% | 60.916667% | 52.975486% | 10/10 |
+| Gemini RR-100 + Top7, E3.3 N=100 cache | 69.500000% | 62.097222% | 54.785977% | 9/10 |
+| `raw_bge_bm25_k60` | 75.333333% | 72.916667% | 66.550273% | 9/10 |
+| `rrf_v4_reranker_1_1`, K=100 | 72.000000% | 69.269841% | 62.590395% | 10/10 |
+| `rrf_bge_bm25_reranker_1_1_no_e5_minilm`, K=100 | 72.000000% | 77.666667% | 66.255482% | 9/10 |
+
+Paired win / tie / loss for raw BGE+BM25 K=60:
+
+| Reference | Recall@10 | MRR@10 | nDCG@10 |
+|---|---|---|---|
+| Frozen V4 | 5 / 13 / 2 | 8 / 11 / 1 | 13 / 5 / 2 |
+| Gemini Top7 | 3 / 17 / 0 | 8 / 12 / 0 | 13 / 7 / 0 |
+
+Full depth replay. Cells contain Recall@10 / MRR@10 / nDCG@10 in percent, then healthy preserved.
+
+| K | Raw RR | Raw BGE+BM25 | V4-Top5 + RR fill | V4-Top7 + RR fill |
+|---:|---|---|---|---|
+| 40 | 72.000000 / 72.083333 / 64.974266 / 9/10 | 72.000000 / 72.083333 / 64.974266 / 9/10 | 72.000000 / 61.964286 / 56.106930 / 9/10 | 70.333333 / 61.597222 / 55.040980 / 9/10 |
+| 60 | 75.333333 / 72.797619 / 66.462732 / 9/10 | 75.333333 / 72.916667 / 66.550273 / 9/10 | 75.333333 / 62.678571 / 57.595396 / 9/10 | 72.000000 / 62.152778 / 55.747315 / 9/10 |
+| 80 | 75.333333 / 72.797619 / 66.462732 / 9/10 | 75.333333 / 72.500000 / 66.203656 / 9/10 | 75.333333 / 62.678571 / 57.595396 / 9/10 | 72.000000 / 62.152778 / 55.747315 / 9/10 |
+| 100 | 75.333333 / 72.380952 / 66.116115 / 9/10 | 75.333333 / 72.130952 / 65.896996 / 9/10 | 75.333333 / 62.589286 / 57.506054 / 9/10 | 72.000000 / 62.097222 / 55.687489 / 9/10 |
+
+Full K=100 V4:reranker RRF 1:2 gave 69.500000% Recall@10, 69.125000% MRR@10, 62.629756% nDCG@10 and 10/10 healthy. RRF uses constant 60.
+
+**Healthy drop:** `00bb65ab` has two gold chunks. The displaced one was Frozen V4 rank 8, BGE-M3+BM25 rank 14, and raw K=60 rank 13 with logit −0.9633985 versus the rank-10 cutoff of −0.4210827. The other gold stayed at raw rank 1. V4 + RR-100 reranker RRF 1:1 combined ranks 8 and 13 to place the displaced gold at rank 9, preserving both gold chunks and 10/10 healthy overall.
+
+Zero-E5/MiniLM RRF on the BGE+BM25 K=60 prefix reached 72.000000% Recall@10 and 9/10 healthy for every weight tested. At 1:1, MRR/nDCG were 77.666667% / 66.255482%. At 1:2 they were 74.583333% / 64.186369%, and at 1:3 they were 74.583333% / 64.433028%. Neither heavier weight restored the lost gold or retained raw K=60's 75.333333% recall.
+
+ONNX INT8 readiness (local imports only): `onnxruntime` 1.16.3 imports. `onnx` is absent, so `onnxruntime.quantization`, `quantize_dynamic`, `QuantType.QInt8` and `QuantType.QUInt8` could not be imported. Repo and tmp share 77.396 GB free, above the approximately 2.2 GB FP32 plus 0.6 GB INT8 planning sizes. No download, export, quantization or network/API call was made. All 17 Frozen V4 hashes and the Golden v1 byte hash matched.
