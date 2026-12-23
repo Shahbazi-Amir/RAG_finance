@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import statistics
+from threading import Lock
 import time
 
 import run_e42_local_bge_reranker as e42
@@ -19,22 +20,25 @@ OUTPUT = e42.ROOT / 'tmp/track5_e42b_onnx_int8'
 FP32_CACHE = e42.OUTPUT / 'n100/cpu-b16-l512-t3'
 GEMINI_CACHE = e42.ROOT / 'tmp/track5_e33'
 PRIOR_RUNNER_SHA = '8dc4fddc1b0d91e5ea3951eb6047ec75b775b92c3bf0bf474ce9216c9af4c4da'
+REPORT_ONLY_RUNNER_SHA = '95a41bf17d2c040831d3b2d9d04e5d9ff2fdfa32e821c45c6287b58b498b58fa'
 METRICS = ('recall_at_10', 'mrr_at_10', 'ndcg_at_10')
 
 
-def local_scorer(threads, batch_size):
+def local_scorer(threads, batch_size, session_factory=None):
     os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_HUB_DISABLE_TELEMETRY='1',
                       TOKENIZERS_PARALLELISM='false', USE_TORCH='0', USE_TF='0', USE_FLAX='0')
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(e42.SNAPSHOT, local_files_only=True, trust_remote_code=False)
-    runner = session(INT8, threads)
+    runner = session_factory() if session_factory else session(INT8, threads)
     names = {value.name for value in runner.get_inputs()}
     if names != set(IO_NAMES):
         raise ValueError(f'Unexpected INT8 model inputs: {sorted(names)}')
+    tokenize_lock = Lock()
 
     def score(question, passages):
-        tokens = tokenizer([question] * len(passages), passages, padding=False, truncation=True, max_length=512)
+        with tokenize_lock:
+            tokens = tokenizer([question] * len(passages), passages, padding=False, truncation=True, max_length=512)
         indices = sorted(range(len(passages)), key=lambda i: len(tokens['input_ids'][i]))
         logits = [None] * len(passages)
         for start in range(0, len(indices), batch_size):
@@ -86,7 +90,8 @@ def gemini_references(jobs, directory=GEMINI_CACHE):
 
 def bind_cache(path, source):
     # Only reporting and selection changed. The ONNX scoring and receipt format are the same.
-    if path.exists() and load(path) == {**source, 'runner_sha256': PRIOR_RUNNER_SHA}:
+    if path.exists() and load(path) in (
+            {**source, 'runner_sha256': digest} for digest in (PRIOR_RUNNER_SHA, REPORT_ONLY_RUNNER_SHA)):
         return
     save(path, source)
 
