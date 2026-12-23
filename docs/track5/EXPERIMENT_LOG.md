@@ -1215,3 +1215,29 @@ Across 1,200 paired K=60 scores, Pearson was 0.99815395, Spearman 0.99796031, ma
 Full N=100 mode now keeps standalone Recall@10, MRR@10, nDCG@10, healthy preservation and paired wins/ties/losses versus Frozen V4 and cached Gemini at both depths for all completed IDs. FP32 parity is restricted to intersecting receipts. The compatible-plan check preserves the original 20 INT8 results byte for byte. Offline full-scope dry run verified 20 reused / 80 remaining / zero model loads and zero inference. The new-query limit skips cached IDs even when they are interleaved in the cohort. All six tests passed. No N=297 outputs or network/API calls.
 
 The FP32 ONNX directory can be removed for INT8-only scoring and parity replay. The quantized graph references only its own external weights, and parity uses the cached PyTorch FP32 JSON receipts. Re-export FP32 before re-quantization or the exporter's smoke workflow. The directory was retained during this check. All 17 Frozen V4 hashes and the Golden v1 byte hash matched.
+
+## E4.2b — ONNX INT8, full N=100 development replay and V5 candidate lock
+
+All 100 INT8 K=60 receipts matched the pinned N=100 job plan and the standalone rollup in `tmp/track5_e42b_n100_p5.log`. Results use strict Golden v1. Gemini coverage is 100/100 using the E3.4 Top7 rule on E3.3 N=100 cached scores. FP32 logit parity remains scoped to the 20 paired development IDs above. The original PyTorch-free ONNX Runtime CPU run used three intra-op threads, batch size 16 and max length 512. Scoring latency was 69.47 s median / 84.02 s p95 / 70.58 s mean per query and peak process RSS was 1,615.9 MiB. The replay used zero model inference and zero API/network calls. N=297 remained untouched.
+
+| Arm | Recall@10 | MRR@10 | Binary nDCG@10 | Healthy preserved | Recall W/T/L vs V4 | Recall W/T/L vs Gemini |
+|---|---:|---:|---:|---:|---:|---:|
+| Frozen V4 | 72.900000% | 63.298413% | 58.851751% | 59/59 | 0/100/0 | 3/88/9 |
+| Gemini RR-100 + V4-Top7 | 76.233333% | 63.634524% | 60.030471% | 57/59 | 9/88/3 | 0/100/0 |
+| Raw INT8 K=60 | 76.233333% | 74.083333% | 67.165182% | 56/59 | 9/87/4 | 6/90/4 |
+| Raw INT8 K=40 | 75.566667% | 73.800000% | 66.858187% | 56/59 | 9/86/5 | 6/88/6 |
+| BGE+BM25 : INT8 RRF 1:2, K=60 | 76.066667% | 71.387302% | 65.367254% | 58/59 | 10/86/4 | 7/87/6 |
+| BGE+BM25 : INT8 RRF 1:3, K=60 | 77.066667% | 71.770635% | 65.921161% | 58/59 | 9/89/2 | 7/89/4 |
+| **BGE+BM25 : INT8 RRF 1:4, K=60** | **77.400000%** | **73.028968%** | **66.991869%** | **58/59** | **10/88/2** | **7/90/3** |
+| Frozen V4 : INT8 RRF 1:2, K=60 (reference) | 75.566667% | 71.977381% | 65.552270% | 57/59 | 8/89/3 | 5/90/5 |
+
+All pool and reranking ranks below are one-based. Each raw K=60 loss displaced one gold chunk that V4 had in its top 10. All four were available in K=60 and scored below the INT8 rank-10 cutoff. In the rescue row, the second gold was already outside V4's top 10 and was also available in K=60.
+
+| Query ID prefix | V4 stratum | V4 → INT8 Recall@10 | Dropped gold V4 → BGE+BM25 → INT8 rank | Gold logit vs INT8 rank-10 logit |
+|---|---|---|---|---|
+| `005d9dad` | Healthy | 100% → 50% | 7 → 6 → 12 | 0.405736 vs 0.965283 |
+| `00bb65ab` | Healthy | 100% → 50% | 8 → 14 → 16 | −1.275166 vs −0.542532 |
+| `074f4a68` | Rescue | 50% → 0% | 10 → 44 → 23 | 4.160748 vs 4.326087 |
+| `086b108f` | Healthy | 100% → 50% | 9 → 5 → 11 | −5.430033 vs −5.044760 |
+
+**Lock for unseen evaluation.** Build BGE-M3 + BM25 with 1:1 RRF at constant 60, keep the first 60 candidates and score all 60 with ONNX INT8. Rank logits descending with hybrid pool order breaking ties, then fuse the hybrid and INT8 ranks with `1/(60 + hybrid_rank) + 4/(60 + INT8_rank)`. Use chunk ID for final fusion ties and return the top 10. The V4 reference fuses the available Frozen V4 order with the same K=60 INT8 list. The locked V5 candidate uses zero E5-small and zero MiniLM. It gained 1.17 pp Recall@10 over raw K=60 and restored two of the three healthy drops. `00bb65ab` remains the healthy drop. The V4-assisted reference scored 1.83 pp lower Recall@10 and preserved one fewer healthy query than the V5 lock on this development set. Measure actual end-to-end p95 and RSS on the cloud AVX2 P7-A target and validate the locked recipe on unseen N=297 before any production decision. All 17 Frozen V4 file hashes and the Golden v1 byte hash matched.
